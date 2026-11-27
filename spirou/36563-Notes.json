@@ -12,7 +12,12 @@
   {
     "User": "adrianusk",
     "Address": "0x00c014",
-    "Note": "[8-bit] Next level (or level select for cheat code)"
+    "Note": "[8-bit] Next level - Finishing a level writes Level + 1. The cheat code level select first writes the current level, then the selected one.\r\n0xff = Playing the current level\r\n0x00-0x10 = Level to load next (see 0x00c013)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c015",
+    "Note": "[8-bit] Previous level (see 0x00c013)\r\nWritten on every level load, equals Level after losing a life\r\n0xff = Title screen or ending"
   },
   {
     "User": "adrianusk",
@@ -22,7 +27,7 @@
   {
     "User": "adrianusk",
     "Address": "0x00c18e",
-    "Note": "[8-bit] Pause activated (movement blocked)"
+    "Note": "[8-bit] Paused - The cheat code (Down, Down, B, Left, Right, A, Down, Up, A) is entered while paused and opens a level select\r\n0x00 = No\r\n0x01 = Yes"
   },
   {
     "User": "adrianusk",
@@ -46,6 +51,11 @@
   },
   {
     "User": "adrianusk",
+    "Address": "0x00c2e1",
+    "Note": "[8-bit] Frame counter (main loop only, stops while paused and on menus or the level end screen)"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00c4d2",
     "Note": "[8-bit] Language\r\n0x00 = English\r\n0x01 = Francais\r\n0x02 = Espanol\r\n0x03 = Deutsch"
   },
@@ -57,22 +67,22 @@
   {
     "User": "adrianusk",
     "Address": "0x00c4dc",
-    "Note": "[8-bit] Hats collected in BCD"
+    "Note": "[8-bit][BCD] Hats - Kept across levels. On the level end screen 25 hats are traded for a life (repeated while 25 or more)"
   },
   {
     "User": "adrianusk",
     "Address": "0x00c4dd",
-    "Note": "[8-bit] Current hearts"
+    "Note": "[8-bit] Hearts - Set to 0x04 after losing a life and on a new game, raised to 0x01 at the end of a level if 0x00\r\n0x00-0x04 (0x04 = full), a hit at 0x00 costs a life"
   },
   {
     "User": "adrianusk",
     "Address": "0x00c4de",
-    "Note": "[8-bit] Current lives"
+    "Note": "[8-bit][BCD] Lives - Game over when a life is lost at 0x00"
   },
   {
     "User": "adrianusk",
     "Address": "0x00c4df",
-    "Note": "[8-bit] Fuel in Aeroplane level"
+    "Note": "[8-bit] Fuel in Aeroplane level (0x09 = full)"
   },
   {
     "User": "adrianusk",
@@ -117,7 +127,12 @@
   {
     "User": "adrianusk",
     "Address": "0x00c5e5",
-    "Note": "[8-bit] Difficulty\r\n0x00 = Easy\r\n0x01 = Medium\r\n0x02 = Hard"
+    "Note": "[8-bit] Difficulty - Set in the options or by a password. Some objects only spawn on some difficulties (see 0x00d820)\r\n0x00 = Easy\r\n0x01 = Medium (power-on default)\r\n0x02 = Hard"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c5eb",
+    "Note": "[8-bit] Password known - Reset on power-on and after the ending, kept after a game over\r\n0x00 = No\r\n0x01 = Yes (password screen shown after the Factory or Catacombs, or a password was entered)"
   },
   {
     "User": "adrianusk",
@@ -131,32 +146,147 @@
   },
   {
     "User": "adrianusk",
+    "Address": "0x00d820",
+    "Note": "[8-bit] Object 0x00 state, start of the object state table\r\n80 bytes (0xd820-0xd86f), one per object of the current level (index = object ID). This slot: Rooftops 1: life, Swamps: Heart\r\n0x00 = Not spawned\r\n0x01 = Active\r\n0x02 = Collected (heart, hat or fuel)\r\n0x04 = Collected (life)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d821",
+    "Note": "[8-bit] Object 0x01 state (see 0x00d820). Aeroplane: heart"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00d823",
-    "Note": "[8-bit] Metro heart\r\n0x01 = Not collected\r\n0x02 = Heart collected"
+    "Note": "[8-bit] Object 0x03 state (see 0x00d820). Metro: heart (Easy only), Cave: heart"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d824",
+    "Note": "[8-bit] Object 0x04 state (see 0x00d820). Base 2: life (Easy only)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d826",
+    "Note": "[8-bit] Object 0x06 state (see 0x00d820). Mountain: heart"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d827",
+    "Note": "[8-bit] Object 0x07 state (see 0x00d820). Catacombs: life"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d828",
+    "Note": "[8-bit] Object 0x08 state (see 0x00d820). Aeroplane: life"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d829",
+    "Note": "[8-bit] Object 0x09 state (see 0x00d820). Base 1: heart"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d82a",
+    "Note": "[8-bit] Object 0x0a state (see 0x00d820). Aeroplane: heart"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d82b",
+    "Note": "[8-bit] Object 0x0b state (see 0x00d820). Jungle: heart"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d82d",
+    "Note": "[8-bit] Object 0x0d state (see 0x00d820). Rooftops 2: heart"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d82f",
-    "Note": "[8-bit] First heart collected in Factory heart \/ Rooftops 1 heart \/ Jungle life\r\n0x01 = Not collected\r\n0x02 = Heart collected\r\n0x04 = Life collected"
+    "Note": "[8-bit] Object 0x0f state (see 0x00d820). Playroom: heart, Factory: heart (Easy only), Rooftops 1: heart (Easy only), Jungle: life, River: heart"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d830",
+    "Note": "[8-bit] Object 0x10 state (see 0x00d820). Catacombs: heart (Easy only)"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d831",
-    "Note": "[8-bit] Playroom life\r\n0x01 = Not collected\r\n0x04 = Life collected"
+    "Note": "[8-bit] Object 0x11 state (see 0x00d820). Playroom: life, Jungle: heart"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d832",
+    "Note": "[8-bit] Object 0x12 state (see 0x00d820). Base 1: heart"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d833",
+    "Note": "[8-bit] Object 0x13 state (see 0x00d820). Base 1: life"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d838",
+    "Note": "[8-bit] Object 0x18 state (see 0x00d820). Mountain: heart, Cave: heart (Easy only)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d839",
+    "Note": "[8-bit] Object 0x19 state (see 0x00d820). Mountain: life"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d83b",
+    "Note": "[8-bit] Object 0x1b state (see 0x00d820). Playroom: heart"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d83d",
+    "Note": "[8-bit] Object 0x1d state (see 0x00d820). Swamps: heart (Easy only)"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d83f",
-    "Note": "[8-bit] Heart collected in Streets\r\n0x01 =  Not collected\r\n0x02 = Collected"
+    "Note": "[8-bit] Object 0x1f state (see 0x00d820). Streets: heart"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d842",
+    "Note": "[8-bit] Object 0x22 state (see 0x00d820). Metro: heart"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d845",
-    "Note": "[8-bit] Second heart collected in Factory\r\n0x01 =  Not collected\r\n0x02 = Collected"
+    "Note": "[8-bit] Object 0x25 state (see 0x00d820). Factory: heart"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d84a",
+    "Note": "[8-bit] Object 0x2a state (see 0x00d820). Catacombs: heart"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d860",
+    "Note": "[8-bit] Object 0x40 state (see 0x00d820). Factory: hat (hidden room)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d861",
+    "Note": "[8-bit] Object 0x41 state (see 0x00d820). Factory: hat (hidden room)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d862",
+    "Note": "[8-bit] Object 0x42 state (see 0x00d820). Factory: hat (hidden room)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d863",
+    "Note": "[8-bit] Object 0x43 state (see 0x00d820). Factory: hat (hidden room)"
   },
   {
     "User": "adrianusk",
     "Address": "0x00dff6",
-    "Note": "[8-bit] Cheat code tracking (Down, Down, B, Left, Right, A, Down, Up, A)\r\n0x98 = No cheat code entered\r\n0x99 = 1 button correct\r\n0x9a = 2 buttons correct\r\n0x9b = 3 buttons correct\r\n0x9c = 4 buttons correct\r\n0x9d = 5 buttons correct\r\n0x9e = 6 buttons correct\r\n0x9f = 7 buttons correct\r\n0xa0 = 8 buttons correct\r\n0xa1 = Full cheat code entered\r\n0xd0 = Cheat menu"
+    "Note": "[8-bit] Stack slot: Cheat code tracking. DO NOT USE - not stable\r\n0x98 = No cheat code entered\r\n0x99 = 1 button correct\r\n0x9a = 2 buttons correct\r\n0x9b = 3 buttons correct\r\n0x9c = 4 buttons correct\r\n0x9d = 5 buttons correct\r\n0x9e = 6 buttons correct\r\n0x9f = 7 buttons correct\r\n0xa0 = 8 buttons correct\r\n0xa1 = Full cheat code entered\r\n0xd0 = Cheat menu"
   }
 ]

@@ -2,7 +2,7 @@
 -- `description`) before each recording session; the rest is per-game.
 return {
     -- this recording session
-    name = "my-first-scenario",
+    name = "4factory-hidden-room",
     description = "",
 
     -- this game
