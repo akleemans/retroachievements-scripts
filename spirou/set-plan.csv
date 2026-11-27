@@ -6,7 +6,7 @@ Order	Feature	Miss	Achievement Name	Achievement Description	Notes	Type	Points
 5		TRUE	Off the Assembly Line	Find the hidden room in the Factory and collect a hat	⭐Hidden room	Easter Egg	2
 6		FALSE	End of the Shift	Finish the Factory		Progression	10
 7		FALSE	Overtime	Finish the Factory on hard difficulty		Side Quest	10
-8		TRUE	A Life on the Rooftops	Collect the life in the Rooftops 1	Collect life - heart in Rooftops 1 is only on Easy	Collection	3
+8		TRUE	A Life on the Rooftops	Collect the life in the Rooftops 1	Collect life (heart in Rooftops 1 is only on Easy)	Collection	3
 9	Trigger	TRUE	No Micropulsor Needed	Finish Rooftops 1 without shooting	⭐ No shooting	Challenge	5
 10	Measured	TRUE	Eight Hats High	Find the hidden hats and collect a total of 8 hats in Rooftops 2	⭐ hidden hats - hidden area begin left, windows right, flying thing at the end top left	Collection	5
 11	Trigger	FALSE	Scrap Metal	Defeat the Mecha boss without taking damage, stage select is allowed	No damage	Challenge	10
