@@ -1,0 +1,162 @@
+[
+  {
+    "User": "adrianusk",
+    "Address": "0x00c00d",
+    "Note": "[8-bit] Input\r\nBit0 = A\r\nBit1 = B\r\nBit2 = Select\r\nBit3 = Start\r\nBit4 = Right\r\nBit5 = Left\r\nBit6 = Up\r\nBIt7 = Down"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c013",
+    "Note": "[8-bit] Level\r\n0x00 = Streets\r\n0x01 = Playroom\r\n0x02 = Metro\r\n0x03 = Factory\r\n0x04 = Rooftops 1\r\n0x05 = Rooftops 2\r\n0x06 = Mecha boss\r\n0x07 = Aeroplane\r\n0x08 = Mountain\r\n0x09 = Catacombs\r\n0x0a = Swamps\r\n0x0b = Jungle\r\n0x0c = River\r\n0x0d = Cave\r\n0x0e = Base 1\r\n0x0f = Base 2\r\n0x10 = Cyanida boss"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c014",
+    "Note": "[8-bit] Next level (or level select for cheat code)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c142",
+    "Note": "[8-bit] Pause activated (music stops playing)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c18e",
+    "Note": "[8-bit] Pause activated (movement blocked)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c1f2",
+    "Note": "[8-bit] Swimming in River raft (?1)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c2b1",
+    "Note": "[8-bit] Swimming in River raft (?2)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c2bc",
+    "Note": "[8-bit] Shooting\r\n0x00 = Not shooting\r\n0x01 = Shooting"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c2be",
+    "Note": "[8-bit] Bullet existing"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c4d2",
+    "Note": "[8-bit] Language\r\n0x00 = English\r\n0x01 = Francais\r\n0x02 = Espanol\r\n0x03 = Deutsch"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c4d9",
+    "Note": "[8-bit] Factory secret room unlocked (stable?)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c4dc",
+    "Note": "[8-bit] Hats collected in BCD"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c4dd",
+    "Note": "[8-bit] Current hearts"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c4de",
+    "Note": "[8-bit] Current lives"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c4df",
+    "Note": "[8-bit] Fuel in Aeroplane level"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c4e7",
+    "Note": "[8-bit] Score (ones)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c4e8",
+    "Note": "[8-bit] Score (tens)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c4e9",
+    "Note": "[8-bit] Score (hundreds)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c4ea",
+    "Note": "[8-bit] Score (thousands)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c4eb",
+    "Note": "[8-bit] Score (10k)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c4ec",
+    "Note": "[8-bit] Score (100k)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c5e3",
+    "Note": "[8-bit] Music Option\r\n0x00 = On\r\n0x01 = Off"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c5e4",
+    "Note": "[8-bit] FX Option\r\n0x00 = On\r\n0x01 = Off"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c5e5",
+    "Note": "[8-bit] Difficulty\r\n0x00 = Easy\r\n0x01 = Medium\r\n0x02 = Hard"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c5f0",
+    "Note": "[8-bit] Time in Base 2 (seconds)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c5f1",
+    "Note": "[8-bit] Time in Base 2 (centiseconds)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d823",
+    "Note": "[8-bit] Metro heart\r\n0x01 = Not collected\r\n0x02 = Heart collected"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d82f",
+    "Note": "[8-bit] First heart collected in Factory heart \/ Rooftops 1 heart \/ Jungle life\r\n0x01 = Not collected\r\n0x02 = Heart collected\r\n0x04 = Life collected"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d831",
+    "Note": "[8-bit] Playroom life\r\n0x01 = Not collected\r\n0x04 = Life collected"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d83f",
+    "Note": "[8-bit] Heart collected in Streets\r\n0x01 =  Not collected\r\n0x02 = Collected"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d845",
+    "Note": "[8-bit] Second heart collected in Factory\r\n0x01 =  Not collected\r\n0x02 = Collected"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00dff6",
+    "Note": "[8-bit] Cheat code tracking (Down, Down, B, Left, Right, A, Down, Up, A)\r\n0x98 = No cheat code entered\r\n0x99 = 1 button correct\r\n0x9a = 2 buttons correct\r\n0x9b = 3 buttons correct\r\n0x9c = 4 buttons correct\r\n0x9d = 5 buttons correct\r\n0x9e = 6 buttons correct\r\n0x9f = 7 buttons correct\r\n0xa0 = 8 buttons correct\r\n0xa1 = Full cheat code entered\r\n0xd0 = Cheat menu"
+  }
+]
