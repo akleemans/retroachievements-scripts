@@ -1,31 +1,31 @@
-Order	Feature	Missable	Achievement Name	Achievement Description	Notes	Type	Points
-1		TRUE		Collect a heart in the Streets	Collect heart	Collection	2
-2		TRUE		Collect the life in the Playroom	Collect life	Collection	2
-3		FALSE		Finish the Metro without taking damage, stage select is allowed	No damage	Challenge	5
-4		TRUE		Collect the heart below the pipes in the Factory	⭐Hidden heart	Easter Egg	3
-5		TRUE		Explore the hidden room in the Factory	⭐Hidden room	Easter Egg	2
-6		FALSE		Finish the Factory		Progression	10
-7		FALSE		Finish the Factory on hard difficulty		Side Quest	10
-8		TRUE		Collect the hidden heart in the Rooftops 1	Collect heart	Collection	3
-9	Trigger	TRUE		Finish Rooftops 1 without shooting	⭐ No shooting	Challenge	5
-10		TRUE		Find the hidden(?) hats and collect a total of X hats in Rooftops 2	⭐ hidden hats - hidden area begin left, windows right, flying thing at the end top left	Collection	5
-11		FALSE		Defeat the Mecha boss without taking damage, stage select is allowed	No damage	Challenge	10
-12		TRUE		Recover from having 0 fuel in the Airplane level	⭐ Recover form 0 fuel	Challenge	5
-13		TRUE		Collect the life in the Airplane level	Collect life	Collection	3
-14		TRUE		Collect the life in the Mountain level	Collect life	Collection	3
-15		TRUE		Collect the life in the Catacombs level	Collect life	Collection	3
+Order	Feature	Miss	Achievement Name	Achievement Description	Notes	Type	Points
+1		TRUE	Heart of New York	Collect a heart in the Streets	Collect heart	Collection	2
+2		TRUE	Pocket-Sized Extra Life	Collect the life in the Playroom	Collect life	Collection	2
+3	Trigger	FALSE	Mind the Gap	Finish the Metro without taking damage, stage select is allowed	No damage	Challenge	5
+4		TRUE	Pipe Dream	Collect the heart below the pipes in the Factory	⭐Hidden heart	Easter Egg	3
+5		TRUE	Off the Assembly Line	Find the hidden room in the Factory and collect a hat	⭐Hidden room	Easter Egg	2
+6		FALSE	End of the Shift	Finish the Factory		Progression	10
+7		FALSE	Overtime	Finish the Factory on hard difficulty		Side Quest	10
+8		TRUE	A Life on the Rooftops	Collect the life in the Rooftops 1	Collect life - heart in Rooftops 1 is only on Easy	Collection	3
+9	Trigger	TRUE	No Micropulsor Needed	Finish Rooftops 1 without shooting	⭐ No shooting	Challenge	5
+10	Measured	TRUE	Eight Hats High	Find the hidden hats and collect a total of 8 hats in Rooftops 2	⭐ hidden hats - hidden area begin left, windows right, flying thing at the end top left	Collection	5
+11	Trigger	FALSE	Scrap Metal	Defeat the Mecha boss without taking damage, stage select is allowed	No damage	Challenge	10
+12		TRUE	Refuelled in Mid-Air	Recover from having 0 fuel in the Airplane level	⭐ Recover form 0 fuel	Challenge	5
+13		TRUE	In Pursuit of Cyanida	Collect the life in the Airplane level	Collect life	Collection	3
+14		TRUE	Peak Performance	Collect the life in the Mountain level	Collect life	Collection	3
+15		TRUE	Buried Treasure	Collect the life in the Catacombs level	Collect life	Collection	3
 16		FALSE	Escaping the Catacombs	Finish the Catacombs		Progression	10
-17		FALSE		Finish the Catacombs on hard difficulty		Side Quest	10
-18		TRUE		Collect all 20 hats in the Swamps level	Collect all hats- ["hidden" tree coin, ...]	Collection	10
-19		TRUE		Collect the life in the Jungle	Collect life	Collection	3
-20		TRUE		Finish the River raft with full hearts	Finish with full hearts	Challenge	10
-21		TRUE		Swim at least 10 seconds without dying in the River Raft level	⭐ Swim challenge - possible?	Challenge	3
-22		TRUE		Find the hidden area in the Cave	⭐ Hidden area	Easter Egg	3
-23		TRUE		Collect the life in the Base	Collect life	Collection	3
-24		TRUE		Beat the Clown machine with only X shots, stage select is allowed	possible?	Challenge	3
-25		TRUE		Finish the Base level with at least 40 seconds left on the timer, stage select is allowed	⭐ Time trial	Time Trial	3
-26		FALSE		Defeat Cyanida and beat the game		Win	25
-27		FALSE		Defeat Cyanida on hard difficulty		Side Quest	25
-28		FALSE		Defeat Cyanida without taking damage, stage select is allowed		Challenge	10
-29		FALSE		Get a life by collecting 25 hats	⭐ Get life through hats	Challenge	5
-30		FALSE		Reach a score of at least 70,000	⭐ Reach score - TODO: verify on hard. Longplay 73k	Challenge	10
+17		FALSE	Dead Serious	Finish the Catacombs on hard difficulty		Side Quest	10
+18	Measured	TRUE	Swamp Hatter	Collect at least 20 hats in the Swamps level	Collect all hats- ["hidden" tree coin, ...]	Collection	10
+19		TRUE	Jungle Fever	Collect the life in the Jungle	Collect life	Collection	3
+20		TRUE	Spirou and Spip On the Raft	Finish the River raft with full hearts	Finish with full hearts	Challenge	10
+21	Measured%	TRUE	Ten Seconds Under	Swim at least 10 seconds without dying in the River Raft level	⭐ Swim challenge - possible?	Challenge	3
+22		TRUE	Spelunker	Find the hidden area in the Cave	⭐ Hidden area	Easter Egg	3
+23		TRUE	Behind Enemy Lines	Collect the life in the Base 1	Collect life	Collection	3
+24	Trigger	TRUE	Clown Machine	Beat the Clown machine with only X shots, stage select is allowed	possible?	Challenge	3
+25	Trigger	TRUE	Not a Second to Lose	Finish the Base level with at least 40 seconds left on the timer, stage select is allowed	⭐ Time trial	Time Trial	3
+26		FALSE	Back to Champignac	Defeat Cyanida and beat the game		Win	25
+27		FALSE	Short Circuit	Defeat Cyanida on hard difficulty		Side Quest	25
+28	Trigger	FALSE	No Recharge for Cyanida	Defeat Cyanida without taking damage, stage select is allowed		Challenge	10
+29		FALSE	Twenty-Five Hats Make a Head	Get a life by collecting 25 hats	⭐ Get life through hats	Challenge	5
+30		FALSE	High Score Hotel	Reach a score of at least 70,000	⭐ Reach score - TODO: verify on hard. Longplay 73k	Challenge	10
