@@ -9,6 +9,8 @@ const previousLevel = 0xc015; // 0xff on the title screen and in the ending
 const lives = 0xc4de; // BCD
 const hearts = 0xc4dd; // 0-4, 4 = full
 const shooting = 0xc2bc; // 0x08 for the first frames of every shot
+const bullet = 0xc2f1; // Bullet height on screen, 0x00 = no bullet
+const clownMachineHits = 0xc06d; // 0x08 = defeated
 
 const LevelEnum = {
   Streets: 0x00,
@@ -249,6 +251,27 @@ set.addAchievement({
   conditions: $(
     ...progression(LevelEnum.Rooftops1),
     ...shotPauseLock(LevelEnum.Rooftops1),
+  ),
+});
+
+// Bullet lock: the 13th bullet in the fight pauses until the fight is left (Clown machine is object 0x0f)
+const clownMachine = objectState(0x0f);
+const bulletPauseLock = (maxBullets) => [
+  ['OrNext',      'Mem',   '8bit', level,        '!=', 'Value', '', LevelEnum.Base1],
+  ['ResetNextIf', 'Mem',   '8bit', clownMachine, '!=', 'Value', '', ObjectStateEnum.Active],
+  ['AndNext',     'Delta', '8bit', bullet,       '=',  'Value', '', 0x00],
+  ['PauseIf',     'Mem',   '8bit', bullet,       '!=', 'Value', '', 0x00, maxBullets + 1],
+];
+
+set.addAchievement({
+  title: 'Clown Machine',
+  description: 'Beat the Clown machine with 12 shots or fewer, stage select is allowed',
+  points: 10,
+  conditions: $(
+    ['', 'Mem',   '8bit', level,            '=', 'Value', '', LevelEnum.Base1],
+    ['', 'Delta', '8bit', clownMachineHits, '=', 'Value', '', 0x07],
+    ['', 'Mem',   '8bit', clownMachineHits, '=', 'Value', '', 0x08],
+    ...bulletPauseLock(12),
   ),
 });
 

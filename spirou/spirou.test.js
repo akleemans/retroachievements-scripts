@@ -283,3 +283,46 @@ describe('No Micropulsor Needed', () => {
     expect(result.triggered).toBe(false);
   });
 });
+
+describe('Clown Machine', () => {
+  const cheevo = achievement('Clown Machine');
+
+  test('pops when the Clown machine is defeated with 12 bullets', () => {
+    const s = scenario('15base-defeat-clown-machine');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('clown-machine-defeated') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('clown-machine-defeated'));
+  });
+
+  test('is paused from the 13th bullet on, including bullets fired by holding B', () => {
+    const s = scenario('15base-clown-machine-bullets');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('thirteenth-bullet') - 1)).toBe('active');
+    expect(result.framesInState('paused')).toEqual([{from: s.marker('thirteenth-bullet'), to: s.lastFrame}]);
+    expect(result.triggered).toBe(false);
+  });
+
+  test('does not pop when the Clown machine is defeated after 13 bullets, bullets before the fight do not count', () => {
+    const s = scenario('15base-defeat-clown-machine-too-many-shots');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('fight-started'))).toBe('active');
+    expect(result.stateAt(s.marker('thirteenth-bullet') - 1)).toBe('active');
+    expect(result.stateAt(s.marker('thirteenth-bullet'))).toBe('paused');
+    expect(result.stateAt(s.marker('clown-machine-defeated'))).toBe('paused');
+    expect(result.triggered).toBe(false);
+  });
+
+  // TODO record 15base-defeat-clown-machine-dying again: 13+ bullets, lose the last heart, then win the next fight with 12 or fewer
+  // test('is released by a death and pops in the next fight', () => {
+  //   const s = scenario('15base-defeat-clown-machine-dying');
+  //   const result = runAchievement(cheevo, s);
+  //
+  //   expect(result.stateAt(s.marker('thirteenth-bullet'))).toBe('paused');
+  //   expect(result.stateAt(s.marker('clown-machine-despawned'))).toBe('active');
+  //   expect(result.triggeredFrame).toBe(s.marker('clown-machine-defeated'));
+  // });
+});
