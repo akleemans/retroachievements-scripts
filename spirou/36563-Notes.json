@@ -1,6 +1,11 @@
 [
   {
     "User": "adrianusk",
+    "Address": "0x000000",
+    "Note": "[General game notes]\r\nCruncheevos script: https:\/\/github.com\/akleemans\/retroachievements-scripts"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00c00d",
     "Note": "[8-bit] Input\r\nBit0 = A\r\nBit1 = B\r\nBit2 = Select\r\nBit3 = Start\r\nBit4 = Right\r\nBit5 = Left\r\nBit6 = Up\r\nBIt7 = Down"
   },
@@ -18,6 +23,11 @@
     "User": "adrianusk",
     "Address": "0x00c015",
     "Note": "[8-bit] Previous level (see 0x00c013)\r\nWritten on every level load, equals Level after losing a life\r\n0xff = Title screen or ending"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c06d",
+    "Note": "[8-bit] Clown machine hits (Base 1)\r\n0x00 = Start of the fight, +1 per hit\r\n0x08 = Defeated"
   },
   {
     "User": "adrianusk",
@@ -42,17 +52,27 @@
   {
     "User": "adrianusk",
     "Address": "0x00c2bc",
-    "Note": "[8-bit] Shooting\r\n0x00 = Not shooting\r\n0x01 = Shooting"
+    "Note": "[8-bit] Shooting (Micropulsor animation)\r\n0x00 = Not shooting\r\n0x01 = Shooting straight\r\n0x02 = Shooting up\r\n0x04 = Shooting crouched\r\n0x08 = Shot fired (first 8 frames, only once while B is held)\r\n0x10 = Shot ending"
   },
   {
     "User": "adrianusk",
     "Address": "0x00c2be",
-    "Note": "[8-bit] Bullet existing"
+    "Note": "[8-bit] Bullet existing (not reset after a hit, use 0x00c2f1 to count bullets)"
   },
   {
     "User": "adrianusk",
     "Address": "0x00c2e1",
     "Note": "[8-bit] Frame counter (main loop only, stops while paused and on menus or the level end screen)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c2f1",
+    "Note": "[8-bit] Bullet height on screen\r\n0x00 = No bullet\r\nSet when a bullet is fired (0x4e\/0x4f shooting up, 0x57 straight), back to 0x00 when it hits or disappears"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c427",
+    "Note": "[8-bit] Sound effect<br>0x12 = Shot\r\n0x15 = Hit"
   },
   {
     "User": "adrianusk",
@@ -156,6 +176,11 @@
   },
   {
     "User": "adrianusk",
+    "Address": "0x00d822",
+    "Note": "[8-bit] Object 0x02 state (see 0x00d820). Swamps: hat"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00d823",
     "Note": "[8-bit] Object 0x03 state (see 0x00d820). Metro: heart (Easy only), Cave: heart"
   },
@@ -167,12 +192,12 @@
   {
     "User": "adrianusk",
     "Address": "0x00d826",
-    "Note": "[8-bit] Object 0x06 state (see 0x00d820). Mountain: heart"
+    "Note": "[8-bit] Object 0x06 state (see 0x00d820). Mountain: heart, Swamps: hat"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d827",
-    "Note": "[8-bit] Object 0x07 state (see 0x00d820). Catacombs: life"
+    "Note": "[8-bit] Object 0x07 state (see 0x00d820). Catacombs: life, Swamps: hat"
   },
   {
     "User": "adrianusk",
@@ -187,27 +212,32 @@
   {
     "User": "adrianusk",
     "Address": "0x00d82a",
-    "Note": "[8-bit] Object 0x0a state (see 0x00d820). Aeroplane: heart"
+    "Note": "[8-bit] Object 0x0a state (see 0x00d820). Aeroplane: heart, Swamps: hat"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d82b",
-    "Note": "[8-bit] Object 0x0b state (see 0x00d820). Jungle: heart"
+    "Note": "[8-bit] Object 0x0b state (see 0x00d820). Swamps: hat, Jungle: heart"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d82d",
-    "Note": "[8-bit] Object 0x0d state (see 0x00d820). Rooftops 2: heart"
+    "Note": "[8-bit] Object 0x0d state (see 0x00d820). Rooftops 2: heart, Swamps: hat"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d82e",
+    "Note": "[8-bit] Object 0x0e state (see 0x00d820). Swamps: hat"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d82f",
-    "Note": "[8-bit] Object 0x0f state (see 0x00d820). Playroom: heart, Factory: heart (Easy only), Rooftops 1: heart (Easy only), Jungle: life, River: heart"
+    "Note": "[8-bit] Object 0x0f state (see 0x00d820). Playroom: heart, Factory: heart (Easy only), Rooftops 1: heart (Easy only), Base 1: Clown machine (0x01 from the start of the fight, also after the defeat), Jungle: life, River: heart"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d830",
-    "Note": "[8-bit] Object 0x10 state (see 0x00d820). Catacombs: heart (Easy only)"
+    "Note": "[8-bit] Object 0x10 state (see 0x00d820). Catacombs: heart (Easy only), Swamps: hat"
   },
   {
     "User": "adrianusk",
@@ -217,7 +247,7 @@
   {
     "User": "adrianusk",
     "Address": "0x00d832",
-    "Note": "[8-bit] Object 0x12 state (see 0x00d820). Base 1: heart"
+    "Note": "[8-bit] Object 0x12 state (see 0x00d820). Swamps: hat, Base 1: heart"
   },
   {
     "User": "adrianusk",
@@ -226,8 +256,18 @@
   },
   {
     "User": "adrianusk",
+    "Address": "0x00d834",
+    "Note": "[8-bit] Object 0x14 state (see 0x00d820). Swamps: hat"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d835",
+    "Note": "[8-bit] Object 0x15 state (see 0x00d820). Swamps: hat"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00d838",
-    "Note": "[8-bit] Object 0x18 state (see 0x00d820). Mountain: heart, Cave: heart (Easy only)"
+    "Note": "[8-bit] Object 0x18 state (see 0x00d820). Mountain: heart, Swamps: hat (Easy only), Cave: heart (Easy only)"
   },
   {
     "User": "adrianusk",
@@ -236,8 +276,18 @@
   },
   {
     "User": "adrianusk",
+    "Address": "0x00d83a",
+    "Note": "[8-bit] Object 0x1a state (see 0x00d820). Swamps: hat, Cave: hat"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00d83b",
     "Note": "[8-bit] Object 0x1b state (see 0x00d820). Playroom: heart"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d83c",
+    "Note": "[8-bit] Object 0x1c state (see 0x00d820). Swamps: hat, Cave: hat"
   },
   {
     "User": "adrianusk",
@@ -246,8 +296,23 @@
   },
   {
     "User": "adrianusk",
+    "Address": "0x00d83e",
+    "Note": "[8-bit] Object 0x1e state (see 0x00d820). Swamps: hat"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00d83f",
     "Note": "[8-bit] Object 0x1f state (see 0x00d820). Streets: heart"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d840",
+    "Note": "[8-bit] Object 0x20 state (see 0x00d820). Cave: hat"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d841",
+    "Note": "[8-bit] Object 0x21 state (see 0x00d820). Swamps: hat"
   },
   {
     "User": "adrianusk",
@@ -261,8 +326,33 @@
   },
   {
     "User": "adrianusk",
+    "Address": "0x00d846",
+    "Note": "[8-bit] Object 0x26 state (see 0x00d820). Swamps: hat"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d847",
+    "Note": "[8-bit] Object 0x27 state (see 0x00d820). Swamps: hat"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d849",
+    "Note": "[8-bit] Object 0x29 state (see 0x00d820). Swamps: hat"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00d84a",
     "Note": "[8-bit] Object 0x2a state (see 0x00d820). Catacombs: heart"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d84b",
+    "Note": "[8-bit] Object 0x2b state (see 0x00d820). Swamps: hat"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d84e",
+    "Note": "[8-bit] Object 0x2e state (see 0x00d820). Swamps: hat"
   },
   {
     "User": "adrianusk",

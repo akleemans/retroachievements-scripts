@@ -8,24 +8,24 @@ Order	Feature	Miss	Achievement Name	Achievement Description	Notes	Type	Points
 7		FALSE	Overtime	Finish the Factory on Hard difficulty		Side Quest	10
 8		TRUE	A Life on the Rooftops	Collect the life in Rooftops 1	Collect life (heart in Rooftops 1 is only on Easy)	Collection	3
 9	Trigger	FALSE	No Micropulsor Needed	Finish Rooftops 1 without shooting, stage select is allowed	⭐ No shooting	Challenge	5
-10	Measured	TRUE	Eight Hats High	Find the hidden hats and collect a total of 8 hats in Rooftops 2	⭐ hidden hats - hidden area begin left, windows right, flying thing at the end top left	Collection	5
+10	Measured	TRUE	Eight Hats High	Find the hidden hats and collect a total of 8 hats in Rooftops 2	⭐ hidden hats - 2 ropeline,2 hidden area begin left, 2 on windows right to long final ladder, 2 flying thing at the end top left	Collection	5
 11	Trigger	FALSE	Scrap Metal	Defeat the Mecha boss without taking damage, stage select is allowed	No damage	Challenge	10
-12		TRUE	Refuelled in Mid-Air	Recover from having 0 fuel in the Airplane level	⭐ Recover form 0 fuel	Challenge	5
-13		TRUE	In Pursuit of Cyanida	Collect the life in the Airplane level	Collect life	Collection	3
-14		TRUE	Peak Performance	Collect the life in the Mountain level	Collect life	Collection	3
-15		TRUE	Buried Treasure	Collect the life in the Catacombs level	Collect life	Collection	3
+12		TRUE	Refuelled in Mid-Air	Recover from having 0 fuel in Airplane	⭐ Recover form 0 fuel	Challenge	5
+13		TRUE	In Pursuit of Cyanida	Collect the life in Airplane	Collect life	Collection	3
+14		TRUE	Peak Performance	Collect the life in the Mountain	Collect life	Collection	3
+15		TRUE	Buried Treasure	Collect the life in the Catacombs	Collect life	Collection	3
 16		FALSE	Escaping the Catacombs	Finish the Catacombs		Progression	10
 17		FALSE	Dead Serious	Finish the Catacombs on Hard difficulty		Side Quest	10
-18	Measured	TRUE	Swamp Hatter	Collect at least 20 hats in the Swamps level	Collect all hats- ["hidden" tree coin, ...]	Collection	10
+18	Measured	TRUE	Swamp Hatter	Collect at least 18 hats in Swamps	Collect all hats ("hidden" tree hat, ...), 20 total. On Easy there's 1 more	Collection	10
 19		TRUE	Jungle Fever	Collect the life in the Jungle	Collect life	Collection	3
 20		TRUE	Spirou and Spip On the Raft	Finish the River raft with full hearts	Finish with full hearts	Challenge	10
-21	Measured%	TRUE	Ten Seconds Under	Swim at least 10 seconds without dying in the River Raft level	⭐ Swim challenge - possible?	Challenge	3
-22		TRUE	Spelunker	Find the hidden area in the Cave	⭐ Hidden area	Easter Egg	3
-23		TRUE	Behind Enemy Lines	Collect the life in the Base 1	Collect life	Collection	3
-24	Trigger	TRUE	Clown Machine	Beat the Clown machine with only X shots, stage select is allowed	possible?	Challenge	3
-25	Trigger	TRUE	Not a Second to Lose	Finish the Base level with at least 40 seconds left on the timer, stage select is allowed	⭐ Time trial	Time Trial	3
+21	Measured%	TRUE	Ten Seconds Under	Swim at least 10 seconds in River Raft	⭐ Swim challenge	Challenge	3
+22		TRUE	Spelunker	Find the hidden area in the Cave and collect a hat	⭐ Hidden area - upper right with 3 hats	Easter Egg	3
+23		TRUE	Behind Enemy Lines	Collect the life in the Base	Collect life - Base 2, with timer running	Collection	3
+24	Trigger	FALSE	Clown Machine	Beat the Clown machine with 12 shots or fewer, stage select is allowed	8 shots necessary, last part difficult because it is moving fast. 12 is definitely possible.	Challenge	10
+25	Trigger	TRUE	Not a Second to Lose	Finish Base 1 with at least 40 seconds left on the timer, stage select is allowed	⭐ Time trial	Time Trial	3
 26		FALSE	Back to Champignac	Defeat Cyanida and beat the game		Win	25
 27		FALSE	Short Circuit	Defeat Cyanida on Hard difficulty		Side Quest	25
 28	Trigger	FALSE	No Recharge for Cyanida	Defeat Cyanida without taking damage, stage select is allowed		Challenge	10
 29		FALSE	Twenty-Five Hats Make a Head	Get a life by collecting 25 hats	⭐ Get life through hats	Challenge	5
-30		FALSE	High Score Hotel	Reach a score of at least 70,000	⭐ Reach score - TODO: verify on hard. Longplay 73k	Challenge	10
+30		FALSE	High Score Hotel	Reach a score of at least 70,000	⭐ Reach score. Longplay has 73k	Challenge	10
