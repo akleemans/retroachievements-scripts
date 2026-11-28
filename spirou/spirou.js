@@ -7,6 +7,8 @@ const nextLevel = 0xc014; // 0xff while playing
 const difficulty = 0xc5e5;
 const previousLevel = 0xc015; // 0xff on the title screen and in the ending
 const lives = 0xc4de; // BCD
+const hearts = 0xc4dd; // 0-4, 4 = full
+const shooting = 0xc2bc; // 0x08 for the first frames of every shot
 
 const LevelEnum = {
   Streets: 0x00,
@@ -39,7 +41,7 @@ const objectStateTable = 0xd820;
 const objectState = (objectId) => objectStateTable + objectId;
 const ObjectStateEnum = {
   Active: 0x01,
-  HeartCollected: 0x02,
+  Collected: 0x02, // Heart, hat or fuel
   LifeCollected: 0x04,
 };
 
@@ -53,7 +55,6 @@ const cheatPauseLock = () => [
 ];
 
 // New run: game over (lives 0 -> 3) or the ending (Cyanida boss -> Streets)
-// Previous level 0xff tells the ending apart from a cheat code jump to the Streets
 const newRunReset = () => [
   ['AndNext', 'Delta', '8bit', lives,         '=', 'Value', '', 0x00],
   ['ResetIf', 'Mem',   '8bit', lives,         '=', 'Value', '', 0x03],
@@ -75,23 +76,44 @@ const progression = (levelId, hard) => {
   return arr;
 };
 
-// Collectable picked up: its object state goes from active to collected
-const collected = (levelId, objectId, state) => [
-  ['', 'Mem',   '8bit', level,                 '=', 'Value', '', levelId],
+// Object picked up: its state goes from active to collected
+const objectCollected = (objectId, state) => [
   ['', 'Delta', '8bit', objectState(objectId), '=', 'Value', '', ObjectStateEnum.Active],
   ['', 'Mem',   '8bit', objectState(objectId), '=', 'Value', '', state],
 ];
 
+// Collectable picked up in the given level
+const collected = (levelId, objectId, state) => [
+  ['', 'Mem', '8bit', level, '=', 'Value', '', levelId],
+  ...objectCollected(objectId, state),
+];
+
+// Damage lock (a heart or a life lost): cleared outside the given level, so it holds until the level is entered again
+const damagePauseLock = (levelId) => [
+  ['ResetNextIf', 'Mem',   '8bit', level,  '!=', 'Value', '',     levelId],
+  ['PauseIf',     'Delta', '8bit', hearts, '>',  'Mem',   '8bit', hearts,  1],
+  ['ResetNextIf', 'Mem',   '8bit', level,  '!=', 'Value', '',     levelId],
+  ['PauseIf',     'Delta', '8bit', lives,  '>',  'Mem',   '8bit', lives,   1],
+];
+
+// Shot lock: cleared outside the given level, so it holds until the level is entered again
+const shotPauseLock = (levelId) => [
+  ['ResetNextIf', 'Mem', '8bit', level,    '!=', 'Value', '', levelId],
+  ['PauseIf',     'Mem', '8bit', shooting, '=',  'Value', '', 0x08,    1],
+];
+
+const alwaysFalse = () => [['', 'Value', '', 0, '=', 'Value', '', 1]];
+
 /* ----------------------------- */
 
 set.addAchievement({
-  title: 'TODO heart in the streets',
+  title: 'Heart of New York',
   description: 'Collect a heart in the Streets',
   points: 2,
   type: 'missable',
   conditions: {
     core: $(
-      ...collected(LevelEnum.Streets, 0x1f, ObjectStateEnum.HeartCollected),
+      ...collected(LevelEnum.Streets, 0x1f, ObjectStateEnum.Collected),
       ...cheatPauseLock(),
     ),
     alt1: $(
@@ -100,9 +122,72 @@ set.addAchievement({
   },
 });
 
+set.addAchievement({
+  title: 'Pocket-Sized Extra Life',
+  description: 'Collect the life in the Playroom',
+  points: 2,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ...collected(LevelEnum.Playroom, 0x11, ObjectStateEnum.LifeCollected),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
 
 set.addAchievement({
-  title: 'TODO Finish the Factory',
+  title: 'Mind the Gap',
+  description: 'Finish the Metro without taking damage, stage select is allowed',
+  points: 5,
+  conditions: $(
+    ...progression(LevelEnum.Metro),
+    ...damagePauseLock(LevelEnum.Metro),
+  ),
+});
+
+set.addAchievement({
+  title: 'Pipe Dream',
+  description: 'Collect the heart below the pipes in the Factory',
+  points: 3,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ...collected(LevelEnum.Factory, 0x25, ObjectStateEnum.Collected),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+// One alt per hat of the hidden room (objects 0x40-0x43)
+set.addAchievement({
+  title: 'Off the Assembly Line',
+  description: 'Find the hidden room in the Factory and collect a hat',
+  points: 2,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ['', 'Mem', '8bit', level, '=', 'Value', '', LevelEnum.Factory],
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...alwaysFalse(),
+      ...newRunReset(),
+    ),
+    alt2: $(...objectCollected(0x40, ObjectStateEnum.Collected)),
+    alt3: $(...objectCollected(0x41, ObjectStateEnum.Collected)),
+    alt4: $(...objectCollected(0x42, ObjectStateEnum.Collected)),
+    alt5: $(...objectCollected(0x43, ObjectStateEnum.Collected)),
+  },
+});
+
+set.addAchievement({
+  title: 'End of the Shift',
   description: 'Finish the Factory',
   points: 10,
   type: 'progression',
@@ -117,5 +202,45 @@ set.addAchievement({
   },
 });
 
+set.addAchievement({
+  title: 'Overtime',
+  description: 'Finish the Factory on Hard difficulty',
+  points: 10,
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.Factory, true),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'A Life on the Rooftops',
+  description: 'Collect the life in Rooftops 1',
+  points: 3,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ...collected(LevelEnum.Rooftops1, 0x00, ObjectStateEnum.LifeCollected),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'No Micropulsor Needed',
+  description: 'Finish Rooftops 1 without shooting, stage select is allowed',
+  points: 5,
+  conditions: $(
+    ...progression(LevelEnum.Rooftops1),
+    ...shotPauseLock(LevelEnum.Rooftops1),
+  ),
+});
 
 export default set;
