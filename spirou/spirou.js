@@ -107,6 +107,7 @@ const alwaysFalse = () => [['', 'Value', '', 0, '=', 'Value', '', 1]];
 /* ----------------------------- */
 
 set.addAchievement({
+  id: 656409,
   title: 'Heart of New York',
   description: 'Collect a heart in the Streets',
   points: 2,
@@ -123,6 +124,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656410,
   title: 'Pocket-Sized Extra Life',
   description: 'Collect the life in the Playroom',
   points: 2,
@@ -139,6 +141,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656411,
   title: 'Mind the Gap',
   description: 'Finish the Metro without taking damage, stage select is allowed',
   points: 5,
@@ -149,6 +152,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656412,
   title: 'Pipe Dream',
   description: 'Collect the heart below the pipes in the Factory',
   points: 3,
@@ -166,6 +170,7 @@ set.addAchievement({
 
 // One alt per hat of the hidden room (objects 0x40-0x43)
 set.addAchievement({
+  id: 656413,
   title: 'Off the Assembly Line',
   description: 'Find the hidden room in the Factory and collect a hat',
   points: 2,
@@ -187,6 +192,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656414,
   title: 'End of the Shift',
   description: 'Finish the Factory',
   points: 10,
@@ -203,6 +209,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656415,
   title: 'Overtime',
   description: 'Finish the Factory on Hard difficulty',
   points: 10,
@@ -218,6 +225,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656416,
   title: 'A Life on the Rooftops',
   description: 'Collect the life in Rooftops 1',
   points: 3,
@@ -234,6 +242,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656417,
   title: 'No Micropulsor Needed',
   description: 'Finish Rooftops 1 without shooting, stage select is allowed',
   points: 5,
