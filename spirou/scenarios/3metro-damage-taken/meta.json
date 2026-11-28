@@ -56,12 +56,12 @@
     {
       "address": "0xc2bc",
       "size": "u8",
-      "label": "Shooting"
+      "label": "Shooting (Micropulsor animation)"
     },
     {
       "address": "0xc2be",
       "size": "u8",
-      "label": "Bullet existing"
+      "label": "Bullet existing (not reset after a hit, use 0x00c2f1 to count bullets)"
     },
     {
       "address": "0xc2e1",
@@ -181,12 +181,12 @@
     {
       "address": "0xd826",
       "size": "u8",
-      "label": "Object 0x06 state (see 0x00d820). Mountain: heart"
+      "label": "Object 0x06 state (see 0x00d820). Mountain: heart, Swamps: hat"
     },
     {
       "address": "0xd827",
       "size": "u8",
-      "label": "Object 0x07 state (see 0x00d820). Catacombs: life"
+      "label": "Object 0x07 state (see 0x00d820). Catacombs: life, Swamps: hat"
     },
     {
       "address": "0xd828",
@@ -201,27 +201,27 @@
     {
       "address": "0xd82a",
       "size": "u8",
-      "label": "Object 0x0a state (see 0x00d820). Aeroplane: heart"
+      "label": "Object 0x0a state (see 0x00d820). Aeroplane: heart, Swamps: hat"
     },
     {
       "address": "0xd82b",
       "size": "u8",
-      "label": "Object 0x0b state (see 0x00d820). Jungle: heart"
+      "label": "Object 0x0b state (see 0x00d820). Swamps: hat, Jungle: heart"
     },
     {
       "address": "0xd82d",
       "size": "u8",
-      "label": "Object 0x0d state (see 0x00d820). Rooftops 2: heart"
+      "label": "Object 0x0d state (see 0x00d820). Rooftops 2: heart, Swamps: hat"
     },
     {
       "address": "0xd82f",
       "size": "u8",
-      "label": "Object 0x0f state (see 0x00d820). Playroom: heart, Factory: heart (Easy only), Rooftops 1: heart (Easy only), Jungle: life, River: heart"
+      "label": "Object 0x0f state (see 0x00d820). Playroom: heart, Factory: heart (Easy only), Rooftops 1: heart (Easy only), Base 1: Clown machine (0x01 from the start of the fight, also after the defeat), Jungle: life, River: heart"
     },
     {
       "address": "0xd830",
       "size": "u8",
-      "label": "Object 0x10 state (see 0x00d820). Catacombs: heart (Easy only)"
+      "label": "Object 0x10 state (see 0x00d820). Catacombs: heart (Easy only), Swamps: hat"
     },
     {
       "address": "0xd831",
@@ -231,7 +231,7 @@
     {
       "address": "0xd832",
       "size": "u8",
-      "label": "Object 0x12 state (see 0x00d820). Base 1: heart"
+      "label": "Object 0x12 state (see 0x00d820). Swamps: hat, Base 1: heart"
     },
     {
       "address": "0xd833",
@@ -241,7 +241,7 @@
     {
       "address": "0xd838",
       "size": "u8",
-      "label": "Object 0x18 state (see 0x00d820). Mountain: heart, Cave: heart (Easy only)"
+      "label": "Object 0x18 state (see 0x00d820). Mountain: heart, Swamps: hat (Easy only), Cave: heart (Easy only)"
     },
     {
       "address": "0xd839",
