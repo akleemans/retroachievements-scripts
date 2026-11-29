@@ -16,6 +16,8 @@ Sets:
 * [Koneko Monogatari (FDS)](/koneko) | 2026-10-31 | [RA](https://retroachievements.org/game/6821) - FDS game for the DevJam
 * [Last Action Hero (GB)](/last-action-hero) | 2026-11-20 | [RA](https://retroachievements.org/game/2459)
 * [Riven: The Sequel to Myst (PSX)](/riven) | unreleased | [RA](https://retroachievements.org/game/5304)
+* [Spirou](/spirou) | unreleased | [RA](https://retroachievements.org/game/36563)
+* [Spider-Man 3: Invasion of the Spider-Slayers](/spiderman3) | unreleased | [RA](https://retroachievements.org/game/2570)
 
 ## Setup
 
