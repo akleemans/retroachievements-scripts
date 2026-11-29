@@ -1,0 +1,402 @@
+{
+  "name": "6rooftops2-all-hats",
+  "description": "Rooftops 2 on Easy: collect all 8 hats, take damage and collect the heart in between",
+  "game": "Spirou",
+  "console": "GB",
+  "firstFrame": 654,
+  "markers": {
+    "scenario-start": 654,
+    "first-hat-collected": 693,
+    "damage-taken": 1877,
+    "heart-collected": 3814,
+    "seventh-hat-collected": 4574,
+    "last-hat-collected": 4606
+  },
+  "addresses": [
+    {
+      "address": "0x0000",
+      "size": "u8",
+      "label": "[General game notes]"
+    },
+    {
+      "address": "0xc00d",
+      "size": "u8",
+      "label": "Input"
+    },
+    {
+      "address": "0xc013",
+      "size": "u8",
+      "label": "Level"
+    },
+    {
+      "address": "0xc014",
+      "size": "u8",
+      "label": "Next level - Finishing a level writes Level + 1. The cheat code level select first writes the current level, then the selected one."
+    },
+    {
+      "address": "0xc015",
+      "size": "u8",
+      "label": "Previous level (see 0x00c013)"
+    },
+    {
+      "address": "0xc06d",
+      "size": "u8",
+      "label": "Clown machine hits (Base 1)"
+    },
+    {
+      "address": "0xc142",
+      "size": "u8",
+      "label": "Pause activated (music stops playing)"
+    },
+    {
+      "address": "0xc18e",
+      "size": "u8",
+      "label": "Paused - The cheat code (Down, Down, B, Left, Right, A, Down, Up, A) is entered while paused and opens a level select"
+    },
+    {
+      "address": "0xc1f2",
+      "size": "u8",
+      "label": "Swimming in River raft (?1)"
+    },
+    {
+      "address": "0xc2b1",
+      "size": "u8",
+      "label": "Swimming (in the water in the River raft or the Cave)"
+    },
+    {
+      "address": "0xc2bc",
+      "size": "u8",
+      "label": "Shooting (Micropulsor animation)"
+    },
+    {
+      "address": "0xc2be",
+      "size": "u8",
+      "label": "Bullet existing (not reset after a hit, use 0x00c2f1 to count bullets)"
+    },
+    {
+      "address": "0xc2e1",
+      "size": "u8",
+      "label": "Frame counter (main loop only, stops while paused and on menus or the level end screen)"
+    },
+    {
+      "address": "0xc2f1",
+      "size": "u8",
+      "label": "Bullet height on screen"
+    },
+    {
+      "address": "0xc427",
+      "size": "u8",
+      "label": "Sound effect<br>0x12 = Shot"
+    },
+    {
+      "address": "0xc4d2",
+      "size": "u8",
+      "label": "Language"
+    },
+    {
+      "address": "0xc4d9",
+      "size": "u8",
+      "label": "Factory secret room unlocked (stable?)"
+    },
+    {
+      "address": "0xc4dc",
+      "size": "u8",
+      "label": "[BCD] Hats - Kept across levels. On the level end screen 25 hats are traded for a life (repeated while 25 or more)"
+    },
+    {
+      "address": "0xc4dd",
+      "size": "u8",
+      "label": "Hearts - Set to 0x04 after losing a life and on a new game, raised to 0x01 at the end of a level if 0x00"
+    },
+    {
+      "address": "0xc4de",
+      "size": "u8",
+      "label": "[BCD] Lives - Game over when a life is lost at 0x00"
+    },
+    {
+      "address": "0xc4df",
+      "size": "u8",
+      "label": "Fuel in Aeroplane level"
+    },
+    {
+      "address": "0xc4e7",
+      "size": "u8",
+      "label": "Score (ones)"
+    },
+    {
+      "address": "0xc4e8",
+      "size": "u8",
+      "label": "Score (tens)"
+    },
+    {
+      "address": "0xc4e9",
+      "size": "u8",
+      "label": "Score (hundreds)"
+    },
+    {
+      "address": "0xc4ea",
+      "size": "u8",
+      "label": "Score (thousands)"
+    },
+    {
+      "address": "0xc4eb",
+      "size": "u8",
+      "label": "Score (10k)"
+    },
+    {
+      "address": "0xc4ec",
+      "size": "u8",
+      "label": "Score (100k)"
+    },
+    {
+      "address": "0xc5e3",
+      "size": "u8",
+      "label": "Music Option"
+    },
+    {
+      "address": "0xc5e4",
+      "size": "u8",
+      "label": "FX Option"
+    },
+    {
+      "address": "0xc5e5",
+      "size": "u8",
+      "label": "Difficulty - Set in the options or by a password. Some objects only spawn on some difficulties (see 0x00d820)"
+    },
+    {
+      "address": "0xc5eb",
+      "size": "u8",
+      "label": "Password known - Reset on power-on and after the ending, kept after a game over"
+    },
+    {
+      "address": "0xc5f0",
+      "size": "u8",
+      "label": "Base 2 timer (ones), counts down by 1 every 90 frames"
+    },
+    {
+      "address": "0xc5f1",
+      "size": "u8",
+      "label": "Base 2 timer (tens)"
+    },
+    {
+      "address": "0xd820",
+      "size": "u8",
+      "label": "Object 0x00 state, start of the object state table"
+    },
+    {
+      "address": "0xd821",
+      "size": "u8",
+      "label": "Object 0x01 state (see 0x00d820). Rooftops 2: hat, Aeroplane: heart"
+    },
+    {
+      "address": "0xd822",
+      "size": "u8",
+      "label": "Object 0x02 state (see 0x00d820). Rooftops 2: hat, Swamps: hat"
+    },
+    {
+      "address": "0xd823",
+      "size": "u8",
+      "label": "Object 0x03 state (see 0x00d820). Metro: heart (Easy only), Cave: heart"
+    },
+    {
+      "address": "0xd824",
+      "size": "u8",
+      "label": "Object 0x04 state (see 0x00d820). Base 2: life (Easy only)"
+    },
+    {
+      "address": "0xd825",
+      "size": "u8",
+      "label": "Object 0x05 state (see 0x00d820). Rooftops 2: hat"
+    },
+    {
+      "address": "0xd826",
+      "size": "u8",
+      "label": "Object 0x06 state (see 0x00d820). Mountain: heart, Swamps: hat"
+    },
+    {
+      "address": "0xd827",
+      "size": "u8",
+      "label": "Object 0x07 state (see 0x00d820). Catacombs: life, Swamps: hat"
+    },
+    {
+      "address": "0xd828",
+      "size": "u8",
+      "label": "Object 0x08 state (see 0x00d820). Aeroplane: life"
+    },
+    {
+      "address": "0xd829",
+      "size": "u8",
+      "label": "Object 0x09 state (see 0x00d820). Rooftops 2: hat, Base 1: heart"
+    },
+    {
+      "address": "0xd82a",
+      "size": "u8",
+      "label": "Object 0x0a state (see 0x00d820). Rooftops 2: hat, Aeroplane: heart, Swamps: hat"
+    },
+    {
+      "address": "0xd82b",
+      "size": "u8",
+      "label": "Object 0x0b state (see 0x00d820). Swamps: hat, Jungle: heart"
+    },
+    {
+      "address": "0xd82d",
+      "size": "u8",
+      "label": "Object 0x0d state (see 0x00d820). Rooftops 2: heart, Swamps: hat"
+    },
+    {
+      "address": "0xd82e",
+      "size": "u8",
+      "label": "Object 0x0e state (see 0x00d820). Swamps: hat"
+    },
+    {
+      "address": "0xd82f",
+      "size": "u8",
+      "label": "Object 0x0f state (see 0x00d820). Playroom: heart, Factory: heart (Easy only), Rooftops 1: heart (Easy only), Rooftops 2: hat, Jungle: life, River: heart, Base 1: Clown machine (0x01 from the start of the fight, also after the defeat)"
+    },
+    {
+      "address": "0xd830",
+      "size": "u8",
+      "label": "Object 0x10 state (see 0x00d820). Rooftops 2: hat, Catacombs: heart (Easy only), Swamps: hat"
+    },
+    {
+      "address": "0xd831",
+      "size": "u8",
+      "label": "Object 0x11 state (see 0x00d820). Playroom: life, Jungle: heart"
+    },
+    {
+      "address": "0xd832",
+      "size": "u8",
+      "label": "Object 0x12 state (see 0x00d820). Swamps: hat, Base 1: heart"
+    },
+    {
+      "address": "0xd833",
+      "size": "u8",
+      "label": "Object 0x13 state (see 0x00d820). Base 1: life"
+    },
+    {
+      "address": "0xd834",
+      "size": "u8",
+      "label": "Object 0x14 state (see 0x00d820). Swamps: hat"
+    },
+    {
+      "address": "0xd835",
+      "size": "u8",
+      "label": "Object 0x15 state (see 0x00d820). Swamps: hat"
+    },
+    {
+      "address": "0xd838",
+      "size": "u8",
+      "label": "Object 0x18 state (see 0x00d820). Mountain: heart, Swamps: hat (Easy only), Cave: heart (Easy only)"
+    },
+    {
+      "address": "0xd839",
+      "size": "u8",
+      "label": "Object 0x19 state (see 0x00d820). Mountain: life"
+    },
+    {
+      "address": "0xd83a",
+      "size": "u8",
+      "label": "Object 0x1a state (see 0x00d820). Swamps: hat, Cave: hat"
+    },
+    {
+      "address": "0xd83b",
+      "size": "u8",
+      "label": "Object 0x1b state (see 0x00d820). Playroom: heart"
+    },
+    {
+      "address": "0xd83c",
+      "size": "u8",
+      "label": "Object 0x1c state (see 0x00d820). Swamps: hat, Cave: hat"
+    },
+    {
+      "address": "0xd83d",
+      "size": "u8",
+      "label": "Object 0x1d state (see 0x00d820). Swamps: heart (Easy only)"
+    },
+    {
+      "address": "0xd83e",
+      "size": "u8",
+      "label": "Object 0x1e state (see 0x00d820). Swamps: hat"
+    },
+    {
+      "address": "0xd83f",
+      "size": "u8",
+      "label": "Object 0x1f state (see 0x00d820). Streets: heart"
+    },
+    {
+      "address": "0xd840",
+      "size": "u8",
+      "label": "Object 0x20 state (see 0x00d820). Cave: hat"
+    },
+    {
+      "address": "0xd841",
+      "size": "u8",
+      "label": "Object 0x21 state (see 0x00d820). Swamps: hat"
+    },
+    {
+      "address": "0xd842",
+      "size": "u8",
+      "label": "Object 0x22 state (see 0x00d820). Metro: heart"
+    },
+    {
+      "address": "0xd845",
+      "size": "u8",
+      "label": "Object 0x25 state (see 0x00d820). Factory: heart"
+    },
+    {
+      "address": "0xd846",
+      "size": "u8",
+      "label": "Object 0x26 state (see 0x00d820). Swamps: hat"
+    },
+    {
+      "address": "0xd847",
+      "size": "u8",
+      "label": "Object 0x27 state (see 0x00d820). Swamps: hat"
+    },
+    {
+      "address": "0xd849",
+      "size": "u8",
+      "label": "Object 0x29 state (see 0x00d820). Swamps: hat"
+    },
+    {
+      "address": "0xd84a",
+      "size": "u8",
+      "label": "Object 0x2a state (see 0x00d820). Catacombs: heart"
+    },
+    {
+      "address": "0xd84b",
+      "size": "u8",
+      "label": "Object 0x2b state (see 0x00d820). Swamps: hat"
+    },
+    {
+      "address": "0xd84e",
+      "size": "u8",
+      "label": "Object 0x2e state (see 0x00d820). Swamps: hat"
+    },
+    {
+      "address": "0xd860",
+      "size": "u8",
+      "label": "Object 0x40 state (see 0x00d820). Factory: hat (hidden room)"
+    },
+    {
+      "address": "0xd861",
+      "size": "u8",
+      "label": "Object 0x41 state (see 0x00d820). Factory: hat (hidden room)"
+    },
+    {
+      "address": "0xd862",
+      "size": "u8",
+      "label": "Object 0x42 state (see 0x00d820). Factory: hat (hidden room)"
+    },
+    {
+      "address": "0xd863",
+      "size": "u8",
+      "label": "Object 0x43 state (see 0x00d820). Factory: hat (hidden room)"
+    },
+    {
+      "address": "0xdff6",
+      "size": "u8",
+      "label": "Stack slot: Cheat code tracking. DO NOT USE - not stable"
+    }
+  ]
+}
