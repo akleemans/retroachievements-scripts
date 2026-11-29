@@ -283,6 +283,7 @@ set.addAchievement({
 const rooftops2Hats = [0x00, 0x01, 0x02, 0x05, 0x09, 0x0a, 0x0f, 0x10];
 
 set.addAchievement({
+  id: 656843,
   title: 'Eight Hats High',
   description: 'Find the hidden hats and collect a total of 8 hats in Rooftops 2',
   points: 5,
@@ -300,6 +301,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656844,
   title: 'Scrap Metal',
   description: 'Defeat the Mecha boss without taking damage, stage select is allowed',
   points: 10,
@@ -318,6 +320,7 @@ const fuelRanOut = () => [
 ];
 
 set.addAchievement({
+  id: 656845,
   title: 'Refuelled in Mid-Air',
   description: 'Recover from having 0 fuel in the Aeroplane',
   points: 5,
@@ -337,6 +340,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656846,
   title: 'In Pursuit of Cyanida',
   description: 'Collect the life in the Aeroplane',
   points: 3,
@@ -353,6 +357,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656847,
   title: 'Peak Performance',
   description: 'Collect the life in the Mountain',
   points: 3,
@@ -369,6 +374,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656848,
   title: 'Buried Treasure',
   description: 'Collect the life in the Catacombs',
   points: 3,
@@ -385,6 +391,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656849,
   title: 'Escaping the Catacombs',
   description: 'Finish the Catacombs',
   points: 10,
@@ -401,6 +408,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656850,
   title: 'Dead Serious',
   description: 'Finish the Catacombs on Hard difficulty',
   points: 10,
@@ -422,6 +430,7 @@ const swampsHats = [
 ];
 
 set.addAchievement({
+  id: 656851,
   title: 'Swamp Hatter',
   description: 'Collect at least 18 hats in the Swamps',
   points: 10,
@@ -439,6 +448,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656852,
   title: 'Jungle Fever',
   description: 'Collect the life in the Jungle',
   points: 3,
@@ -455,6 +465,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656853,
   title: 'Spirou and Spip on the Raft',
   description: 'Finish the River Raft with full hearts',
   points: 10,
@@ -471,8 +482,8 @@ set.addAchievement({
   },
 });
 
-// Swim lock (alt 1): set outside the River and on a lost life, cleared by the 600th frame of a swim in a row
 set.addAchievement({
+  id: 656854,
   title: 'Ten Seconds Under',
   description: 'Swim continuously for at least 10 seconds in the River Raft and finish the level',
   points: 10,
@@ -482,6 +493,7 @@ set.addAchievement({
       ...progression(LevelEnum.River, {trigger: true}),
       ...cheatPauseLock(),
     ),
+    // Swim lock: set outside the River and on a lost life, cleared by the 600th frame of a swim in a row
     alt1: $(
       ['PauseIf',     'Mem',   '8bit', paused,   '=',  'Value', '', 0x01],
       ['ResetNextIf', 'Mem',   '8bit', swimming, '=',  'Value', '', 0x00],
@@ -504,6 +516,7 @@ set.addAchievement({
 
 // One alt per hat of the hidden area (objects 0x1a, 0x1c, 0x20)
 set.addAchievement({
+  id: 656855,
   title: 'Spelunker',
   description: 'Find the hidden area in the Cave and collect a hat',
   points: 3,
@@ -524,6 +537,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656856,
   title: 'Behind Enemy Lines',
   description: 'Collect the hidden life in the Base',
   points: 3,
@@ -549,6 +563,7 @@ const bulletPauseLock = (maxBullets) => [
 ];
 
 set.addAchievement({
+  id: 656857,
   title: 'Clown Machine',
   description: 'Beat the Clown machine with 12 shots or fewer, stage select is allowed',
   points: 10,
@@ -563,6 +578,7 @@ set.addAchievement({
 
 // Base 2 timer: 40 or more left means a tens digit of 4 or more
 set.addAchievement({
+  id: 656858,
   title: 'Not a Second to Lose',
   description: 'Finish the second part of Base with at least 40 seconds left on the timer, stage select is allowed',
   points: 3,
@@ -573,6 +589,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656859,
   title: 'Back to Champignac',
   description: 'Defeat Cyanida and beat the game',
   points: 25,
@@ -589,6 +606,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656860,
   title: 'Short Circuit',
   description: 'Defeat Cyanida on Hard difficulty',
   points: 25,
@@ -604,6 +622,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656861,
   title: 'No Recharge for Cyanida',
   description: 'Defeat Cyanida without taking damage, stage select is allowed',
   points: 10,
@@ -615,6 +634,7 @@ set.addAchievement({
 
 // Hat trade: lives go up on the level end screen (Next level = Level + 1)
 set.addAchievement({
+  id: 656862,
   title: 'Twenty-Five Hats Make a Head',
   description: 'Get a life by collecting 25 hats',
   points: 5,
@@ -632,6 +652,7 @@ set.addAchievement({
 });
 
 set.addAchievement({
+  id: 656863,
   title: 'High Score Hotel',
   description: 'Reach a score of at least 70,000',
   points: 10,
