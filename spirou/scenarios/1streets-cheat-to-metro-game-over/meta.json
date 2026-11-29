@@ -9,7 +9,8 @@
     "cheat-menu-opened": 54245,
     "metro-loaded": 54710,
     "last-life-lost-in-metro": 55026,
-    "game-over-new-game": 55526
+    "game-over-new-game": 55526,
+    "streets-loaded-after-game-over": 55562
   },
   "addresses": [
     {

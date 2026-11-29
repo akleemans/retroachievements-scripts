@@ -16,6 +16,7 @@ const swimming = 0xc2b1;
 const fuel = 0xc4df; // 0x09 = full
 const score10k = 0xc4eb;
 const score100k = 0xc4ec;
+const scoreDigits = [0xc4ec, 0xc4eb, 0xc4ea, 0xc4e9, 0xc4e8, 0xc4e7]; // 100k to ones, one decimal digit each
 const baseTimerTens = 0xc5f1;
 
 const LevelEnum = {
@@ -645,6 +646,53 @@ set.addAchievement({
     ),
     alt1: $(
       ...newRunReset(),
+    ),
+  },
+});
+
+/* ========= LEADERBOARDS ========= */
+
+// Score: AddSource for the 100k to tens digits, the caller adds the ones digit
+const addScore = (type) => scoreDigits.slice(0, 5).map((address, i) =>
+  ['AddSource', type, '8bit', address, '*', 'Value', '', 10 ** (5 - i)]);
+const scoreOnes = scoreDigits[5];
+
+set.addLeaderboard({
+  title: 'High Score',
+  description: 'Score the most points',
+  lowerIsBetter: false,
+  type: 'SCORE',
+  conditions: {
+    start: {
+      core: $(
+        // Stage select lock, released when a new run loads the Streets with a score of 0
+        ['AndNext',     'Delta', '8bit', nextLevel, '=', 'Value', '', 0x00],
+        ['AndNext',     'Mem',   '8bit', nextLevel, '=', 'Value', '', 0xff],
+        ['AndNext',     'Mem',   '8bit', level,     '=', 'Value', '', LevelEnum.Streets],
+        ...addScore('Mem'),
+        ['ResetNextIf', 'Mem',   '8bit', scoreOnes, '=', 'Value', '', 0],
+        // A game over in the Streets also writes Next level 0xff -> 0x00, but changes the lives
+        ['AndNext',     'Delta', '8bit', lives,     '=', 'Mem',   '8bit', lives],
+        ...cheatPauseLock(),
+      ),
+      // Game over: lives 0 -> 3 and Next level 0xff -> 0x00 (a new game from the title writes 0x00 -> 0xff)
+      alt1: $(
+        ['', 'Delta', '8bit', lives,     '=', 'Value', '', 0x00],
+        ['', 'Mem',   '8bit', lives,     '=', 'Value', '', 0x03],
+        ['', 'Delta', '8bit', nextLevel, '=', 'Value', '', 0xff],
+        ['', 'Mem',   '8bit', nextLevel, '=', 'Value', '', 0x00],
+      ),
+      // Game beaten
+      alt2: $(
+        ...progression(LevelEnum.CyanidaBoss),
+      ),
+    },
+    cancel: '0=1',
+    submit: '0=0',
+    value: $(
+      // Delta: the score is already 0 on the game over frame
+      ...addScore('Delta'),
+      ['Measured', 'Delta', '8bit', scoreOnes],
     ),
   },
 });

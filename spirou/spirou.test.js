@@ -816,3 +816,86 @@ describe('High Score Hotel', () => {
     expect(result.triggered).toBe(false);
   });
 });
+
+/* ========= LEADERBOARDS ========= */
+
+const leaderboard = (title) => Object.values(set.leaderboards).find((l) => l.title === title);
+
+// Use LB start/cancel/submit as conditions like achievement
+const lbTrigger = (lb, part) => ({conditions: lb.conditions[part]});
+
+// Make value expression parseable as a trigger while measuredAt() still reports the value
+const lbValue = (lb) => {
+  const groups = lb.conditions.value;
+  if (groups.length > 1) throw new Error(`leaderboard "${lb.title}": max-of ($) values are not supported`);
+  const conditions = groups[0].map((condition) => `${condition}`);
+  const measured = conditions.pop();
+  if (/[<>=!]/.test(measured)) {
+    conditions.push(`${measured}.4294967295.`);
+  } else {
+    // Modified value can't take a comparison, move it to an AddSource
+    conditions.push(measured.replace(/^M:/, 'A:'), 'M:0>=4294967295');
+  }
+  return conditions.join('_');
+};
+
+describe('Leaderboard: High Score', () => {
+  const lb = leaderboard('High Score');
+
+  const gamesBeaten = [
+    {name: '16cyanida-defeat', score: 90925},
+    {name: '17cyanida-beat', score: 89925},
+    {name: '17-cyanida-beat-hard', score: 91525},
+  ];
+
+  for (const {name, score} of gamesBeaten) {
+    test(`submits ${score} when Cyanida is defeated (${name})`, () => {
+      const s = scenario(name);
+      const start = runAchievement(lbTrigger(lb, 'start'), s);
+      const value = runAchievement(lbValue(lb), s);
+
+      expect(start.triggeredFrame).toBe(s.marker('cyanida-defeated'));
+      expect(value.measuredAt(s.marker('cyanida-defeated'))).toBe(score);
+    });
+  }
+
+  test('submits on game over, the score is cleared on that frame', () => {
+    const s = scenario('score-points-then-game-over');
+    const start = runAchievement(lbTrigger(lb, 'start'), s);
+    const value = runAchievement(lbValue(lb), s);
+
+    // Lives lost with lives left don't submit
+    expect(start.triggeredFrame).toBe(s.marker('game-over-new-game'));
+    expect(value.measuredAt(s.marker('last-life-lost'))).toBe(3075);
+    expect(value.measuredAt(s.marker('game-over-new-game'))).toBe(3075);
+    expect(value.measuredAt(s.marker('game-over-new-game') + 1)).toBe(0);
+  });
+
+  test('submits on game over without points', () => {
+    const s = scenario('1streets-game-over');
+    const start = runAchievement(lbTrigger(lb, 'start'), s);
+    const value = runAchievement(lbValue(lb), s);
+
+    // No points were scored in this recording
+    expect(start.wasEver('paused')).toBe(false);
+    expect(start.triggeredFrame).toBe(s.marker('game-over-new-game'));
+    expect(value.measuredAt(s.marker('game-over-new-game'))).toBe(0);
+  });
+
+  test('does not submit a game over after stage select, the lock is released when the Streets are loaded again', () => {
+    const s = scenario('1streets-cheat-to-metro-game-over');
+    const start = runAchievement(lbTrigger(lb, 'start'), s);
+
+    const streetsLoaded = s.marker('streets-loaded-after-game-over');
+    expect(start.framesInState('paused')).toEqual([{from: s.marker('cheat-menu-opened'), to: streetsLoaded - 1}]);
+    expect(start.triggered).toBe(false);
+  });
+
+  test('does not submit when Cyanida is defeated after stage select', () => {
+    const s = scenario('17-cyanida-beat-stage-select-no-damage');
+    const start = runAchievement(lbTrigger(lb, 'start'), s);
+
+    expect(start.framesInState('paused')).toEqual([{from: s.marker('cheat-menu-opened'), to: s.lastFrame}]);
+    expect(start.triggered).toBe(false);
+  });
+});
