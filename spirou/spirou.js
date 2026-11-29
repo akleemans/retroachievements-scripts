@@ -11,6 +11,12 @@ const hearts = 0xc4dd; // 0-4, 4 = full
 const shooting = 0xc2bc; // 0x08 for the first frames of every shot
 const bullet = 0xc2f1; // Bullet height on screen, 0x00 = no bullet
 const clownMachineHits = 0xc06d; // 0x08 = defeated
+const paused = 0xc18e;
+const swimming = 0xc2b1;
+const fuel = 0xc4df; // 0x09 = full
+const score10k = 0xc4eb;
+const score100k = 0xc4ec;
+const baseTimerTens = 0xc5f1;
 
 const LevelEnum = {
   Streets: 0x00,
@@ -66,11 +72,11 @@ const newRunReset = () => [
 ];
 
 // Level end event: Next level goes from "playing" straight to the following level
-const progression = (levelId, hard) => {
+const progression = (levelId, {hard = false, trigger = false} = {}) => {
   const arr = [
-    ['', 'Mem',   '8bit', level,     '=', 'Value', '', levelId],
-    ['', 'Delta', '8bit', nextLevel, '=', 'Value', '', 0xff],
-    ['', 'Mem',   '8bit', nextLevel, '=', 'Value', '', (levelId + 1) % 0x11],
+    ['',                         'Mem',   '8bit', level,     '=', 'Value', '', levelId],
+    ['',                         'Delta', '8bit', nextLevel, '=', 'Value', '', 0xff],
+    [trigger ? 'Trigger' : '', 'Mem',   '8bit', nextLevel, '=', 'Value', '', (levelId + 1) % 0x11],
   ];
   if (hard) {
     arr.push(['', 'Mem', '8bit', difficulty, '=', 'Value', '', DifficultyEnum.Hard]);
@@ -103,6 +109,25 @@ const shotPauseLock = (levelId) => [
   ['ResetNextIf', 'Mem', '8bit', level,    '!=', 'Value', '', levelId],
   ['PauseIf',     'Mem', '8bit', shooting, '=',  'Value', '', 0x08,    1],
 ];
+
+// Boss damage lock: a lost heart pauses until the fight restarts (a life lost) or the level is left
+const bossDamagePauseLock = (levelId) => [
+  ['OrNext',      'Mem',   '8bit', level,  '!=', 'Value', '',     levelId],
+  ['ResetNextIf', 'Delta', '8bit', lives,  '>',  'Mem',   '8bit', lives],
+  ['PauseIf',     'Delta', '8bit', hearts, '>',  'Mem',   '8bit', hearts, 1],
+];
+
+// Collected objects out of the given IDs (bit 1 = collected): the count goes from below the target to the target
+const objectsCollected = (objectIds, target) => {
+  const sum = (type) => objectIds.slice(0, -1).map((id) => ['AddSource', type, 'Bit1', objectState(id)]);
+  const last = objectState(objectIds.at(-1));
+  return [
+    ...sum('Delta'),
+    ['',         'Delta', 'Bit1', last, '<',  'Value', '', target],
+    ...sum('Mem'),
+    ['Measured', 'Mem',   'Bit1', last, '>=', 'Value', '', target],
+  ];
+};
 
 const alwaysFalse = () => [['', 'Value', '', 0, '=', 'Value', '', 1]];
 
@@ -148,7 +173,7 @@ set.addAchievement({
   description: 'Finish the Metro without taking damage, stage select is allowed',
   points: 5,
   conditions: $(
-    ...progression(LevelEnum.Metro),
+    ...progression(LevelEnum.Metro, {trigger: true}),
     ...damagePauseLock(LevelEnum.Metro),
   ),
 });
@@ -217,7 +242,7 @@ set.addAchievement({
   points: 10,
   conditions: {
     core: $(
-      ...progression(LevelEnum.Factory, true),
+      ...progression(LevelEnum.Factory, {hard: true}),
       ...cheatPauseLock(),
     ),
     alt1: $(
@@ -249,9 +274,268 @@ set.addAchievement({
   description: 'Finish Rooftops 1 without shooting, stage select is allowed',
   points: 5,
   conditions: $(
-    ...progression(LevelEnum.Rooftops1),
+    ...progression(LevelEnum.Rooftops1, {trigger: true}),
     ...shotPauseLock(LevelEnum.Rooftops1),
   ),
+});
+
+const rooftops2Hats = [0x00, 0x01, 0x02, 0x05, 0x09, 0x0a, 0x0f, 0x10];
+
+set.addAchievement({
+  title: 'Eight Hats High',
+  description: 'Find the hidden hats and collect a total of 8 hats in Rooftops 2',
+  points: 5,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ['MeasuredIf', 'Mem', '8bit', level, '=', 'Value', '', LevelEnum.Rooftops2],
+      ...objectsCollected(rooftops2Hats, 8),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'Scrap Metal',
+  description: 'Defeat the Mecha boss without taking damage, stage select is allowed',
+  points: 10,
+  conditions: $(
+    ...progression(LevelEnum.MechaBoss, {trigger: true}),
+    ...bossDamagePauseLock(LevelEnum.MechaBoss),
+  ),
+});
+
+// Fuel ran out in flight (1 -> 0): cleared by a lost life (crashing refills the fuel) or by leaving the Aeroplane
+const fuelRanOut = () => [
+  ['OrNext',      'Mem',   '8bit', level, '!=', 'Value', '',     LevelEnum.Aeroplane],
+  ['ResetNextIf', 'Delta', '8bit', lives, '>',  'Mem',   '8bit', lives],
+  ['AndNext',     'Delta', '8bit', fuel,  '=',  'Value', '',     0x01],
+  ['',            'Mem',   '8bit', fuel,  '=',  'Value', '',     0x00, 1],
+];
+
+set.addAchievement({
+  title: 'Refuelled in Mid-Air',
+  description: 'Recover from having 0 fuel in the Aeroplane',
+  points: 5,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ['', 'Mem',   '8bit', level, '=', 'Value', '', LevelEnum.Aeroplane],
+      ...fuelRanOut(),
+      ['', 'Delta', '8bit', fuel,  '=', 'Value', '', 0x00],
+      ['', 'Mem',   '8bit', fuel,  '=', 'Value', '', 0x09],
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'In Pursuit of Cyanida',
+  description: 'Collect the life in the Aeroplane',
+  points: 3,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ...collected(LevelEnum.Aeroplane, 0x08, ObjectStateEnum.LifeCollected),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'Peak Performance',
+  description: 'Collect the life in the Mountain',
+  points: 3,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ...collected(LevelEnum.Mountain, 0x19, ObjectStateEnum.LifeCollected),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'Buried Treasure',
+  description: 'Collect the life in the Catacombs',
+  points: 3,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ...collected(LevelEnum.Catacombs, 0x07, ObjectStateEnum.LifeCollected),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'Escaping the Catacombs',
+  description: 'Finish the Catacombs',
+  points: 10,
+  type: 'progression',
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.Catacombs),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'Dead Serious',
+  description: 'Finish the Catacombs on Hard difficulty',
+  points: 10,
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.Catacombs, {hard: true}),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+// 20 hats on all difficulties, 0x18 is Easy only
+const swampsHats = [
+  0x02, 0x06, 0x07, 0x0a, 0x0b, 0x0d, 0x0e, 0x10, 0x12, 0x14, 0x15,
+  0x18, 0x1a, 0x1c, 0x1e, 0x21, 0x26, 0x27, 0x29, 0x2b, 0x2e,
+];
+
+set.addAchievement({
+  title: 'Swamp Hatter',
+  description: 'Collect at least 18 hats in the Swamps',
+  points: 10,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ['MeasuredIf', 'Mem', '8bit', level, '=', 'Value', '', LevelEnum.Swamps],
+      ...objectsCollected(swampsHats, 18),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'Jungle Fever',
+  description: 'Collect the life in the Jungle',
+  points: 3,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ...collected(LevelEnum.Jungle, 0x0f, ObjectStateEnum.LifeCollected),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'Spirou and Spip on the Raft',
+  description: 'Finish the River Raft with full hearts',
+  points: 10,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.River),
+      ['', 'Mem', '8bit', hearts, '=', 'Value', '', 0x04],
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+// Swim lock (alt 1): set outside the River and on a lost life, cleared by the 600th frame of a swim in a row
+set.addAchievement({
+  title: 'Ten Seconds Under',
+  description: 'Swim continuously for at least 10 seconds in the River Raft and finish the level',
+  points: 10,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.River, {trigger: true}),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ['PauseIf',     'Mem',   '8bit', paused,   '=',  'Value', '', 0x01],
+      ['ResetNextIf', 'Mem',   '8bit', swimming, '=',  'Value', '', 0x00],
+      ['AndNext',     'Mem',   '8bit', swimming, '=',  'Value', '', 0x01, 600],
+      ['ResetNextIf', 'Mem',   '8bit', swimming, '=',  'Value', '', 0x01],
+      ['OrNext',      'Mem',   '8bit', level,    '!=', 'Value', '', LevelEnum.River],
+      ['PauseIf',     'Delta', '8bit', lives,    '>',  'Mem',   '8bit', lives, 1],
+    ),
+    // Progress of the current swim
+    alt2: $(
+      ['MeasuredIf',  'Mem', '8bit', level,    '=', 'Value', '', LevelEnum.River],
+      ['PauseIf',     'Mem', '8bit', paused,   '=', 'Value', '', 0x01],
+      ['ResetNextIf', 'Mem', '8bit', swimming, '=', 'Value', '', 0x00],
+      ['Measured%',   'Mem', '8bit', swimming, '=', 'Value', '', 0x01, 600],
+      ...newRunReset(),
+      ...alwaysFalse(),
+    ),
+  },
+});
+
+// One alt per hat of the hidden area (objects 0x1a, 0x1c, 0x20)
+set.addAchievement({
+  title: 'Spelunker',
+  description: 'Find the hidden area in the Cave and collect a hat',
+  points: 3,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ['', 'Mem', '8bit', level, '=', 'Value', '', LevelEnum.Cave],
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...alwaysFalse(),
+      ...newRunReset(),
+    ),
+    alt2: $(...objectCollected(0x1a, ObjectStateEnum.Collected)),
+    alt3: $(...objectCollected(0x1c, ObjectStateEnum.Collected)),
+    alt4: $(...objectCollected(0x20, ObjectStateEnum.Collected)),
+  },
+});
+
+set.addAchievement({
+  title: 'Behind Enemy Lines',
+  description: 'Collect the hidden life in the Base',
+  points: 3,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ...collected(LevelEnum.Base1, 0x13, ObjectStateEnum.LifeCollected),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
 });
 
 // Bullet lock: the 13th bullet in the fight pauses until the fight is left (Clown machine is object 0x0f)
@@ -268,11 +552,101 @@ set.addAchievement({
   description: 'Beat the Clown machine with 12 shots or fewer, stage select is allowed',
   points: 10,
   conditions: $(
-    ['', 'Mem',   '8bit', level,            '=', 'Value', '', LevelEnum.Base1],
-    ['', 'Delta', '8bit', clownMachineHits, '=', 'Value', '', 0x07],
-    ['', 'Mem',   '8bit', clownMachineHits, '=', 'Value', '', 0x08],
+    ['',        'Mem',   '8bit', level,            '=', 'Value', '', LevelEnum.Base1],
+    ['',        'Mem',   '8bit', clownMachine,     '=', 'Value', '', ObjectStateEnum.Active],
+    ['Trigger', 'Delta', '8bit', clownMachineHits, '=', 'Value', '', 0x07],
+    ['Trigger', 'Mem',   '8bit', clownMachineHits, '=', 'Value', '', 0x08],
     ...bulletPauseLock(12),
   ),
+});
+
+// Base 2 timer: 40 or more left means a tens digit of 4 or more
+set.addAchievement({
+  title: 'Not a Second to Lose',
+  description: 'Finish the second part of Base with at least 40 seconds left on the timer, stage select is allowed',
+  points: 3,
+  conditions: $(
+    ...progression(LevelEnum.Base2, {trigger: true}),
+    ['', 'Mem', '8bit', baseTimerTens, '>=', 'Value', '', 0x04],
+  ),
+});
+
+set.addAchievement({
+  title: 'Back to Champignac',
+  description: 'Defeat Cyanida and beat the game',
+  points: 25,
+  type: 'win_condition',
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.CyanidaBoss),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'Short Circuit',
+  description: 'Defeat Cyanida on Hard difficulty',
+  points: 25,
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.CyanidaBoss, {hard: true}),
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'No Recharge for Cyanida',
+  description: 'Defeat Cyanida without taking damage, stage select is allowed',
+  points: 10,
+  conditions: $(
+    ...progression(LevelEnum.CyanidaBoss, {trigger: true}),
+    ...bossDamagePauseLock(LevelEnum.CyanidaBoss),
+  ),
+});
+
+// Hat trade: lives go up on the level end screen (Next level = Level + 1)
+set.addAchievement({
+  title: 'Twenty-Five Hats Make a Head',
+  description: 'Get a life by collecting 25 hats',
+  points: 5,
+  conditions: {
+    core: $(
+      ['AddSource', 'Mem',   '8bit', level],
+      ['',          'Value', '',     1,     '=', 'Mem', '8bit', nextLevel],
+      ['',          'Delta', '8bit', lives, '<', 'Mem', '8bit', lives],
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'High Score Hotel',
+  description: 'Reach a score of at least 70,000',
+  points: 10,
+  conditions: {
+    core: $(
+      // Score in units of 10,000: 100k digit * 10 + 10k digit
+      ['AddSource', 'Delta', '8bit', score100k, '*',  'Value', '', 10],
+      ['',          'Delta', '8bit', score10k,  '<',  'Value', '', 7],
+      ['AddSource', 'Mem',   '8bit', score100k, '*',  'Value', '', 10],
+      ['',          'Mem',   '8bit', score10k,  '>=', 'Value', '', 7],
+      ...cheatPauseLock(),
+    ),
+    alt1: $(
+      ...newRunReset(),
+    ),
+  },
 });
 
 export default set;

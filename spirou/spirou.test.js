@@ -53,15 +53,6 @@ describe('Heart of New York', () => {
     expect(result.stateAt(s.marker('new-game-after-ending'))).toBe('reset');
     expect(result.triggered).toBe(false);
   });
-
-  // TODO record 16cyanida-cheat-to-streets
-  // test('stays paused after a cheat code jump from the Cyanida boss to the Streets', () => {
-  //   const s = scenario('16cyanida-cheat-to-streets');
-  //   const result = runAchievement(cheevo, s);
-  //
-  //   expect(result.stateAt(s.marker('cheat-menu-opened'))).toBe('paused');
-  //   expect(result.stateAt(s.marker('streets-loaded') + 1)).toBe('paused');
-  // });
 });
 
 describe('Pocket-Sized Extra Life', () => {
@@ -93,7 +84,7 @@ describe('Mind the Gap', () => {
     const result = runAchievement(cheevo, s);
 
     expect(result.wasEver('paused')).toBe(false);
-    expect(result.stateAt(s.marker('metro-finished') - 1)).toBe('active');
+    expect(result.stateAt(s.marker('metro-finished') - 1)).toBe('primed');
     expect(result.triggeredFrame).toBe(s.marker('metro-finished'));
   });
 
@@ -101,7 +92,7 @@ describe('Mind the Gap', () => {
     const s = scenario('3metro-damage-taken');
     const result = runAchievement(cheevo, s);
 
-    expect(result.stateAt(s.marker('first-damage') - 1)).toBe('active');
+    expect(result.stateAt(s.marker('first-damage') - 1)).toBe('primed');
     expect(result.stateAt(s.marker('first-damage'))).toBe('paused');
     expect(result.stateAt(s.marker('life-lost'))).toBe('paused');
     expect(result.stateAt(s.marker('metro-finished'))).toBe('paused');
@@ -251,7 +242,7 @@ describe('No Micropulsor Needed', () => {
     const result = runAchievement(cheevo, s);
 
     expect(result.wasEver('paused')).toBe(false);
-    expect(result.stateAt(s.marker('rooftops-finished') - 1)).toBe('active');
+    expect(result.stateAt(s.marker('rooftops-finished') - 1)).toBe('primed');
     expect(result.triggeredFrame).toBe(s.marker('rooftops-finished'));
   });
 
@@ -259,7 +250,7 @@ describe('No Micropulsor Needed', () => {
     const s = scenario('5rooftops1-finish-with-shooting');
     const result = runAchievement(cheevo, s);
 
-    expect(result.stateAt(s.marker('first-shot') - 1)).toBe('active');
+    expect(result.stateAt(s.marker('first-shot') - 1)).toBe('primed');
     expect(result.stateAt(s.marker('first-shot'))).toBe('paused');
     expect(result.stateAt(s.marker('rooftops-finished'))).toBe('paused');
     expect(result.triggered).toBe(false);
@@ -284,6 +275,343 @@ describe('No Micropulsor Needed', () => {
   });
 });
 
+describe('Eight Hats High', () => {
+  const cheevo = achievement('Eight Hats High');
+
+  test('pops when the 8th hat is collected, the heart is not counted', () => {
+    const s = scenario('6rooftops2-all-hats');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.measuredAt(s.marker('scenario-start'))).toBe(0);
+    expect(result.measuredAt(s.marker('first-hat-collected'))).toBe(1);
+    expect(result.measuredAt(s.marker('heart-collected') - 1)).toBe(6);
+    expect(result.measuredAt(s.marker('heart-collected'))).toBe(6);
+    expect(result.measuredAt(s.marker('seventh-hat-collected'))).toBe(7);
+    expect(result.measuredAt(s.marker('last-hat-collected') - 1)).toBe(7);
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.triggeredFrame).toBe(s.marker('last-hat-collected'));
+  });
+
+  test('does not count Swamps hats with the same object IDs', () => {
+    const s = scenario('11swamps-collect-hats');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.measuredAt(s.lastFrame)).toBe(0);
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Scrap Metal', () => {
+  const cheevo = achievement('Scrap Metal');
+
+  test('pops when the Mecha boss is defeated without damage', () => {
+    const s = scenario('7mechaboss-no-damage');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('mecha-boss-defeated') - 1)).toBe('primed');
+    expect(result.triggeredFrame).toBe(s.marker('mecha-boss-defeated'));
+  });
+
+  test('is paused by damage until a life is lost or the Mecha boss is left', () => {
+    const s = scenario('7mechaboss-with-damage');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('mecha-boss-loaded') + 1)).toBe('primed');
+    expect(result.framesInState('paused')).toEqual([
+      {from: s.marker('first-damage'), to: s.marker('life-lost') - 1},
+      {from: s.marker('damage-after-life-lost'), to: s.marker('aeroplane-loaded') - 1},
+    ]);
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Refuelled in Mid-Air', () => {
+  const cheevo = achievement('Refuelled in Mid-Air');
+
+  test('pops when fuel is collected after the fuel ran out', () => {
+    const s = scenario('8airplane-0-fuel');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('fuel-empty'))).toBe('active');
+    expect(result.stateAt(s.marker('refuelled') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('refuelled'));
+  });
+
+  test('does not pop when a fuel can is collected before the fuel ran out, or the tank is refilled after crashing', () => {
+    const s = scenario('8airplane-0-fuel-crash');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('fuel-can-collected'))).toBe('active');
+    expect(result.stateAt(s.marker('fuel-empty'))).toBe('active');
+    expect(result.stateAt(s.marker('life-lost'))).toBe('reset');
+    expect(result.stateAt(s.marker('tank-refilled'))).toBe('active');
+    expect(result.triggered).toBe(false);
+  });
+
+  test('does not pop when the fuel goes down', () => {
+    const s = scenario('8airplane-collect-life');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('In Pursuit of Cyanida', () => {
+  const cheevo = achievement('In Pursuit of Cyanida');
+
+  test('pops when the life is collected', () => {
+    const s = scenario('8airplane-collect-life');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('life-collected') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('life-collected'));
+  });
+});
+
+describe('Peak Performance', () => {
+  const cheevo = achievement('Peak Performance');
+
+  test('pops when the life is collected', () => {
+    const s = scenario('9mountain-collect-life');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('life-collected') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('life-collected'));
+  });
+});
+
+describe('Buried Treasure', () => {
+  const cheevo = achievement('Buried Treasure');
+
+  test('pops when the life is collected', () => {
+    const s = scenario('10catacombs-collect-life');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('life-collected') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('life-collected'));
+  });
+
+  test('is paused after the cheat code', () => {
+    const s = scenario('17-cyanida-beat-stage-select-no-damage');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('cheat-menu-opened') - 1)).toBe('active');
+    expect(result.stateAt(s.marker('cheat-menu-opened'))).toBe('paused');
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Escaping the Catacombs', () => {
+  const cheevo = achievement('Escaping the Catacombs');
+
+  test('pops when the Catacombs are finished', () => {
+    const s = scenario('10catacombs-finished');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('catacombs-finished') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('catacombs-finished'));
+  });
+
+  test('pops when the Catacombs are finished on Hard', () => {
+    const s = scenario('10catacombs-finished-hard');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.triggeredFrame).toBe(s.marker('catacombs-finished'));
+  });
+
+  test('is paused after the cheat code', () => {
+    const s = scenario('17-cyanida-beat-stage-select-no-damage');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('cheat-menu-opened'))).toBe('paused');
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Dead Serious', () => {
+  const cheevo = achievement('Dead Serious');
+
+  test('pops when the Catacombs are finished on Hard', () => {
+    const s = scenario('10catacombs-finished-hard');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('catacombs-finished') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('catacombs-finished'));
+  });
+
+  test('does not pop when the Catacombs are finished on Easy', () => {
+    const s = scenario('10catacombs-finished');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Swamp Hatter', () => {
+  const cheevo = achievement('Swamp Hatter');
+
+  test('pops when the 18th hat is collected', () => {
+    const s = scenario('11swamps-collect-hats');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.measuredAt(s.marker('scenario-start'))).toBe(0);
+    expect(result.measuredAt(s.marker('seventeenth-hat-collected'))).toBe(17);
+    expect(result.stateAt(s.marker('eighteenth-hat-collected') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('eighteenth-hat-collected'));
+  });
+
+  test('does not count Rooftops 2 hats with the same object IDs', () => {
+    const s = scenario('6rooftops2-all-hats');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.measuredAt(s.marker('last-hat-collected'))).toBe(0);
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Jungle Fever', () => {
+  const cheevo = achievement('Jungle Fever');
+
+  test('pops when the life is collected', () => {
+    const s = scenario('12jungle-collect-life');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('life-collected') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('life-collected'));
+  });
+});
+
+describe('Spirou and Spip on the Raft', () => {
+  const cheevo = achievement('Spirou and Spip on the Raft');
+
+  test('pops when the River raft is finished with 4 hearts', () => {
+    const s = scenario('13riverraft-4-hearts');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('river-finished') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('river-finished'));
+  });
+
+  test('does not pop when the River raft is finished with 3 hearts', () => {
+    const s = scenario('13riverraft-3-hearts');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Ten Seconds Under', () => {
+  const cheevo = achievement('Ten Seconds Under');
+
+  test('is locked when the River raft is loaded', () => {
+    const s = scenario('score-70k');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('river-loaded') + 1)).toBe('active');
+    expect(result.measuredAt(s.lastFrame)).toBe(0);
+    expect(result.wasEver('primed')).toBe(false);
+  });
+
+  test('is locked by a lost life, unlocked by the 600th frame of a swim in a row', () => {
+    const s = scenario('13riverraft-swimming-10sec3');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('life-lost'))).toBe('active');
+    expect(result.measuredAt(s.marker('swimming-started') + 598)).toBe(599);
+    expect(result.stateAt(s.marker('swimming-started') + 598)).toBe('active');
+    expect(result.measuredAt(s.marker('swimming-started') + 599)).toBe(600);
+    expect(result.stateAt(s.marker('swimming-started') + 600)).toBe('primed');
+    expect(result.measuredAt(s.marker('swimming-ended'))).toBe(0);
+    expect(result.stateAt(s.marker('third-swim-started'))).toBe('primed');
+    expect(result.stateAt(s.marker('third-life-lost'))).toBe('active');
+    expect(result.triggered).toBe(false);
+  });
+
+  test('shows the progress of the current swim only', () => {
+    const s = scenario('13riverraft-swimming-10sec2');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.measuredAt(s.marker('swimming-started'))).toBe(1);
+    expect(result.measuredAt(s.marker('swimming-ended') - 1)).toBe(556);
+    expect(result.measuredAt(s.marker('swimming-ended'))).toBe(0);
+    expect(result.measuredAt(s.marker('swimming-started-again'))).toBe(1);
+    expect(result.measuredAt(s.marker('swimming-ended-again') - 1)).toBe(256);
+    expect(result.triggered).toBe(false);
+  });
+
+  // The recording starts in the middle of the River raft, so the lock isn't set before the swim
+  test('pops when the River raft is finished after a 10 second swim', () => {
+    const s = scenario('13riverraft-swimming-10sec6');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.measuredAt(s.marker('swimming-started') + 599)).toBe(600);
+    expect(result.stateAt(s.marker('river-finished') - 1)).toBe('primed');
+    expect(result.triggeredFrame).toBe(s.marker('river-finished'));
+  });
+
+  test('does not count swimming in the Cave', () => {
+    const s = scenario('14cave-hidden-room');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.measuredAt(s.marker('scenario-start'))).toBe(0);
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Spelunker', () => {
+  const cheevo = achievement('Spelunker');
+
+  test('pops when the first hat in the hidden area is collected', () => {
+    const s = scenario('14cave-hidden-room');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('first-hat-collected') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('first-hat-collected'));
+  });
+
+  test('does not pop for Swamps hats with the same object IDs', () => {
+    const s = scenario('11swamps-collect-hats');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Behind Enemy Lines', () => {
+  const cheevo = achievement('Behind Enemy Lines');
+
+  test('pops when the life in Base 1 is collected, but not the heart', () => {
+    const s = scenario('15base1-collect-life');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('life-on-screen'))).toBe('active');
+    expect(result.stateAt(s.marker('heart-collected'))).toBe('active');
+    expect(result.stateAt(s.marker('life-collected') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('life-collected'));
+  });
+
+  test('does not pop for the Easy-only life in Base 2 or the restart of Base 1', () => {
+    const s = scenario('16base2-before-life');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('life-collected'))).toBe('active');
+    expect(result.stateAt(s.marker('life-lost'))).toBe('active');
+    expect(result.triggered).toBe(false);
+  });
+});
+
 describe('Clown Machine', () => {
   const cheevo = achievement('Clown Machine');
 
@@ -292,7 +620,7 @@ describe('Clown Machine', () => {
     const result = runAchievement(cheevo, s);
 
     expect(result.wasEver('paused')).toBe(false);
-    expect(result.stateAt(s.marker('clown-machine-defeated') - 1)).toBe('active');
+    expect(result.stateAt(s.marker('clown-machine-defeated') - 1)).toBe('primed');
     expect(result.triggeredFrame).toBe(s.marker('clown-machine-defeated'));
   });
 
@@ -300,7 +628,7 @@ describe('Clown Machine', () => {
     const s = scenario('15base-clown-machine-bullets');
     const result = runAchievement(cheevo, s);
 
-    expect(result.stateAt(s.marker('thirteenth-bullet') - 1)).toBe('active');
+    expect(result.stateAt(s.marker('thirteenth-bullet') - 1)).toBe('primed');
     expect(result.framesInState('paused')).toEqual([{from: s.marker('thirteenth-bullet'), to: s.lastFrame}]);
     expect(result.triggered).toBe(false);
   });
@@ -309,20 +637,182 @@ describe('Clown Machine', () => {
     const s = scenario('15base-defeat-clown-machine-too-many-shots');
     const result = runAchievement(cheevo, s);
 
-    expect(result.stateAt(s.marker('fight-started'))).toBe('active');
-    expect(result.stateAt(s.marker('thirteenth-bullet') - 1)).toBe('active');
+    expect(result.stateAt(s.marker('fight-started'))).toBe('primed');
+    expect(result.stateAt(s.marker('thirteenth-bullet') - 1)).toBe('primed');
     expect(result.stateAt(s.marker('thirteenth-bullet'))).toBe('paused');
     expect(result.stateAt(s.marker('clown-machine-defeated'))).toBe('paused');
     expect(result.triggered).toBe(false);
   });
+});
 
-  // TODO record 15base-defeat-clown-machine-dying again: 13+ bullets, lose the last heart, then win the next fight with 12 or fewer
-  // test('is released by a death and pops in the next fight', () => {
-  //   const s = scenario('15base-defeat-clown-machine-dying');
-  //   const result = runAchievement(cheevo, s);
-  //
-  //   expect(result.stateAt(s.marker('thirteenth-bullet'))).toBe('paused');
-  //   expect(result.stateAt(s.marker('clown-machine-despawned'))).toBe('active');
-  //   expect(result.triggeredFrame).toBe(s.marker('clown-machine-defeated'));
-  // });
+describe('Not a Second to Lose', () => {
+  const cheevo = achievement('Not a Second to Lose');
+
+  test('pops when Base 2 is finished with 44 left on the timer', () => {
+    const s = scenario('16base2-in-time');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('base-finished') - 1)).toBe('primed');
+    expect(result.triggeredFrame).toBe(s.marker('base-finished'));
+  });
+
+  test('pops when Base 2 is finished with exactly 40 left on the timer', () => {
+    const s = scenario('17-cyanida-beat-hard');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.triggeredFrame).toBe(s.marker('base-finished'));
+  });
+
+  test('does not pop when Base 2 is finished with 38 left on the timer', () => {
+    const s = scenario('16base2-too-late');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Back to Champignac', () => {
+  const cheevo = achievement('Back to Champignac');
+
+  test('pops when Cyanida is defeated', () => {
+    const s = scenario('17cyanida-beat');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('cyanida-defeated') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('cyanida-defeated'));
+  });
+
+  test('pops when Cyanida is defeated after losing a life', () => {
+    const s = scenario('16cyanida-defeat');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.triggeredFrame).toBe(s.marker('cyanida-defeated'));
+  });
+
+  test('does not pop after a stage select to Cyanida', () => {
+    const s = scenario('17-cyanida-beat-stage-select-no-damage');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('cheat-menu-opened'))).toBe('paused');
+    expect(result.stateAt(s.marker('cyanida-defeated'))).toBe('paused');
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Short Circuit', () => {
+  const cheevo = achievement('Short Circuit');
+
+  test('pops when Cyanida is defeated on Hard', () => {
+    const s = scenario('17-cyanida-beat-hard');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('cyanida-defeated') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('cyanida-defeated'));
+  });
+
+  test('does not pop when Cyanida is defeated on Easy', () => {
+    const s = scenario('17cyanida-beat');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('No Recharge for Cyanida', () => {
+  const cheevo = achievement('No Recharge for Cyanida');
+
+  test('pops when Cyanida is defeated without damage', () => {
+    const s = scenario('17cyanida-beat');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('cyanida-defeated') - 1)).toBe('primed');
+    expect(result.triggeredFrame).toBe(s.marker('cyanida-defeated'));
+  });
+
+  test('pops after a stage select when the fight after the last lost life is won without damage', () => {
+    const s = scenario('17-cyanida-beat-stage-select-no-damage');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('cyanida-loaded') + 1)).toBe('primed');
+    expect(result.framesInState('paused')).toEqual([
+      {from: s.marker('first-damage'), to: s.marker('life-lost') - 1},
+      {from: s.marker('damage-after-life-lost'), to: s.marker('last-life-lost') - 1},
+    ]);
+    expect(result.stateAt(s.marker('cyanida-defeated') - 1)).toBe('primed');
+    expect(result.triggeredFrame).toBe(s.marker('cyanida-defeated'));
+  });
+
+  test('does not pop when damage is taken after the last lost life', () => {
+    const s = scenario('17-cyanida-beat-hard');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('first-damage'))).toBe('paused');
+    expect(result.stateAt(s.marker('life-lost'))).toBe('reset');
+    expect(result.stateAt(s.marker('life-lost') + 1)).toBe('primed');
+    expect(result.stateAt(s.marker('damage-after-life-lost'))).toBe('paused');
+    expect(result.stateAt(s.marker('cyanida-defeated'))).toBe('paused');
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Twenty-Five Hats Make a Head', () => {
+  const cheevo = achievement('Twenty-Five Hats Make a Head');
+
+  test('pops when 25 hats are traded for a life on the level end screen', () => {
+    const s = scenario('25-hats-life');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('playroom-finished'))).toBe('active');
+    expect(result.stateAt(s.marker('hats-traded-for-life') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('hats-traded-for-life'));
+  });
+
+  test('does not pop when a life is collected', () => {
+    const s = scenario('8airplane-collect-life');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.triggered).toBe(false);
+  });
+
+  test('does not pop when the lives are set to 3 after a game over', () => {
+    const s = scenario('1streets-game-over');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('game-over-new-game'))).toBe('reset');
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('High Score Hotel', () => {
+  const cheevo = achievement('High Score Hotel');
+
+  test('pops when the level end bonus raises the score to 70,000', () => {
+    const s = scenario('score-70k');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('jungle-finished'))).toBe('active');
+    expect(result.stateAt(s.marker('score-70k-reached') - 1)).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('score-70k-reached'));
+  });
+
+  test('pops when the score reaches 70,000 while playing', () => {
+    const s = scenario('score-70k-during-level');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.triggeredFrame).toBe(s.marker('score-70k-reached'));
+  });
+
+  test('is paused after the cheat code', () => {
+    const s = scenario('17-cyanida-beat-stage-select-no-damage');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('cheat-menu-opened'))).toBe('paused');
+    expect(result.triggered).toBe(false);
+  });
 });
