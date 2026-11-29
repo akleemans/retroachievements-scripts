@@ -41,13 +41,8 @@
   },
   {
     "User": "adrianusk",
-    "Address": "0x00c1f2",
-    "Note": "[8-bit] Swimming in River raft (?1)"
-  },
-  {
-    "User": "adrianusk",
     "Address": "0x00c2b1",
-    "Note": "[8-bit] Swimming in River raft (?2)"
+    "Note": "[8-bit] Swimming (in the water in the River raft or the Cave)\r\n0x00 = No\r\n0x01 = Yes"
   },
   {
     "User": "adrianusk",
@@ -102,7 +97,7 @@
   {
     "User": "adrianusk",
     "Address": "0x00c4df",
-    "Note": "[8-bit] Fuel in Aeroplane level (0x09 = full)"
+    "Note": "[8-bit] Fuel in Aeroplane level\r\n0x09 = Full (level start, after a lost life, fuel can)\r\n0x00 = Empty, the next decrease crashes the plane (a life lost)"
   },
   {
     "User": "adrianusk",
@@ -157,27 +152,27 @@
   {
     "User": "adrianusk",
     "Address": "0x00c5f0",
-    "Note": "[8-bit] Time in Base 2 (seconds)"
+    "Note": "[8-bit] Base 2 timer (ones), counts down by 1 every 90 frames"
   },
   {
     "User": "adrianusk",
     "Address": "0x00c5f1",
-    "Note": "[8-bit] Time in Base 2 (centiseconds)"
+    "Note": "[8-bit] Base 2 timer (tens)"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d820",
-    "Note": "[8-bit] Object 0x00 state, start of the object state table\r\n80 bytes (0xd820-0xd86f), one per object of the current level (index = object ID). This slot: Rooftops 1: life, Swamps: Heart\r\n0x00 = Not spawned\r\n0x01 = Active\r\n0x02 = Collected (heart, hat or fuel)\r\n0x04 = Collected (life)"
+    "Note": "[8-bit] Object 0x00 state, start of the object state table\r\n80 bytes (0xd820-0xd86f), one per object of the current level (index = object ID). This slot: Rooftops 1: life, Rooftops 2: hat, Swamps: heart\r\n0x00 = Not spawned\r\n0x01 = Active\r\n0x02 = Collected (heart, hat or fuel)\r\n0x04 = Collected (life)"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d821",
-    "Note": "[8-bit] Object 0x01 state (see 0x00d820). Aeroplane: heart"
+    "Note": "[8-bit] Object 0x01 state (see 0x00d820). Rooftops 2: hat, Aeroplane: heart"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d822",
-    "Note": "[8-bit] Object 0x02 state (see 0x00d820). Swamps: hat"
+    "Note": "[8-bit] Object 0x02 state (see 0x00d820). Rooftops 2: hat, Swamps: hat"
   },
   {
     "User": "adrianusk",
@@ -188,6 +183,11 @@
     "User": "adrianusk",
     "Address": "0x00d824",
     "Note": "[8-bit] Object 0x04 state (see 0x00d820). Base 2: life (Easy only)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00d825",
+    "Note": "[8-bit] Object 0x05 state (see 0x00d820). Rooftops 2: hat"
   },
   {
     "User": "adrianusk",
@@ -207,12 +207,12 @@
   {
     "User": "adrianusk",
     "Address": "0x00d829",
-    "Note": "[8-bit] Object 0x09 state (see 0x00d820). Base 1: heart"
+    "Note": "[8-bit] Object 0x09 state (see 0x00d820). Rooftops 2: hat, Base 1: heart"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d82a",
-    "Note": "[8-bit] Object 0x0a state (see 0x00d820). Aeroplane: heart, Swamps: hat"
+    "Note": "[8-bit] Object 0x0a state (see 0x00d820). Rooftops 2: hat, Aeroplane: heart, Swamps: hat"
   },
   {
     "User": "adrianusk",
@@ -232,12 +232,12 @@
   {
     "User": "adrianusk",
     "Address": "0x00d82f",
-    "Note": "[8-bit] Object 0x0f state (see 0x00d820). Playroom: heart, Factory: heart (Easy only), Rooftops 1: heart (Easy only), Base 1: Clown machine (0x01 from the start of the fight, also after the defeat), Jungle: life, River: heart"
+    "Note": "[8-bit] Object 0x0f state (see 0x00d820). Playroom: heart, Factory: heart (Easy only), Rooftops 1: heart (Easy only), Rooftops 2: hat, Jungle: life, River: heart, Base 1: Clown machine (0x01 from the start of the fight, also after the defeat)"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d830",
-    "Note": "[8-bit] Object 0x10 state (see 0x00d820). Catacombs: heart (Easy only), Swamps: hat"
+    "Note": "[8-bit] Object 0x10 state (see 0x00d820). Rooftops 2: hat, Catacombs: heart (Easy only), Swamps: hat"
   },
   {
     "User": "adrianusk",

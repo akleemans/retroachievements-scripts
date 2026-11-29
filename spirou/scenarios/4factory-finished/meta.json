@@ -48,7 +48,7 @@
     {
       "address": "0xc2b1",
       "size": "u8",
-      "label": "Swimming in River raft (?2)"
+      "label": "Swimming (in the water in the River raft or the Cave)"
     },
     {
       "address": "0xc2bc",
@@ -93,7 +93,7 @@
     {
       "address": "0xc4df",
       "size": "u8",
-      "label": "Fuel in Aeroplane level (0x09 = full)"
+      "label": "Fuel in Aeroplane level"
     },
     {
       "address": "0xc4e7",
@@ -148,12 +148,12 @@
     {
       "address": "0xc5f0",
       "size": "u8",
-      "label": "Time in Base 2 (seconds)"
+      "label": "Base 2 timer (ones), counts down by 1 every 90 frames"
     },
     {
       "address": "0xc5f1",
       "size": "u8",
-      "label": "Time in Base 2 (centiseconds)"
+      "label": "Base 2 timer (tens)"
     },
     {
       "address": "0xd820",
@@ -163,7 +163,7 @@
     {
       "address": "0xd821",
       "size": "u8",
-      "label": "Object 0x01 state (see 0x00d820). Aeroplane: heart"
+      "label": "Object 0x01 state (see 0x00d820). Rooftops 2: hat, Aeroplane: heart"
     },
     {
       "address": "0xd823",
@@ -193,12 +193,12 @@
     {
       "address": "0xd829",
       "size": "u8",
-      "label": "Object 0x09 state (see 0x00d820). Base 1: heart"
+      "label": "Object 0x09 state (see 0x00d820). Rooftops 2: hat, Base 1: heart"
     },
     {
       "address": "0xd82a",
       "size": "u8",
-      "label": "Object 0x0a state (see 0x00d820). Aeroplane: heart, Swamps: hat"
+      "label": "Object 0x0a state (see 0x00d820). Rooftops 2: hat, Aeroplane: heart, Swamps: hat"
     },
     {
       "address": "0xd82b",
@@ -213,12 +213,12 @@
     {
       "address": "0xd82f",
       "size": "u8",
-      "label": "Object 0x0f state (see 0x00d820). Playroom: heart, Factory: heart (Easy only), Rooftops 1: heart (Easy only), Base 1: Clown machine (0x01 from the start of the fight, also after the defeat), Jungle: life, River: heart"
+      "label": "Object 0x0f state (see 0x00d820). Playroom: heart, Factory: heart (Easy only), Rooftops 1: heart (Easy only), Rooftops 2: hat, Jungle: life, River: heart, Base 1: Clown machine (0x01 from the start of the fight, also after the defeat)"
     },
     {
       "address": "0xd830",
       "size": "u8",
-      "label": "Object 0x10 state (see 0x00d820). Catacombs: heart (Easy only), Swamps: hat"
+      "label": "Object 0x10 state (see 0x00d820). Rooftops 2: hat, Catacombs: heart (Easy only), Swamps: hat"
     },
     {
       "address": "0xd831",
