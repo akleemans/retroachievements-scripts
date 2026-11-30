@@ -5,6 +5,7 @@
   "console": "PSX",
   "firstFrame": 140,
   "markers": {
+    "flags-initialized": 1930,
     "progress-junk-start": 408,
     "progress-junk-end": 673,
     "save-loaded": 3086,

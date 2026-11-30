@@ -1583,3 +1583,56 @@ describe('Gehn\'s Secret Paths', () => {
     });
   }
 });
+
+/* ========= LEADERBOARDS ========= */
+
+const leaderboard = (title) => Object.values(set.leaderboards).find((l) => l.title === title);
+
+// Use LB start/cancel/submit as conditions like achievement
+const lbTrigger = (lb, part) => ({conditions: lb.conditions[part]});
+
+describe('Leaderboard: WARNING', () => {
+  const lb = leaderboard('WARNING: Wrong disc! Restart from Disc 1');
+
+  const wrongDiscScenarios = [
+    'start-game-disc2',
+    'start-game-disc2-europe',
+    'start-game-disc2-france',
+    'start-game-disc3',
+    'start-game-disc3-europe',
+    'start-game-disc3-france',
+    'start-game-disc3-japan',
+    'start-game-disc4',
+    'start-game-disc4-germany',
+    'start-game-disc5',
+    'start-game-disc5-japan',
+  ];
+
+  for (const name of wrongDiscScenarios) {
+    test(`starts on boot and is canceled one frame later, without submitting: ${name}`, () => {
+      const s = scenario(name);
+
+      expect(runAchievement(lbTrigger(lb, 'start'), s).triggeredFrame).toBe(s.marker('flags-initialized'));
+      expect(runAchievement(lbTrigger(lb, 'cancel'), s).triggeredFrame).toBe(s.marker('flags-initialized') + 1);
+      expect(runAchievement(lbTrigger(lb, 'submit'), s).triggered).toBe(false);
+    });
+  }
+
+  // The start-game-* recordings of disc 1 don't contain the boot disc, so use the ones which load a save after booting
+  const disc1Scenarios = [
+    'domes-load-save-file-jungle-dome-open',
+    'load-state-europe',
+    'load-state-france',
+    'load-state-japan',
+  ];
+
+  for (const name of disc1Scenarios) {
+    test(`does not start when booted from disc 1: ${name}`, () => {
+      const s = scenario(name);
+
+      // Same boot signal as the achievement, so only the boot disc keeps it from starting
+      expect(runAchievement(achievement('WARNING'), s).triggeredFrame).toBe(s.marker('flags-initialized'));
+      expect(runAchievement(lbTrigger(lb, 'start'), s).triggered).toBe(false);
+    });
+  }
+});

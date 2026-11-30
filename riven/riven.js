@@ -298,18 +298,22 @@ const orangeMarbleColumn = 0x010150;
 const purpleMarbleColumn = 0x010158;
 
 // On boot, the marble columns are set from 0x00 to 0xffff
+const gameBooted = () => {
+  return [
+    ['', 'Delta', '16bit', orangeMarbleColumn, '=', 'Value', '', 0],
+    ['', 'Mem',   '16bit', orangeMarbleColumn, '=', 'Value', '', 0xffff],
+    ['', 'Delta', '16bit', purpleMarbleColumn, '=', 'Value', '', 0],
+    ['', 'Mem',   '16bit', purpleMarbleColumn, '=', 'Value', '', 0xffff],
+  ];
+};
+
 set.addAchievement({
   id: 648931,
   badge: '743475',
   title: 'WARNING',
   description: 'The game always has to be started from Disc 1! Discs can be switched inside the game.',
   points: 0,
-  conditions: $(
-    ['', 'Delta', '16bit', orangeMarbleColumn, '=', 'Value', '', 0],
-    ['', 'Mem',   '16bit', orangeMarbleColumn, '=', 'Value', '', 0xffff],
-    ['', 'Delta', '16bit', purpleMarbleColumn, '=', 'Value', '', 0],
-    ['', 'Mem',   '16bit', purpleMarbleColumn, '=', 'Value', '', 0xffff],
-  ),
+  conditions: $(...gameBooted()),
 });
 
 
@@ -1080,4 +1084,53 @@ set.addAchievement({
   type: 'missable',
   conditions: movieFinished(DomeEndingScreenEnum.FissureCatherineNotFreed, [66]),
 });
+
+/* ---------------------------------------------------------------------------------------- */
+
+// Part of the game's code, so it never changes after boot
+const bootDiscAndRegion = 0x010700;
+
+const wrongBootDiscs = [
+  0x80016230, // USA, disc 2 or 5
+  0x8001624c, // USA, disc 3 or 4
+  0x8001bd80, // Europe/Germany, disc 2 or 5
+  0x8001bd9c, // Europe/Germany, disc 3 or 4
+  0x800161f8, // France, disc 2 or 5
+  0x80016214, // France, disc 3 or 4
+  0x80016180, // Japan, disc 2 or 5
+  0x8001619c, // Japan, disc 3 or 4
+];
+
+const startedFromWrongDisc = () => {
+  return wrongBootDiscs.map((value, i) => {
+    const flag = i === wrongBootDiscs.length - 1 ? '' : 'OrNext';
+    return [flag, 'Mem', '32bit', bootDiscAndRegion, '=', 'Value', '', value];
+  });
+};
+
+// Shows a warning on every boot from a wrong disc
+set.addLeaderboard({
+  title: 'WARNING: Wrong disc! Restart from Disc 1',
+  description: 'The game was not started from Disc 1. Restart from Disc 1 to earn achievements.',
+  lowerIsBetter: false,
+  type: 'VALUE',
+  conditions: {
+    start: $(
+      ...gameBooted(),
+      ...startedFromWrongDisc(),
+    ),
+    // One frame after the start: canceling on the same frame would suppress the popup
+    cancel: $(
+      ['', 'Delta', '16bit', orangeMarbleColumn, '=', 'Value', '', 0xffff],
+      ['', 'Mem',   '16bit', orangeMarbleColumn, '=', 'Value', '', 0xffff],
+      ['', 'Delta', '16bit', purpleMarbleColumn, '=', 'Value', '', 0xffff],
+      ['', 'Mem',   '16bit', purpleMarbleColumn, '=', 'Value', '', 0xffff],
+    ),
+    submit: '0=1',
+    value: $(
+      ['Measured', 'Value', '', 0, '=', 'Value', '', 1],
+    ),
+  },
+});
+
 export default set;

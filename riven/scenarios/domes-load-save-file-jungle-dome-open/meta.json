@@ -5,6 +5,7 @@
   "console": "PSX",
   "firstFrame": 204,
   "markers": {
+    "flags-initialized": 1761,
     "save-loaded": 3038,
     "first-screen": 3891
   },
