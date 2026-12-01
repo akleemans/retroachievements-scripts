@@ -4,7 +4,10 @@
   "game": "Spot: The Video Game",
   "console": "GB",
   "firstFrame": 4401,
-  "markers": {},
+  "markers": {
+    "game-start": 4557,
+    "score-glitch": 5592
+  },
   "addresses": [
     { "address": "0xc032", "size": "u8", "label": "00 = p1 turn, 04 = p2 turn" },
     { "address": "0xc042", "size": "u8", "label": "04 = white wins [8-bit]" },

@@ -532,6 +532,8 @@ set.addAchievement({
       ['Trigger', 'Mem', '8bit', 0xff8f, '>', 'Mem', '8bit', 0xff90],
     ),
     alt2: $(
+      // Player 1's turn: on the CPU's turn, the scores can briefly be wrong
+      ['', 'Mem', '8bit', 0xc032, '=', 'Value', '', 0],
       ['Trigger', 'Mem', '8bit', 0xff8f, '>', 'Value', '', 0],
       ['Trigger', 'Delta', '8bit', 0xff90, '>', 'Value', '', 0],
       ['Trigger', 'Mem', '8bit', 0xff90, '=', 'Value', '', 0],
