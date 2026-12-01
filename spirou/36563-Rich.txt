@@ -1,0 +1,29 @@
+Lookup:Level
+0x00=Searching for the Count in the Streets of New York
+0x01=Shrunk to ten centimetres in the Playroom
+0x02=Back to normal size in the Metro
+0x03=Making a way through the Factory
+0x04=Climbing across Rooftops 1
+0x05=Climbing across Rooftops 2
+0x06=Fighting the Mecha boss to free the Count
+0x07=Pursuing Cyanida in the Aeroplane
+0x08=Stranded on the Mountain after a terrible crash
+0x09=Finding a way out of the Catacombs
+0x0a=Crossing the Swamps
+0x0b=Exploring the Jungle
+0x0c=Going down the river on the River Raft
+0x0d=Exploring the Cave
+0x0e=Infiltrating Cyanida's Base
+0x0f=Escaping the Base before it blows up
+0x10=Facing Cyanida in the final battle
+*=On an adventure
+
+Display:
+?0xHc4d3=0_0xHc013=16_0xHc015=255?Cyanida is defeated • Spirou, Fantasio and Spip are back in Champignac • Final Score @Score(0xHc4e7_0xHc4e8*10_0xHc4e9*100_0xHc4ea*1000_0xHc4eb*10000_0xHc4ec*100000)
+?0xHc4d3=0_0xHc014=255_0xHc4de=0?Game Over • Final Score @Score(0xHc4e7_0xHc4e8*10_0xHc4e9*100_0xHc4ea*1000_0xHc4eb*10000_0xHc4ec*100000)
+?0xHc4d3=0_0xHc014>0_0xHc014<=16?Between levels • Next: @Level(0xHc014) • Score @Score(0xHc4e7_0xHc4e8*10_0xHc4e9*100_0xHc4ea*1000_0xHc4eb*10000_0xHc4ec*100000)
+?0xHc4d3=0?In the Menu, the Count of Champignac needs help
+?0xHc4d3=1_0xHc013=7?@Level(0xHc013) • Lives: @Number(b0xHc4de) • Hearts: @Number(0xHc4dd)/4 • Fuel: @Number(0xHc4df)/9 • Score @Score(0xHc4e7_0xHc4e8*10_0xHc4e9*100_0xHc4ea*1000_0xHc4eb*10000_0xHc4ec*100000)
+?0xHc4d3=1_0xHc013=15?@Level(0xHc013) • Lives: @Number(b0xHc4de) • Hearts: @Number(0xHc4dd)/4 • Time left: @Number(0xHc5f1*10_0xHc5f0) • Score @Score(0xHc4e7_0xHc4e8*10_0xHc4e9*100_0xHc4ea*1000_0xHc4eb*10000_0xHc4ec*100000)
+?0xHc4d3=1_0xHc013<=16?@Level(0xHc013) • Lives: @Number(b0xHc4de) • Hearts: @Number(0xHc4dd)/4 • Hats: @Number(b0xHc4dc) • Score @Score(0xHc4e7_0xHc4e8*10_0xHc4e9*100_0xHc4ea*1000_0xHc4eb*10000_0xHc4ec*100000)
+Playing Spirou

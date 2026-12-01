@@ -43,14 +43,14 @@ describe('Heart of New York', () => {
     expect(result.triggered).toBe(false);
   });
 
-  test('is reset when a new game starts after the ending', () => {
+  test('is reset on the title menu after the ending', () => {
     const s = scenario('16cyanida-defeat');
     const result = runAchievement(cheevo, s);
 
     expect(result.wasEver('paused')).toBe(false);
     expect(result.stateAt(s.marker('cyanida-defeated'))).toBe('active');
-    expect(result.stateAt(s.marker('new-game-after-ending') - 1)).toBe('active');
-    expect(result.stateAt(s.marker('new-game-after-ending'))).toBe('reset');
+    expect(result.stateAt(s.marker('title-menu-after-ending') - 1)).toBe('active');
+    expect(result.stateAt(s.marker('title-menu-after-ending'))).toBe('reset');
     expect(result.triggered).toBe(false);
   });
 });
@@ -882,12 +882,12 @@ describe('Leaderboard: High Score', () => {
     expect(value.measuredAt(s.marker('game-over-new-game'))).toBe(0);
   });
 
-  test('does not submit a game over after stage select, the lock is released when the Streets are loaded again', () => {
+  test('does not submit a game over after stage select, the lock is released on the title menu', () => {
     const s = scenario('1streets-cheat-to-metro-game-over');
     const start = runAchievement(lbTrigger(lb, 'start'), s);
 
-    const streetsLoaded = s.marker('streets-loaded-after-game-over');
-    expect(start.framesInState('paused')).toEqual([{from: s.marker('cheat-menu-opened'), to: streetsLoaded - 1}]);
+    const titleMenu = s.marker('title-menu-after-game-over');
+    expect(start.framesInState('paused')).toEqual([{from: s.marker('cheat-menu-opened'), to: titleMenu - 1}]);
     expect(start.triggered).toBe(false);
   });
 

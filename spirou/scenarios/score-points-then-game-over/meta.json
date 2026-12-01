@@ -1,6 +1,6 @@
 {
   "name": "score-points-then-game-over",
-  "description": "Streets on Easy: collect a heart (75 points), finish it (3,075 with the level end bonus), lose all lives in the Metro, game over",
+  "description": "Streets on Easy: collect a heart (75 points), finish it (3,075 with the level end bonus), lose all lives in the Playroom, game over",
   "game": "Spirou",
   "console": "GB",
   "firstFrame": 1317,
@@ -8,12 +8,12 @@
     "scenario-start": 1317,
     "heart-collected": 9596,
     "streets-finished": 10503,
-    "metro-loaded": 10861,
+    "playroom-loaded": 10861,
     "life-lost": 12873,
     "second-life-lost": 13706,
     "last-life-lost": 15023,
     "game-over-new-game": 16181,
-    "streets-loaded-after-game-over": 16217
+    "title-menu-after-game-over": 16217
   },
   "addresses": [
     {
