@@ -1,0 +1,357 @@
+[
+  {
+    "User": "Thoreau",
+    "Address": "0x00c032",
+    "Note": "00 = p1 turn, 04 = p2 turn"
+  },
+  {
+    "User": "Bilalscape12",
+    "Address": "0x00c042",
+    "Note": "04 = white wins [8-bit]\r\n00 = black wins"
+  },
+  {
+    "User": "Bilalscape12",
+    "Address": "0x00c046",
+    "Note": "06 = white wins [8-bit]\r\n02 = black wins"
+  },
+  {
+    "User": "Bilalscape12",
+    "Address": "0x00c1ff",
+    "Note": "There are a few \"Game over\/Ingame\" addresses found by multiple devs. After testing, the most consistent to me seem to be 0xc203 and 0xc20f\r\n\r\nHowever, 0xc203 does not work on cleaning out a board so I use 0xc042 and change the game screen value of 0xc20f to game over instead of ingame\r\n0xc20e may be another possibility telling which player has won"
+  },
+  {
+    "User": "dude1286",
+    "Address": "0x00c200",
+    "Note": "Amount of Spots taken"
+  },
+  {
+    "User": "MrOwnership",
+    "Address": "0x00c203",
+    "Note": "01 - Game has ended"
+  },
+  {
+    "User": "TheMysticalOne",
+    "Address": "0x00c204",
+    "Note": "Unsure of this.\r\n0x0101 When Player has won.\r\n0xffff When CPU has won.\r\n[16-Bit]"
+  },
+  {
+    "User": "TheMysticalOne",
+    "Address": "0x00c208",
+    "Note": "0x00 When Player has won.\r\n0x01 When CPU has won\r\n\r\nValue persists after game ends. Initialized to 0x00 when starting a level."
+  },
+  {
+    "User": "suspect15",
+    "Address": "0x00c20f",
+    "Note": "[8-bit] Game state\r\n0x04=Full clear\r\n0x82=Menu\/options\r\n0x9c=Edit board\r\n0x98=In game\r\n0xff=Game over"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c212",
+    "Note": "00 = p1 turn, 78 = p2 turn"
+  },
+  {
+    "User": "MrOwnership",
+    "Address": "0x00c21c",
+    "Note": "01 - Demo Mode\r\n"
+  },
+  {
+    "User": "dude1286",
+    "Address": "0x00c220",
+    "Note": "Player 1 Difficulty"
+  },
+  {
+    "User": "dude1286",
+    "Address": "0x00c221",
+    "Note": "Player 2 Difficulty"
+  },
+  {
+    "User": "deividokop",
+    "Address": "0x00c232",
+    "Note": "Ingame?"
+  },
+  {
+    "User": "Bilalscape12",
+    "Address": "0x00c247",
+    "Note": "Paused [8-bit]"
+  },
+  {
+    "User": "TheMysticalOne",
+    "Address": "0x00c259",
+    "Note": "In-Game = 0x01?"
+  },
+  {
+    "User": "TheMysticalOne",
+    "Address": "0x00c263",
+    "Note": "0x01 During game. 0x00 When game is ending(winner screen)\/not in game\r\n\r\nThis is basically the \"game is in progress and not yet decided flag."
+  },
+  {
+    "User": "TheMysticalOne",
+    "Address": "0x00c266",
+    "Note": "Total Turn Count"
+  },
+  {
+    "User": "deividokop",
+    "Address": "0x00c940",
+    "Note": "board [1,1]"
+  },
+  {
+    "User": "deividokop",
+    "Address": "0x00c941",
+    "Note": "board [1,2]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c942",
+    "Note": "board [1,3]\r\n00 = empty, \r\n01 = p1 piece, \r\n02 = p2 piece, \r\n09 = rock"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c943",
+    "Note": "board [1,4]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c944",
+    "Note": "board [1,5]"
+  },
+  {
+    "User": "deividokop",
+    "Address": "0x00c945",
+    "Note": "board [1,6]"
+  },
+  {
+    "User": "deividokop",
+    "Address": "0x00c946",
+    "Note": "board [1,7]"
+  },
+  {
+    "User": "deividokop",
+    "Address": "0x00c948",
+    "Note": "board [2,1]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c949",
+    "Note": "board [2,2]"
+  },
+  {
+    "User": "deividokop",
+    "Address": "0x00c94a",
+    "Note": "board [2,3]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c94b",
+    "Note": "board [2,4]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c94c",
+    "Note": "board [2,5]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c94d",
+    "Note": "board [2,6]"
+  },
+  {
+    "User": "deividokop",
+    "Address": "0x00c94e",
+    "Note": "board [2,7]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c950",
+    "Note": "board [3,1]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c951",
+    "Note": "board [3,2]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c952",
+    "Note": "board [3,3]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c953",
+    "Note": "board [3,4]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c954",
+    "Note": "board [3,5]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c955",
+    "Note": "board [3,6]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c956",
+    "Note": "board [3,7]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c958",
+    "Note": "board [4,1]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c959",
+    "Note": "board [4,2]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c95a",
+    "Note": "board [4,3]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c95b",
+    "Note": "board [4,4]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c95c",
+    "Note": "board [4,5]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c95d",
+    "Note": "board [4,6]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c95e",
+    "Note": "board [4,7]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c960",
+    "Note": "board [5,1]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c961",
+    "Note": "board [5,2]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c962",
+    "Note": "board [5,3]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c963",
+    "Note": "board [5,4]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c964",
+    "Note": "board [5,5]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c965",
+    "Note": "board [5,6]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c966",
+    "Note": "board [5,7]"
+  },
+  {
+    "User": "deividokop",
+    "Address": "0x00c968",
+    "Note": "board [6,1]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c969",
+    "Note": "board [6,2]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c96a",
+    "Note": "board [6,3]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c96b",
+    "Note": "board [6,4]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c96c",
+    "Note": "board [6,5]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c96d",
+    "Note": "board [6,6]"
+  },
+  {
+    "User": "deividokop",
+    "Address": "0x00c96e",
+    "Note": "board [6,7]"
+  },
+  {
+    "User": "deividokop",
+    "Address": "0x00c970",
+    "Note": "board [7,1]"
+  },
+  {
+    "User": "deividokop",
+    "Address": "0x00c971",
+    "Note": "board [7,2]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c972",
+    "Note": "board [7,3]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c973",
+    "Note": "board [7,4]"
+  },
+  {
+    "User": "Thoreau",
+    "Address": "0x00c974",
+    "Note": "board [7,5]"
+  },
+  {
+    "User": "deividokop",
+    "Address": "0x00c975",
+    "Note": "board [7,6]"
+  },
+  {
+    "User": "deividokop",
+    "Address": "0x00c976",
+    "Note": "board [7,7]"
+  },
+  {
+    "User": "dude1286",
+    "Address": "0x00ff8f",
+    "Note": "Player 1 Score"
+  },
+  {
+    "User": "dude1286",
+    "Address": "0x00ff90",
+    "Note": "Player 2 Score"
+  },
+  {
+    "User": "deividokop",
+    "Address": "0x00ffea",
+    "Note": "Timer - 0=5s, 1=10s, 2=20s, 3=30s, 4= no timer, "
+  },
+  {
+    "User": "Bilalscape12",
+    "Address": "0x00ffeb",
+    "Note": "Player 2 Timer [8-bit]"
+  }
+]
