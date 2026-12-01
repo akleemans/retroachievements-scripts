@@ -24,7 +24,7 @@ node scripts/align-conditions.js
 ```
 * Save to local:
 ```bash
-npx cruncheevos save spot-video-game/spot-video-game.js
+npx cruncheevos save _contributed/spot-video-game/spot-video-game.js
 ```
 
 Testing
