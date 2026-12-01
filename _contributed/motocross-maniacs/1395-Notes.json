@@ -1,0 +1,87 @@
+[
+  {
+    "User": "Dexterspet",
+    "Address": "0x00c006",
+    "Note": "Gamestate [05=racing 06=Game Over 07=Race win]"
+  },
+  {
+    "User": "Dexterspet",
+    "Address": "0x00c00c",
+    "Note": "upper=input"
+  },
+  {
+    "User": "wes",
+    "Address": "0x00c00d",
+    "Note": "[8-bit] Buttons newly pressed this frame, held for 1 frame\r\nBit0=Right\r\nBit3=Down\r\nBit7=Start"
+  },
+  {
+    "User": "geye",
+    "Address": "0x00c018",
+    "Note": "current course"
+  },
+  {
+    "User": "geye",
+    "Address": "0x00c01b",
+    "Note": "current level"
+  },
+  {
+    "User": "Yanbetari",
+    "Address": "0x00c580",
+    "Note": "[35 bytes] Music Data\r\nThis block goes to 0x00 after crossing the goal"
+  },
+  {
+    "User": "Dexterspet",
+    "Address": "0x00c782",
+    "Note": "Time Taken [Milisecond] [Dec]"
+  },
+  {
+    "User": "Dexterspet",
+    "Address": "0x00c783",
+    "Note": "Time Taken [Dec]"
+  },
+  {
+    "User": "Dexterspet",
+    "Address": "0x00c784",
+    "Note": "Time Taken [Dec]"
+  },
+  {
+    "User": "Yanbetari",
+    "Address": "0x00c792",
+    "Note": "[8-bit] Number of Nitros\r\nWARNING: This flickers constantly between your current nitro count and the number of nitros you started the race with (always 4 by default). Increases by 4 whenever you collect an [N] item."
+  },
+  {
+    "User": "geye",
+    "Address": "0x00c7aa",
+    "Note": "ghost rider count"
+  },
+  {
+    "User": "Dexterspet",
+    "Address": "0x00c881",
+    "Note": "Time Remaining [Seconds] [Dec]"
+  },
+  {
+    "User": "Dexterspet",
+    "Address": "0x00c882",
+    "Note": "Time Remaining [Minutes]"
+  },
+  {
+    "User": "Dexterspet",
+    "Address": "0x00cc01",
+    "Note": "Goes up on Crash"
+  },
+  {
+    "User": "Dexterspet",
+    "Address": "0x00cc10",
+    "Note": "Goes up on Crash >79"
+  },
+  {
+    "User": "Dexterspet",
+    "Address": "0x00fe10",
+    "Note": "Goes up on crash [and win]"
+  },
+  {
+    "User": "Yanbetari",
+    "Address": "0x00ff10",
+    "Note": "1c or 9c =Turboing"
+  }
+]
