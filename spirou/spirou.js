@@ -75,8 +75,8 @@ const newRunReset = () => [
 // Level end event: Next level goes from "playing" straight to the following level
 const progression = (levelId, {hard = false, trigger = false} = {}) => {
   const arr = [
-    ['',                         'Mem',   '8bit', level,     '=', 'Value', '', levelId],
-    ['',                         'Delta', '8bit', nextLevel, '=', 'Value', '', 0xff],
+    ['',                       'Mem',   '8bit', level,     '=', 'Value', '', levelId],
+    ['',                       'Delta', '8bit', nextLevel, '=', 'Value', '', 0xff],
     [trigger ? 'Trigger' : '', 'Mem',   '8bit', nextLevel, '=', 'Value', '', (levelId + 1) % 0x11],
   ];
   if (hard) {
@@ -115,7 +115,7 @@ const shotPauseLock = (levelId) => [
 const bossDamagePauseLock = (levelId) => [
   ['OrNext',      'Mem',   '8bit', level,  '!=', 'Value', '',     levelId],
   ['ResetNextIf', 'Delta', '8bit', lives,  '>',  'Mem',   '8bit', lives],
-  ['PauseIf',     'Delta', '8bit', hearts, '>',  'Mem',   '8bit', hearts, 1],
+  ['PauseIf',     'Delta', '8bit', hearts, '>',  'Mem',   '8bit', hearts,  1],
 ];
 
 // Collected objects out of the given IDs (bit 1 = collected): the count goes from below the target to the target
@@ -327,7 +327,7 @@ const fuelRanOut = () => [
   ['OrNext',      'Mem',   '8bit', level, '!=', 'Value', '',     LevelEnum.Aeroplane],
   ['ResetNextIf', 'Delta', '8bit', lives, '>',  'Mem',   '8bit', lives],
   ['AndNext',     'Delta', '8bit', fuel,  '=',  'Value', '',     0x01],
-  ['',            'Mem',   '8bit', fuel,  '=',  'Value', '',     0x00, 1],
+  ['',            'Mem',   '8bit', fuel,  '=',  'Value', '',     0x00,                1],
 ];
 
 set.addAchievement({
@@ -341,8 +341,8 @@ set.addAchievement({
     core: $(
       ['', 'Mem',   '8bit', level, '=', 'Value', '', LevelEnum.Aeroplane],
       ...fuelRanOut(),
-      ['', 'Delta', '8bit', fuel,  '=', 'Value', '', 0x00],
-      ['', 'Mem',   '8bit', fuel,  '=', 'Value', '', 0x09],
+      ['', 'Delta', '8bit', fuel, '=', 'Value', '', 0x00],
+      ['', 'Mem',   '8bit', fuel, '=', 'Value', '', 0x09],
       ...cheatPauseLock(),
     ),
     alt1: $(
@@ -516,19 +516,19 @@ set.addAchievement({
     ),
     // Swim lock: set outside the River and on a lost life, cleared by the 600th frame of a swim in a row
     alt1: $(
-      ['PauseIf',     'Mem',   '8bit', paused,   '=',  'Value', '', 0x01],
-      ['ResetNextIf', 'Mem',   '8bit', swimming, '=',  'Value', '', 0x00],
-      ['AndNext',     'Mem',   '8bit', swimming, '=',  'Value', '', 0x01, 600],
-      ['ResetNextIf', 'Mem',   '8bit', swimming, '=',  'Value', '', 0x01],
-      ['OrNext',      'Mem',   '8bit', level,    '!=', 'Value', '', LevelEnum.River],
-      ['PauseIf',     'Delta', '8bit', lives,    '>',  'Mem',   '8bit', lives, 1],
+      ['PauseIf',     'Mem',   '8bit', paused,   '=',  'Value', '',     0x01],
+      ['ResetNextIf', 'Mem',   '8bit', swimming, '=',  'Value', '',     0x00],
+      ['AndNext',     'Mem',   '8bit', swimming, '=',  'Value', '',     0x01,            600],
+      ['ResetNextIf', 'Mem',   '8bit', swimming, '=',  'Value', '',     0x01],
+      ['OrNext',      'Mem',   '8bit', level,    '!=', 'Value', '',     LevelEnum.River],
+      ['PauseIf',     'Delta', '8bit', lives,    '>',  'Mem',   '8bit', lives,           1],
     ),
     // Progress of the current swim
     alt2: $(
       ['MeasuredIf',  'Mem', '8bit', level,    '=', 'Value', '', LevelEnum.River],
       ['PauseIf',     'Mem', '8bit', paused,   '=', 'Value', '', 0x01],
       ['ResetNextIf', 'Mem', '8bit', swimming, '=', 'Value', '', 0x00],
-      ['Measured%',   'Mem', '8bit', swimming, '=', 'Value', '', 0x01, 600],
+      ['Measured%',   'Mem', '8bit', swimming, '=', 'Value', '', 0x01,            600],
       ...newRunReset(),
       ...alwaysFalse(),
     ),
@@ -582,7 +582,7 @@ const bulletPauseLock = (maxBullets) => [
   ['OrNext',      'Mem',   '8bit', level,        '!=', 'Value', '', LevelEnum.Base1],
   ['ResetNextIf', 'Mem',   '8bit', clownMachine, '!=', 'Value', '', ObjectStateEnum.Active],
   ['AndNext',     'Delta', '8bit', bullet,       '=',  'Value', '', 0x00],
-  ['PauseIf',     'Mem',   '8bit', bullet,       '!=', 'Value', '', 0x00, maxBullets + 1],
+  ['PauseIf',     'Mem',   '8bit', bullet,       '!=', 'Value', '', 0x00,                   maxBullets + 1],
 ];
 
 set.addAchievement({
@@ -717,11 +717,11 @@ set.addLeaderboard({
     start: {
       core: $(
         // Stage select lock, released when a new run loads the Streets with a score of 0
-        ['AndNext',     'Delta', '8bit', nextLevel, '=', 'Value', '', 0x00],
-        ['AndNext',     'Mem',   '8bit', nextLevel, '=', 'Value', '', 0xff],
-        ['AndNext',     'Mem',   '8bit', level,     '=', 'Value', '', LevelEnum.Streets],
+        ['AndNext', 'Delta', '8bit', nextLevel, '=', 'Value', '', 0x00],
+        ['AndNext', 'Mem',   '8bit', nextLevel, '=', 'Value', '', 0xff],
+        ['AndNext', 'Mem',   '8bit', level,     '=', 'Value', '', LevelEnum.Streets],
         ...addScore('Mem'),
-        ['ResetNextIf', 'Mem',   '8bit', scoreOnes, '=', 'Value', '', 0],
+        ['ResetNextIf', 'Mem',   '8bit', scoreOnes, '=', 'Value', '',     0],
         // A game over in the Streets also writes Next level 0xff -> 0x00, but changes the lives
         ['AndNext',     'Delta', '8bit', lives,     '=', 'Mem',   '8bit', lives],
         ...cheatPauseLock(),

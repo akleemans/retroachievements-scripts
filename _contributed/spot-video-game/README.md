@@ -15,8 +15,8 @@ npx vitest run spot-video-game
 ```
 * Lint:
 ```bash
-npx eslint spot-video-game/spot-video-game.js --fix
-npx eslint spot-video-game/spot-video-game.test.js --fix
+npx eslint _contributed/spot-video-game/spot-video-game.js --fix
+npx eslint _contributed/spot-video-game/spot-video-game.test.js --fix
 ```
 * Format:
 ```bash
