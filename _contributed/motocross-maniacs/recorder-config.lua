@@ -2,12 +2,12 @@
 -- `description`) before each recording session; the rest is per-game.
 return {
     -- this recording session
-    name = "my-first-scenario",
+    name = "course7-win",
     description = "",
 
     -- this game
-    game = "My Game",
-    console = "GBA",              -- "GBA" | "GB" | "GBC" | "FDS" | "SMS" | "GG" | "PSX" | "raw"
+    game = "Motocross Maniacs",
+    console = "GB",              -- "GBA" | "GB" | "GBC" | "FDS" | "SMS" | "GG" | "PSX" | "raw"
 
     -- optional (defaults shown)
     -- memory_domain = nil,       -- BizHawk domain, only for console = "raw"

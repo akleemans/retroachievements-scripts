@@ -16,6 +16,7 @@ return {
     { address = 0xc881, size = "u8", label = "Time Remaining [Seconds] [Dec]" },
     { address = 0xc882, size = "u8", label = "Time Remaining [Minutes]" },
     { address = 0xcc01, size = "u8", label = "Goes up on Crash" },
+    { address = 0xcc00, size = "u8", label = "Matching Y position (crash?)" },
     { address = 0xcc10, size = "u8", label = "Goes up on Crash >79" },
     { address = 0xfe10, size = "u8", label = "Goes up on crash [and win]" },
     { address = 0xff10, size = "u8", label = "1c or 9c =Turboing" },

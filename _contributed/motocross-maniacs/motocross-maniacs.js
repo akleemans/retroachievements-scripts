@@ -12,12 +12,13 @@ set.addAchievement({
     ['AndNext', 'Delta', '8bit', 0xc006, '=', 'Value', '', 4],
     ['', 'Mem', '8bit', 0xc006, '=', 'Value', '', 5, 1],
     ['ResetIf', 'Mem', '8bit', 0xc006, '=', 'Value', '', 6],
-    ['ResetIf', 'Mem', '8bit', 0xcc10, '>', 'Value', '', 121],
-    ['', 'Delta', '8bit', 0xc580, '>', 'Value', '', 0],
-    ['', 'Delta', '8bit', 0xc581, '>', 'Value', '', 0],
-    ['Trigger', 'Mem', '8bit', 0xc580, '=', 'Value', '', 0],
-    ['Trigger', 'Mem', '8bit', 0xc581, '=', 'Value', '', 0],
-    ['Trigger', 'Mem', '8bit', 0xc591, '=', 'Value', '', 0],
+    // Crash: crash sprite is shown and the rider moves, only before the goal (music playing)
+    ['AndNext', 'Mem', '8bit', 0xc580, '>', 'Value', '', 0],
+    ['AndNext', 'Mem', '8bit', 0xcc10, '>', 'Value', '', 0],
+    ['ResetIf', 'Delta', '8bit', 0xcc01, '!=', 'Mem', '8bit', 0xcc01],
+    ['', 'Mem', '8bit', 0xc018, '=', 'Value', '', 3],
+    ['Trigger', 'Delta', '8bit', 0xc006, '=', 'Value', '', 5],
+    ['Trigger', 'Mem', '8bit', 0xc006, '=', 'Value', '', 7],
   ),
 })
 
@@ -32,12 +33,13 @@ set.addAchievement({
     ['AndNext', 'Delta', '8bit', 0xc006, '=', 'Value', '', 4],
     ['', 'Mem', '8bit', 0xc006, '=', 'Value', '', 5, 1],
     ['ResetIf', 'Mem', '8bit', 0xc006, '=', 'Value', '', 6],
-    ['ResetIf', 'Mem', '8bit', 0xcc10, '>', 'Value', '', 121],
-    ['', 'Delta', '8bit', 0xc580, '>', 'Value', '', 0],
-    ['', 'Delta', '8bit', 0xc581, '>', 'Value', '', 0],
-    ['Trigger', 'Mem', '8bit', 0xc580, '=', 'Value', '', 0],
-    ['Trigger', 'Mem', '8bit', 0xc581, '=', 'Value', '', 0],
-    ['Trigger', 'Mem', '8bit', 0xc591, '=', 'Value', '', 0],
+    // Crash: crash sprite is shown and the rider moves, only before the goal (music playing)
+    ['AndNext', 'Mem', '8bit', 0xc580, '>', 'Value', '', 0],
+    ['AndNext', 'Mem', '8bit', 0xcc10, '>', 'Value', '', 0],
+    ['ResetIf', 'Delta', '8bit', 0xcc01, '!=', 'Mem', '8bit', 0xcc01],
+    ['', 'Mem', '8bit', 0xc018, '=', 'Value', '', 7],
+    ['Trigger', 'Delta', '8bit', 0xc006, '=', 'Value', '', 5],
+    ['Trigger', 'Mem', '8bit', 0xc006, '=', 'Value', '', 7],
   ),
 })
 

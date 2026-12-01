@@ -1,0 +1,36 @@
+{
+  "name": "course7-win",
+  "description": "",
+  "game": "Motocross Maniacs",
+  "console": "GB",
+  "firstFrame": 1061,
+  "markers": {
+    "race-start": 1299,
+    "first-crash": 2515,
+    "last-crash": 13466,
+    "goal": 14433,
+    "race-won": 14577
+  },
+  "addresses": [
+    { "address": "0xc006", "size": "u8", "label": "Gamestate [05=racing 06=Game Over 07=Race win]" },
+    { "address": "0xc00c", "size": "u8", "label": "upper=input" },
+    { "address": "0xc00d", "size": "u8", "label": "Buttons newly pressed this frame, held for 1 frame" },
+    { "address": "0xc018", "size": "u8", "label": "current course" },
+    { "address": "0xc01b", "size": "u8", "label": "current level" },
+    { "address": "0xc580", "size": "u8", "label": "[35 bytes] Music Data" },
+    { "address": "0xc581", "size": "u8", "label": "Music Data, part 2" },
+    { "address": "0xc591", "size": "u8", "label": "Music Data, part 3" },
+    { "address": "0xc782", "size": "u8", "label": "Time Taken [Milisecond] [Dec]" },
+    { "address": "0xc783", "size": "u8", "label": "Time Taken [Dec]" },
+    { "address": "0xc784", "size": "u8", "label": "Time Taken [Dec]" },
+    { "address": "0xc792", "size": "u8", "label": "Number of Nitros" },
+    { "address": "0xc7aa", "size": "u8", "label": "ghost rider count" },
+    { "address": "0xc881", "size": "u8", "label": "Time Remaining [Seconds] [Dec]" },
+    { "address": "0xc882", "size": "u8", "label": "Time Remaining [Minutes]" },
+    { "address": "0xcc01", "size": "u8", "label": "Goes up on Crash" },
+    { "address": "0xcc00", "size": "u8", "label": "Matching Y position (crash?)" },
+    { "address": "0xcc10", "size": "u8", "label": "Goes up on Crash >79" },
+    { "address": "0xfe10", "size": "u8", "label": "Goes up on crash [and win]" },
+    { "address": "0xff10", "size": "u8", "label": "1c or 9c =Turboing" }
+  ]
+}
