@@ -136,6 +136,7 @@ const alwaysFalse = () => [['', 'Value', '', 0, '=', 'Value', '', 1]];
 
 set.addAchievement({
   id: 656409,
+  badge: '749364',
   title: 'Heart of New York',
   description: 'Collect a heart in the Streets',
   points: 2,
@@ -153,6 +154,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656410,
+  badge: '749724',
   title: 'Pocket-Sized Extra Life',
   description: 'Collect the life in the Playroom',
   points: 2,
@@ -170,6 +172,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656411,
+  badge: '749725',
   title: 'Mind the Gap',
   description: 'Finish the Metro without taking damage, stage select is allowed',
   points: 5,
@@ -181,6 +184,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656412,
+  badge: '749726',
   title: 'Pipe Dream',
   description: 'Collect the heart below the pipes in the Factory',
   points: 3,
@@ -199,6 +203,7 @@ set.addAchievement({
 // One alt per hat of the hidden room (objects 0x40-0x43)
 set.addAchievement({
   id: 656413,
+  badge: '749727',
   title: 'Off the Assembly Line',
   description: 'Find the hidden room in the Factory and collect a hat',
   points: 2,
@@ -221,6 +226,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656414,
+  badge: '749728',
   title: 'End of the Shift',
   description: 'Finish the Factory',
   points: 10,
@@ -238,6 +244,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656415,
+  badge: '749729',
   title: 'Overtime',
   description: 'Finish the Factory on Hard difficulty',
   points: 10,
@@ -254,6 +261,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656416,
+  badge: '749730',
   title: 'A Life on the Rooftops',
   description: 'Collect the life in Rooftops 1',
   points: 3,
@@ -271,6 +279,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656417,
+  badge: '749731',
   title: 'No Micropulsor Needed',
   description: 'Finish Rooftops 1 without shooting, stage select is allowed',
   points: 5,
@@ -284,6 +293,7 @@ const rooftops2Hats = [0x00, 0x01, 0x02, 0x05, 0x09, 0x0a, 0x0f, 0x10];
 
 set.addAchievement({
   id: 656843,
+  badge: '749732',
   title: 'Eight Hats High',
   description: 'Find the hidden hats and collect a total of 8 hats in Rooftops 2',
   points: 5,
@@ -302,6 +312,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656844,
+  badge: '749733',
   title: 'Scrap Metal',
   description: 'Defeat the Mecha boss without taking damage, stage select is allowed',
   points: 10,
@@ -321,6 +332,7 @@ const fuelRanOut = () => [
 
 set.addAchievement({
   id: 656845,
+  badge: '749734',
   title: 'Refuelled in Mid-Air',
   description: 'Recover from having 0 fuel in the Aeroplane',
   points: 5,
@@ -341,6 +353,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656846,
+  badge: '749735',
   title: 'In Pursuit of Cyanida',
   description: 'Collect the life in the Aeroplane',
   points: 3,
@@ -358,6 +371,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656847,
+  badge: '749736',
   title: 'Peak Performance',
   description: 'Collect the life in the Mountain',
   points: 3,
@@ -375,6 +389,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656848,
+  badge: '749737',
   title: 'Buried Treasure',
   description: 'Collect the life in the Catacombs',
   points: 3,
@@ -392,6 +407,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656849,
+  badge: '749738',
   title: 'Escaping the Catacombs',
   description: 'Finish the Catacombs',
   points: 10,
@@ -409,6 +425,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656850,
+  badge: '749739',
   title: 'Dead Serious',
   description: 'Finish the Catacombs on Hard difficulty',
   points: 10,
@@ -431,6 +448,7 @@ const swampsHats = [
 
 set.addAchievement({
   id: 656851,
+  badge: '749740',
   title: 'Swamp Hatter',
   description: 'Collect at least 18 hats in the Swamps',
   points: 10,
@@ -449,6 +467,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656852,
+  badge: '749741',
   title: 'Jungle Fever',
   description: 'Collect the life in the Jungle',
   points: 3,
@@ -466,6 +485,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656853,
+  badge: '749742',
   title: 'Spirou and Spip on the Raft',
   description: 'Finish the River Raft with full hearts',
   points: 10,
@@ -484,6 +504,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656854,
+  badge: '749743',
   title: 'Ten Seconds Under',
   description: 'Swim continuously for at least 10 seconds in the River Raft and finish the level',
   points: 10,
@@ -517,6 +538,7 @@ set.addAchievement({
 // One alt per hat of the hidden area (objects 0x1a, 0x1c, 0x20)
 set.addAchievement({
   id: 656855,
+  badge: '749744',
   title: 'Spelunker',
   description: 'Find the hidden area in the Cave and collect a hat',
   points: 3,
@@ -538,6 +560,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656856,
+  badge: '749745',
   title: 'Behind Enemy Lines',
   description: 'Collect the hidden life in the Base',
   points: 3,
@@ -564,6 +587,7 @@ const bulletPauseLock = (maxBullets) => [
 
 set.addAchievement({
   id: 656857,
+  badge: '749746',
   title: 'Clown Machine',
   description: 'Beat the Clown machine with 12 shots or fewer, stage select is allowed',
   points: 10,
@@ -579,6 +603,7 @@ set.addAchievement({
 // Base 2 timer: 40 or more left means a tens digit of 4 or more
 set.addAchievement({
   id: 656858,
+  badge: '749747',
   title: 'Not a Second to Lose',
   description: 'Finish the second part of Base with at least 40 seconds left on the timer, stage select is allowed',
   points: 3,
@@ -590,6 +615,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656859,
+  badge: '749748',
   title: 'Back to Champignac',
   description: 'Defeat Cyanida and beat the game',
   points: 25,
@@ -607,6 +633,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656860,
+  badge: '749749',
   title: 'Short Circuit',
   description: 'Defeat Cyanida on Hard difficulty',
   points: 25,
@@ -623,6 +650,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656861,
+  badge: '749750',
   title: 'No Recharge for Cyanida',
   description: 'Defeat Cyanida without taking damage, stage select is allowed',
   points: 10,
@@ -635,6 +663,7 @@ set.addAchievement({
 // Hat trade: lives go up on the level end screen (Next level = Level + 1)
 set.addAchievement({
   id: 656862,
+  badge: '749751',
   title: 'Twenty-Five Hats Make a Head',
   description: 'Get a life by collecting 25 hats',
   points: 5,
@@ -653,6 +682,7 @@ set.addAchievement({
 
 set.addAchievement({
   id: 656863,
+  badge: '749752',
   title: 'High Score Hotel',
   description: 'Reach a score of at least 70,000',
   points: 10,
