@@ -207,6 +207,18 @@ describe('Sunner', () => {
     expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
     expect(result.triggered).toBe(false);
   });
+
+  test('pops after Sunners ran away and respawned by crossing the rope bridge', () => {
+    const s = scenario('jungle-sunner-respawn');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.stateAt(s.marker('sunners-ran-away'))).toBe('active');
+    expect(result.stateAt(s.marker('sunners-respawned'))).toBe('active');
+    expect(result.stateAt(s.marker('sunner-close-up'))).toBe('active');
+    expect(result.triggered).toBe(true);
+    expect(result.triggeredFrame).toBe(s.marker('sunner-movie-finished'));
+  });
 });
 
 describe('Knock, Knock', () => {
