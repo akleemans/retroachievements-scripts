@@ -1,0 +1,157 @@
+[
+  {
+    "User": "Umaro137",
+    "Address": "0x009911",
+    "Note": "= 6f5f : pass?"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x0099f2",
+    "Note": "04 = music or time limit menus 3e=title screen\nfe =  other menus or ingame 7* = EDIT \n00 or ff = start of the game"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00c0f7",
+    "Note": "white points during count"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00c0f8",
+    "Note": "black points during count"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00c0f9",
+    "Note": "black score after count"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00cb70",
+    "Note": " = 3939 : count?"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00cb72",
+    "Note": "LSB : 4->title screen 5->menus 7->in game or edit \n8->end of count 9->before count,end of game"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00cb73",
+    "Note": "LSB 6->start of the game?"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00cc64",
+    "Note": "time limit in min (00 = no time limit)"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00cc65",
+    "Note": "black player : 00;01;02;03 = COM; 04=human"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00cc66",
+    "Note": "white player : 00;01;02;03 = COM; 04=human"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00cc67",
+    "Note": "music on\/off : 01\/00"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00cc68",
+    "Note": "name black player 6x8bits"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00cc6f",
+    "Note": "name white player 6x8bits"
+  },
+  {
+    "User": "Jamiras",
+    "Address": "0x00cce8",
+    "Note": "[64-bytes] start of board state ? 00=none, 01=black, 02=white ?"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00cd27",
+    "Note": "end of board"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00ce1c",
+    "Note": "turn number"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00ce1d",
+    "Note": "0->7 X coordinates of the first turn play"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00ce1e",
+    "Note": "0->7 X coordinates of the second turn play"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00ce58",
+    "Note": "0->7 X coordinates of the 60th turn play"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00ce5d",
+    "Note": "0->7 Y coordinates of the first turn play"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00ce98",
+    "Note": "0->7 Y coordinates of the 60th turn play"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00ce9d",
+    "Note": "who played first turn (00= black 01=white)"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00ced8",
+    "Note": "who played 60th turn"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00d121",
+    "Note": "secondes black"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00d122",
+    "Note": "timer black minutes"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00d124",
+    "Note": "secondes white"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00d125",
+    "Note": "timer white minutes"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00ff93",
+    "Note": "who plays ( 92= black; cd=white)"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00ffa0",
+    "Note": "menu selection"
+  },
+  {
+    "User": "Umaro137",
+    "Address": "0x00ffa9",
+    "Note": "buttons manipulation"
+  }
+]
