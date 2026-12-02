@@ -60,19 +60,29 @@
     "Note": "music on\/off : 01\/00"
   },
   {
-    "User": "Umaro137",
+    "User": "adrianusk",
     "Address": "0x00cc68",
-    "Note": "name black player 6x8bits"
+    "Note": "[6-bytes] Name of black player"
   },
   {
-    "User": "Umaro137",
+    "User": "adrianusk",
     "Address": "0x00cc6f",
-    "Note": "name white player 6x8bits"
+    "Note": "[6-bytes] Name of white player"
   },
   {
-    "User": "Jamiras",
+    "User": "adrianusk",
+    "Address": "0x00cce6",
+    "Note": "[Upper4] Pointer X index (0-7) TODO"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00cce7",
+    "Note": "[Upper4] Pointer Y index (1-8) TODO"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00cce8",
-    "Note": "[64-bytes] start of board state ? 00=none, 01=black, 02=white ?"
+    "Note": "[64-bytes] Start of board state\r\n0x00 = Empty\r\n0x01 = Black\r\n0x02 = White"
   },
   {
     "User": "Umaro137",
