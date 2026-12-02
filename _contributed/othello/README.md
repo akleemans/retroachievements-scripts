@@ -39,7 +39,8 @@ Import
 npx cruncheevos generate 5257 _contributed/othello/othello.js
 ```
 
-Refactoring TODO:
-- Update code notes (missing ones, descriptions, sizes, values)
-- Titles, descriptions
-- Improve RP
+Refactoring:
+- Updated code notes (added game states, added sizes + values to existing notes, improved accuracy+writing)
+- Rewrite achievements using proper game state variables instead of music/sprite/stack variables
+- Improved titles, descriptions (casing, brackets)
+- Improve RP: Added conditionals for menu screens, added replay mode, added move count on normal RP display

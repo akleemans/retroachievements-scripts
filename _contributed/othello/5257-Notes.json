@@ -1,167 +1,187 @@
 [
   {
-    "User": "Umaro137",
-    "Address": "0x009911",
-    "Note": "= 6f5f : pass?"
+    "User": "adrianusk",
+    "Address": "0x00cb08",
+    "Note": "[16-bit BE] Text source address of the last print request\r\n0xcd82 = Result screen (disc counts)\r\nOther values = Names, menus, messages"
   },
   {
-    "User": "Umaro137",
-    "Address": "0x0099f2",
-    "Note": "04 = music or time limit menus 3e=title screen\nfe =  other menus or ingame 7* = EDIT \n00 or ff = start of the game"
+    "User": "adrianusk",
+    "Address": "0x00cc62",
+    "Note": "[8-bit] Game state\r\n0x00 = Title screen\r\n0x01 = Main menu\r\n0x02 = Game started from the main menu\r\n0x03 = In-game menu\r\n0x04 = Game resumed from the in-game menu\r\n0x05 = Replay\r\n0x06 = EDIT"
   },
   {
-    "User": "Umaro137",
-    "Address": "0x00c0f7",
-    "Note": "white points during count"
+    "User": "adrianusk",
+    "Address": "0x00cc63",
+    "Note": "[8-bit] Main menu cursor, saved while in a game (see 0xffa0)"
   },
   {
-    "User": "Umaro137",
-    "Address": "0x00c0f8",
-    "Note": "black points during count"
-  },
-  {
-    "User": "Umaro137",
-    "Address": "0x00c0f9",
-    "Note": "black score after count"
-  },
-  {
-    "User": "Umaro137",
-    "Address": "0x00cb70",
-    "Note": " = 3939 : count?"
-  },
-  {
-    "User": "Umaro137",
-    "Address": "0x00cb72",
-    "Note": "LSB : 4->title screen 5->menus 7->in game or edit \n8->end of count 9->before count,end of game"
-  },
-  {
-    "User": "Umaro137",
-    "Address": "0x00cb73",
-    "Note": "LSB 6->start of the game?"
-  },
-  {
-    "User": "Umaro137",
+    "User": "adrianusk",
     "Address": "0x00cc64",
-    "Note": "time limit in min (00 = no time limit)"
+    "Note": "[8-bit] Time limit in minutes (decimal)\r\n0x00 = None\r\n0x05 = 5\r\n0x0a = 10\r\n0x14 = 20"
   },
   {
-    "User": "Umaro137",
+    "User": "adrianusk",
     "Address": "0x00cc65",
-    "Note": "black player : 00;01;02;03 = COM; 04=human"
+    "Note": "[8-bit] Black player\r\n0x00 = COM 1\r\n0x01 = COM 2\r\n0x02 = COM 3\r\n0x03 = COM 4\r\n0x04 = Human"
   },
   {
-    "User": "Umaro137",
+    "User": "adrianusk",
     "Address": "0x00cc66",
-    "Note": "white player : 00;01;02;03 = COM; 04=human"
+    "Note": "[8-bit] White player (see 0xcc65)"
   },
   {
-    "User": "Umaro137",
+    "User": "adrianusk",
     "Address": "0x00cc67",
-    "Note": "music on\/off : 01\/00"
+    "Note": "[8-bit] Music\r\n0x00 = Off\r\n0x01 = On"
   },
   {
     "User": "adrianusk",
     "Address": "0x00cc68",
-    "Note": "[6-bytes] Name of black player"
+    "Note": "[7-bytes] Name of black player (6 characters shown)\r\n0xff = Empty"
   },
   {
     "User": "adrianusk",
     "Address": "0x00cc6f",
-    "Note": "[6-bytes] Name of white player"
+    "Note": "[7-bytes] Name of white player (see 0xcc68)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00cce5",
+    "Note": "[8-bit] Player to move\r\n0x00 = Black\r\n0x01 = White"
   },
   {
     "User": "adrianusk",
     "Address": "0x00cce6",
-    "Note": "[Upper4] Pointer X index (0-7) TODO"
+    "Note": "[8-bit] Board cursor sprite X (0x0b + 0x10 per column)\r\nUpper4 = Column (0-7)"
   },
   {
     "User": "adrianusk",
     "Address": "0x00cce7",
-    "Note": "[Upper4] Pointer Y index (1-8) TODO"
+    "Note": "[8-bit] Board cursor sprite Y (0x13 + 0x10 per row)\r\nUpper4 = Row + 1 (1-8)"
   },
   {
     "User": "adrianusk",
     "Address": "0x00cce8",
-    "Note": "[64-bytes] Start of board state\r\n0x00 = Empty\r\n0x01 = Black\r\n0x02 = White"
+    "Note": "[64-bytes] Board, one byte per cell: row * 8 + column (0xcce8 = top left, 0xcd27 = bottom right)\r\n0x00 = Empty\r\n0x01 = Black\r\n0x02 = White\r\nAfter the count: black discs from the first cell on, white discs from the last cell back"
   },
   {
-    "User": "Umaro137",
-    "Address": "0x00cd27",
-    "Note": "end of board"
+    "User": "adrianusk",
+    "Address": "0x00cd28",
+    "Note": "[64-bytes] Board at game over, before the count (see 0xcce8)\r\nRestored to the board when leaving the result screen with Select"
   },
   {
-    "User": "Umaro137",
+    "User": "adrianusk",
+    "Address": "0x00cd70",
+    "Note": "[8-bit] Who is moving\r\n0x00 = Nobody (game over, result screen)\r\n0x01 = Human (also in EDIT)\r\n0x02 = COM"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00cd71",
+    "Note": "[8-bit] Time-out\r\n0x00 = No\r\n0x01 = A player ran out of time (result 64:0 for the opponent, no count)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00cd72",
+    "Note": "[8-bit] COM thinking time in frames, the COM moves at 0x3d or more"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00cd81",
+    "Note": "[8-bit] Game result, set on the result screen and kept until the next one\r\n0x01 = Black wins\r\n0x05 = Draw\r\n0x09 = White wins"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00cd82",
+    "Note": "[6-bytes] Result screen text: black count (2 digits), separator (0x3c, 0x4c), white count (2 digits)\r\n0xbc-0xc5 = Digit 0-9\r\n0xfe = Blank (tens digit 0)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00cddc",
+    "Note": "[64-bytes] Start position for the replay (see 0xcce8)\r\nSaved at game start and when leaving EDIT"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00ce1c",
-    "Note": "turn number"
+    "Note": "[8-bit] Number of moves played (0-60, decimal)\r\nLowered by undo, 0x00 after EDIT"
   },
   {
-    "User": "Umaro137",
+    "User": "adrianusk",
     "Address": "0x00ce1d",
-    "Note": "0->7 X coordinates of the first turn play"
+    "Note": "[60-bytes] Move history: column (0-7) of each move"
   },
   {
-    "User": "Umaro137",
-    "Address": "0x00ce1e",
-    "Note": "0->7 X coordinates of the second turn play"
-  },
-  {
-    "User": "Umaro137",
-    "Address": "0x00ce58",
-    "Note": "0->7 X coordinates of the 60th turn play"
-  },
-  {
-    "User": "Umaro137",
+    "User": "adrianusk",
     "Address": "0x00ce5d",
-    "Note": "0->7 Y coordinates of the first turn play"
+    "Note": "[60-bytes] Move history: row (0-7) of each move"
   },
   {
-    "User": "Umaro137",
-    "Address": "0x00ce98",
-    "Note": "0->7 Y coordinates of the 60th turn play"
-  },
-  {
-    "User": "Umaro137",
+    "User": "adrianusk",
     "Address": "0x00ce9d",
-    "Note": "who played first turn (00= black 01=white)"
+    "Note": "[60-bytes] Move history: player of each move\r\n0x00 = Black\r\n0x01 = White"
   },
   {
-    "User": "Umaro137",
-    "Address": "0x00ced8",
-    "Note": "who played 60th turn"
+    "User": "adrianusk",
+    "Address": "0x00d11f",
+    "Note": "[8-bit] Running clock\r\n0x00 = None\r\n0x01 = Black\r\n0x02 = White"
   },
   {
-    "User": "Umaro137",
+    "User": "adrianusk",
+    "Address": "0x00d120",
+    "Note": "[8-bit] Black clock: frames, counts down from 60 (decimal)"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00d121",
-    "Note": "secondes black"
+    "Note": "[8-bit] Black clock: seconds (decimal)"
   },
   {
-    "User": "Umaro137",
+    "User": "adrianusk",
     "Address": "0x00d122",
-    "Note": "timer black minutes"
+    "Note": "[8-bit] Black clock: minutes (decimal)\r\n0xff = Out of time"
   },
   {
-    "User": "Umaro137",
+    "User": "adrianusk",
+    "Address": "0x00d123",
+    "Note": "[8-bit] White clock: frames (see 0xd120)"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00d124",
-    "Note": "secondes white"
+    "Note": "[8-bit] White clock: seconds (see 0xd121)"
   },
   {
-    "User": "Umaro137",
+    "User": "adrianusk",
     "Address": "0x00d125",
-    "Note": "timer white minutes"
+    "Note": "[8-bit] White clock: minutes (see 0xd122)"
   },
   {
-    "User": "Umaro137",
-    "Address": "0x00ff93",
-    "Note": "who plays ( 92= black; cd=white)"
+    "User": "adrianusk",
+    "Address": "0x00ff8b",
+    "Note": "[8-bit] Frame counter, reset at game over and at replay start"
   },
   {
-    "User": "Umaro137",
+    "User": "adrianusk",
     "Address": "0x00ffa0",
-    "Note": "menu selection"
+    "Note": "[8-bit] Menu cursor (0 = top entry)\r\nMain menu\r\n=========\r\n0x00 = Black player\r\n0x01 = White player\r\n0x02 = Music\r\n0x03 = Time limit\r\n0x04 = Start\r\n\r\nIn-game menu\r\n=========\r\n0x00 = Black player\r\n0x01 = White player\r\n0x02 = Music\r\n0x03 = EDIT\r\n0x04 = Resume"
   },
   {
-    "User": "Umaro137",
+    "User": "adrianusk",
+    "Address": "0x00ffa1",
+    "Note": "[8-bit] Board cursor column (0-7)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00ffa2",
+    "Note": "[8-bit] Board cursor row (0-7)"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00ffa9",
-    "Note": "buttons manipulation"
+    "Note": "[8-bit][Bitflags] Buttons held\r\nBit0 = A\r\nBit1 = B\r\nBit2 = Select\r\nBit3 = Start\r\nBit4 = Right\r\nBit5 = Left\r\nBit6 = Up\r\nBit7 = Down"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00ffab",
+    "Note": "[8-bit][Bitflags] Buttons newly pressed this frame (see 0xffa9)"
   }
 ]

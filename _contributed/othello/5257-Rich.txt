@@ -1,10 +1,15 @@
 Lookup:Player
-0x0=Computer 1
-0x1=Computer 2
-0x2=Computer 3
-0x3=Computer 4
-0x4=Human
-
+0=COM 1
+1=COM 2
+2=COM 3
+3=COM 4
+4=Human
+*=?
 
 Display:
-@Player(0xlcc65) vs. @Player(0xlcc66)
+?0xHcc62=0?At the title screen
+?0xHcc62=1?In the main menu
+?0xHcc62=6?Editing the board
+?0xHcc62=5?Watching a replay: @Player(0xHcc65) vs. @Player(0xHcc66)
+?0xHcc62>=2_0xHcc62<=4?@Player(0xHcc65) (Black) vs. @Player(0xHcc66) (White), move @Number(0xHce1c)/60
+Playing Othello
