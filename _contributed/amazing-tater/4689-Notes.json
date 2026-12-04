@@ -1,0 +1,167 @@
+[
+  {
+    "User": "Mekevin255",
+    "Address": "0x009906",
+    "Note": "[8-bit]\r\nCodes for Specific Modes\r\n08 = Beginner Mode\r\n12 = Puzzle Mode\r\n19 = Practice Mode\r\n04 = Action Mode\r\n56= When Asked To Either \"Start\" or \"Quit\" on Practice Mode"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00990b",
+    "Note": "[8-bit]\r\n04 = practice mode\r\n02 = action mode"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x009969",
+    "Note": "[8-bit]\r\n04 = on menu screen"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x0099e3",
+    "Note": "Used as Dummy condition for Action Mode"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x009a09",
+    "Note": "[8-bit]\r\nIn Action Mode, during the story explanation screen prior to puzzles, there is a blinking down arrow. This is the address for it"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00c000",
+    "Note": "[8-bit]\r\nMain Sprite\r\n08 = sprite touches flag = floor completed\r\n\r\n* Players Sprite (This is always the last sprite to complete the level, if not the only sprite on the level)\r\n------------\r\nOn Practice Mode, this becomes 65 and so does Sprites 2, 3, 4 when \"Goal\" screen is shown"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00c004",
+    "Note": "[8-bit]\r\n2nd sprite\r\n\r\nOn Practice Mode, this becomes 65 and so does Sprites 1, 3, 4 when \"Goal\" screen is shown"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00c008",
+    "Note": "[8-bit]\r\n3rd sprite"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00c00c",
+    "Note": "[8-bit]\r\n4th sprite"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00c2af",
+    "Note": "[8-bit]\r\nff = player completes floor\r\n\r\n0xc2af and 0xc2b0 are both ff"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00c2bc",
+    "Note": "[8-bit]\r\nCharacter Sprite"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00c2d5",
+    "Note": "[8-bit]\r\nMinute"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00c2d6",
+    "Note": "[8-bit]\r\nSeconds"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00c2d7",
+    "Note": "[8-bit]\r\nMilliseconds"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00c2d8",
+    "Note": "[8-bit]\r\nRemaining floors in Practice Mode"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00c2ef",
+    "Note": "01=Beginner\r\n0f=Puzzle\r\n00=Practice\r\n02=Action"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00d36f",
+    "Note": "[8 bit]\r\n00=menu screen for level select\r\n01=menu screen for floor select"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00d37c",
+    "Note": "[8bit]\r\nmenu select \r\n\r\nleft to right"
+  },
+  {
+    "User": "jackolantern",
+    "Address": "0x00d37d",
+    "Note": "menu select"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00d384",
+    "Note": "[8bit]\r\n01=Beginner Mode\/Action"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00d385",
+    "Note": "[8bit]\r\nCompleted Levels in Main Mode go from 0-3. 0 represents level 1. 3 represents level 4.\r\n\r\nCodes for Action Mode\r\n21 = Picnic\r\n30 = Forest"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00d386",
+    "Note": "Completed Floors\r\n\r\nBeginner Mode Floors in 8bit:\r\n00, 01, 02, 03, 04, 05, 06, 07, 09, 10, 11, 12, 13, 14\r\n0a, 0b, 0c, 0d, 0e, 0f"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00d387",
+    "Note": "[8-bit]\r\nSelect Floor Length in Practice Mode"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00d38b",
+    "Note": "[8bit]\r\nPoints (100's and 1000's)"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00d38c",
+    "Note": "[8bit]\r\nPoints (Single and 10's)"
+  },
+  {
+    "User": "tele",
+    "Address": "0x00d39c",
+    "Note": "Level 3 (Hard) Floor Completion\r\nBit0 = 1 = FL_5 Done\r\nBit1 = 1 = FL_6 Done\r\nBit2 = 1 = FL_7 Done\r\nBit3 = 1 = FL_8 Done\r\nBit4 = 1 = FL_9 Done\r\nBit5 = 1 = FL_10 Done\r\n\r\nEverything Cleared\r\n16-bit\r\nd39c = 0xf33f\r\nd39e = 0x3fff\r\nd3a0 = 0xfff3"
+  },
+  {
+    "User": "tele",
+    "Address": "0x00d39d",
+    "Note": "Level 2 Floor Completion\r\nBit0 = 1 = FL_9 Done\r\nBit1 = 1 = FL_10 Done\r\nIf Level 2 is done, then 0x03\r\n\r\nLevel 3 (hard) Floor Completion\r\nBit4 = 1 = FL_1 Done\r\nBit5 = 1 = FL_2 Done\r\nBit6 = 1 = FL_3 Done\r\nBit7 = 1 = FL_4 Done"
+  },
+  {
+    "User": "tele",
+    "Address": "0x00d39e",
+    "Note": "Level 2 (medium) Floor Completion\r\nbit0 = 1 = FL_1 done\r\nbit1 = 1 = FL_2 done\r\nbit2 = 1 = FL_3 done\r\nbit3 = 1 = FL_4 done\r\nbit4 = 1 = FL_5 done\r\nbit5 = 1 = FL_6 done\r\nbit6 = 1 = FL_7 done\r\nbit7 = 1 = FL_8 done\r\n\r\nIf floors 2-1 through 2-8 are done, then 0xff"
+  },
+  {
+    "User": "tele",
+    "Address": "0x00d39f",
+    "Note": "Level 4 (Pro) Completion\r\nBit0 = 1 = LV_5 Done\r\nBit1 = 1 = LV_6 Done\r\nBit2 = 1 = LV_7 Done\r\nBit3 = 1 = LV_8 Done\r\nBit4 = 1 = LV_9 Done\r\nBit5 = 1 = LV_10 Done\r\n"
+  },
+  {
+    "User": "tele",
+    "Address": "0x00d3a0",
+    "Note": "Level 1 Floor Completion\r\nBit0 = 1 = FL_9 Done\r\nBit1 = 1 = FL_10 Done\r\nIf Level 1 is done, then 0x03\r\n\r\nLevel 4 (Pro) Completion\r\nBit4 = 1 = FL_1 Done\r\nBit5 = 1 = FL_2 Done\r\nBit6 = 1 = FL_3 Done\r\nBit7 = 1 = FL_4 Done"
+  },
+  {
+    "User": "tele",
+    "Address": "0x00d3a1",
+    "Note": "Level 1 (easy) Floor Completion\r\nbit0 = 1 = FL_1 done\r\nbit1 = 1 = FL_2 done\r\nbit2 = 1 = FL_3 done\r\nbit3 = 1 = FL_4 done\r\nbit4 = 1 = FL_5 done\r\nbit5 = 1 = FL_6 done\r\nbit6 = 1 = FL_7 done\r\nbit7 = 1 = FL_8 done\r\n\r\nIf floors 1-1 through 1-8 are done, then 0xff"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00d3b0",
+    "Note": "[8bit]\r\nPassword Screen = fa"
+  },
+  {
+    "User": "Mekevin255",
+    "Address": "0x00d3b1",
+    "Note": "[8-bit]\r\nPuzzle Mode Completed Screen = 0xbb"
+  }
+]
