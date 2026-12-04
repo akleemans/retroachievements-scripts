@@ -188,7 +188,7 @@ set.addAchievement({
   id: 161454,
   badge: '181487',
   title: 'Fifteen Seconds to Spare',
-  description: 'Escape the Penguin\'s Launchpad with 15 seconds remaining (Stage Select allowed)',
+  description: 'Escape the Penguin\'s Launchpad with 15 seconds remaining - Stage Select allowed',
   points: 25,
   conditions: $(
     ['',        'Mem', '8bit', 0xe8cb, '=',  'Value', '', 144, 1],
@@ -271,7 +271,7 @@ set.addAchievement({
   id: 161432,
   badge: '181465',
   title: 'Joker\'s Favor',
-  description: 'Defeat the Joker without taking damage in Episode 1 (Stage Select allowed)',
+  description: 'Defeat the Joker without taking damage in Episode 1- Stage Select allowed',
   points: 10,
   conditions: $(
     ['AndNext', 'Mem',   '8bit', 0xffde, '=', 'Value', '',     0],
@@ -289,7 +289,7 @@ set.addAchievement({
   id: 161437,
   badge: '181470',
   title: 'Fear of Victory',
-  description: 'Defeat the Scarecrow without taking damage in Episode 2 (Stage Select allowed)',
+  description: 'Defeat the Scarecrow without taking damage in Episode 2- Stage Select allowed',
   points: 10,
   conditions: $(
     ['AndNext', 'Mem',   '8bit', 0xffde, '=', 'Value', '',     1],
@@ -307,7 +307,7 @@ set.addAchievement({
   id: 161440,
   badge: '181473',
   title: 'Deep Freeze',
-  description: 'Defeat Mr. Freeze without taking damage in Episode 2 (Stage Select allowed)',
+  description: 'Defeat Mr. Freeze without taking damage in Episode 2- Stage Select allowed',
   points: 10,
   conditions: $(
     ['AndNext', 'Mem',   '8bit', 0xffde, '=', 'Value', '',     1],
@@ -325,7 +325,7 @@ set.addAchievement({
   id: 161444,
   badge: '181477',
   title: 'Cat Scratch Fever',
-  description: 'Defeat Catwoman without taking damage in Episode 3 (Stage Select allowed)',
+  description: 'Defeat Catwoman without taking damage in Episode 3- Stage Select allowed',
   points: 10,
   conditions: $(
     ['AndNext', 'Mem',   '8bit', 0xffde, '=', 'Value', '',     2],
@@ -343,7 +343,7 @@ set.addAchievement({
   id: 161447,
   badge: '181480',
   title: 'House & Garden',
-  description: 'Defeat Poison Ivy without taking damage in Episode 3 (Stage Select allowed)',
+  description: 'Defeat Poison Ivy without taking damage in Episode 3- Stage Select allowed',
   points: 10,
   conditions: $(
     ['AndNext', 'Mem',   '8bit', 0xffde, '=', 'Value', '',     2],
@@ -361,7 +361,7 @@ set.addAchievement({
   id: 161452,
   badge: '181485',
   title: 'If You\'re So Smart, Why Aren\'t You Rich?',
-  description: 'Defeat the Riddler without taking damage (Stage Select allowed)',
+  description: 'Defeat the Riddler without taking damage- Stage Select allowed',
   points: 10,
   conditions: $(
     ['AndNext', 'Mem',   '8bit', 0xffde, '=', 'Value', '',     3],
@@ -379,7 +379,7 @@ set.addAchievement({
   id: 161457,
   badge: '181490',
   title: 'I\'ve Got Batman in My Basement',
-  description: 'Defeat the Penguin without taking damage (Stage Select allowed)',
+  description: 'Defeat the Penguin without taking damage- Stage Select allowed',
   points: 10,
   conditions: $(
     ['AndNext', 'Mem',   '8bit', 0xffde, '=', 'Value', '',     3],
@@ -397,7 +397,7 @@ set.addAchievement({
   id: 161461,
   badge: '181494',
   title: 'Terror in the Sky',
-  description: 'Defeat the Joker\'s Robot without taking damage (Stage Select allowed)',
+  description: 'Defeat the Joker\'s Robot without taking damage- Stage Select allowed',
   points: 10,
   conditions: $(
     ['AndNext', 'Mem',   '8bit', 0xffde, '=', 'Value', '',     4],

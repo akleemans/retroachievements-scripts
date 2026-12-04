@@ -45,6 +45,11 @@
     "Note": "Playing as: 01 = Batman, 02 = Robin"
   },
   {
+    "User": "adrianusk",
+    "Address": "0x00e002",
+    "Note": "[8-bit] Used for Grappling Hook - TODO"
+  },
+  {
     "User": "MarioJunior10",
     "Address": "0x00e020",
     "Note": "Player Health"
@@ -73,6 +78,11 @@
     "User": "MarioJunior10",
     "Address": "0x00e820",
     "Note": "Enemy Health"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00e8bf",
+    "Note": "[8-bit] Used for Fifteen Seconds to Spare TODO"
   },
   {
     "User": "MarioJunior10",
