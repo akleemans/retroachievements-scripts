@@ -1,5 +1,10 @@
 [
   {
+    "User": "adrianusk",
+    "Address": "0x00d11d",
+    "Note": "[8-bit] Map ID\r\n0x03 = World map\r\n0x0a = Bonus round\r\n0x0f = Difficulty selection\r\nOther values (0x00-0x13) = Levels"
+  },
+  {
     "User": "Cerlayjux",
     "Address": "0x00d379",
     "Note": "Lives Address[8-bit]"
@@ -10,14 +15,14 @@
     "Note": "Level Completed Animation[8-bit]\r\n00=not playing\r\n01=Playing"
   },
   {
-    "User": "Cerlayjux",
+    "User": "adrianusk",
     "Address": "0x00d3a9",
-    "Note": "In Bonus Round Address[8-bit]\r\n40=Not in bonus round\r\n41=In Bonus Round"
+    "Note": "[6-bytes] Map data pointers (3x 16-bit BE), not a bonus round flag\r\n0xd3a9 = 0x41 in the bonus round, but also in several levels"
   },
   {
-    "User": "Cerlayjux",
+    "User": "adrianusk",
     "Address": "0x00d3af",
-    "Note": "Alternative Bonus Round Address[8-bit]\r\n46=In Level\r\n47=Map Screen\r\n48=Bonus Round"
+    "Note": "[6-bytes] Map data pointers (3x 16-bit BE), not a bonus round flag\r\n0xd3af = 0x48 in the bonus round, but also in several levels"
   },
   {
     "User": "Cerlayjux",
@@ -25,9 +30,9 @@
     "Note": "Level Address[8-bit]"
   },
   {
-    "User": "Cerlayjux",
+    "User": "adrianusk",
     "Address": "0x00d3d0",
-    "Note": "Heart Counter[8-bit]"
+    "Note": "[8-bit] Hearts (health), set to 3 (Hard) or 5 (Easy), 0xff = dead. Picking up a heart at 9 gives an extra life (and drops hearts to 6). Bonus round: caught hearts are added one by one when it ends"
   },
   {
     "User": "Cerlayjux",
