@@ -1,0 +1,22 @@
+Lookup:Char
+0x00=Batman
+0x01=Batman
+0x02=Robin
+
+Lookup:Stage
+0x00=Hunting the Joker on Episode 1
+0x01=Hunting the Scarecrow / Mr. Freeze on Episode 2
+0x02=Hunting the Catwoman / Poison Ivy on Episode 3
+0x03=Hunting the Riddler / Penguin on Episode 4
+0x04=Hunting the Joker on Episode 5
+0x85=on Title Screen
+
+Format:Lives
+FormatType=VALUE
+
+Lookup:Mode
+0x01=Normal
+0x02=Hard
+
+Display:
+@Char(0xhe000) is @Stage(0xhffde) with @Lives(0xhe8cf) Lives on @Mode(0xhe728) Mode
