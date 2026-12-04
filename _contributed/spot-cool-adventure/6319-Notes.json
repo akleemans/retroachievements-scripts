@@ -1,0 +1,72 @@
+[
+  {
+    "User": "Cerlayjux",
+    "Address": "0x00d379",
+    "Note": "Lives Address[8-bit]"
+  },
+  {
+    "User": "Cerlayjux",
+    "Address": "0x00d3a2",
+    "Note": "Level Completed Animation[8-bit]\r\n00=not playing\r\n01=Playing"
+  },
+  {
+    "User": "Cerlayjux",
+    "Address": "0x00d3a9",
+    "Note": "In Bonus Round Address[8-bit]\r\n40=Not in bonus round\r\n41=In Bonus Round"
+  },
+  {
+    "User": "Cerlayjux",
+    "Address": "0x00d3af",
+    "Note": "Alternative Bonus Round Address[8-bit]\r\n46=In Level\r\n47=Map Screen\r\n48=Bonus Round"
+  },
+  {
+    "User": "Cerlayjux",
+    "Address": "0x00d3c7",
+    "Note": "Level Address[8-bit]"
+  },
+  {
+    "User": "Cerlayjux",
+    "Address": "0x00d3d0",
+    "Note": "Heart Counter[8-bit]"
+  },
+  {
+    "User": "Cerlayjux",
+    "Address": "0x00d3d1",
+    "Note": "Point Counter[8-bit]\r\n100k\r\n10k"
+  },
+  {
+    "User": "Cerlayjux",
+    "Address": "0x00d3d2",
+    "Note": "Point Counter[8-bit]\r\n1000's\r\n100's"
+  },
+  {
+    "User": "Cerlayjux",
+    "Address": "0x00d3d3",
+    "Note": "Point Counter[8-bit]\r\n10's\r\n1's"
+  },
+  {
+    "User": "Cerlayjux",
+    "Address": "0x00d3e1",
+    "Note": "Difficulty[8-bit]\r\nHard\/Selection Screen=0\r\nEasy=1"
+  },
+  {
+    "User": "Cerlayjux",
+    "Address": "0x00d3f3",
+    "Note": "In Level Address[8-bit]\r\n00=Map Screen\r\n01=In Level"
+  },
+  {
+    "User": "Cerlayjux",
+    "Address": "0x00d3fe",
+    "Note": "Coin Count[8-bit]\r\nDecimal not hex"
+  },
+  {
+    "User": "Cerlayjux",
+    "Address": "0x00d404",
+    "Note": "Main Menu Address[8-bit]\r\n00=Main Menu\r\n01=In Game"
+  },
+  {
+    "User": "Cerlayjux",
+    "Address": "0x00d41d",
+    "Note": "Boss Health[8-bit]"
+  }
+]
