@@ -81,7 +81,7 @@ set.addAchievement({
   id: 32791,
   badge: '33549',
   title: 'Just a Draw',
-  description: 'Draw a game against any COM - no in-game menu',
+  description: 'Draw a game against any COM without opening the in-game menu',
   points: 2,
   conditions: {
     core: $(
@@ -98,7 +98,7 @@ set.addAchievement({
   id: 32792,
   badge: '33550',
   title: 'Supremacy',
-  description: 'Win versus any COM with minimum 75% of the board - no in-game menu',
+  description: 'Win versus any COM with minimum 75% of the board without opening the in-game menu',
   points: 5,
   conditions: {
     core: $(
@@ -116,7 +116,7 @@ set.addAchievement({
   id: 32793,
   badge: '33638',
   title: 'Corner Master',
-  description: 'Get every corner in a game versus any COM - no in-game menu',
+  description: 'Get every corner in a game versus any COM without opening the in-game menu',
   points: 5,
   conditions: {
     core: $(
@@ -146,7 +146,7 @@ set.addAchievement({
   id: 32841,
   badge: '33612',
   title: 'Pass!!',
-  description: 'Get 2 turns in a row against any COM - no in-game menu',
+  description: 'Get 2 turns in a row against any COM without opening the in-game menu',
   points: 1,
   conditions: {
     core: $(...newGame()),
@@ -168,7 +168,7 @@ for (const level of levels) {
       id: level.ids[i],
       badge: level.badges[i],
       title: `${level.title} (${color === 'black' ? 'Black' : 'White'})`,
-      description: `Play with ${color} discs and win versus COM${level.com + 1} - no in-game menu`,
+      description: `Play with ${color} discs and win versus COM${level.com + 1} without opening the in-game menu`,
       points: level.points,
       type: 'progression',
       conditions: $(...winVersus(sides[color], level.com)),
