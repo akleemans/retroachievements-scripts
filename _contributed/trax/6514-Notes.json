@@ -1,0 +1,247 @@
+[
+  {
+    "User": "Alurith",
+    "Address": "0x00982a",
+    "Note": "Displayed Multiplayer Map Selected (16-Bit)"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x009890",
+    "Note": "Displayed Multiplayer Score (16-Bit)"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x009bea",
+    "Note": "Unstable Mode and Loading Indicator\r\n\r\n[0x40] Opening Demo\r\n[0xff] Single Player\r\n[0x2b] Multiplayer\r\n[0x3c] Ending Video]\r\n[0x0a] Somtimes changes to this mid level 1\r\n[0x0d] Somtimes changes to this mid level 1\r\n[0x66] Somtimes changes to this mid level 2\r\n[0x63] Somtimes changes to this mid level 2\r\n[0x00] Somtimes changes to this mid level 3\r\n[0x08] Somtimes changes to this mid level 3\r\n[0x0e] Somtimes changes to this mid level 4\r\n[0x27] Somtimes changes to this mid level 4\r\n[0x6f] Somtimes changes to this mid level 4\r\n[0x4d] Somtimes changes to this mid level 4\r\n[0x68] Somtimes changes to this mid level 4\r\n- The ones that state SOMETIMES shouldnt affect the achievments, but making a note, just in case\r\n\r\nWill break leaderboards if they are ever allowed to work in softcore"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x009c20",
+    "Note": "Top Left of top right icon\r\n\r\n[0xf0] changes the tank into a camera if you die in multiplayer"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x009c21",
+    "Note": "Top Right of top right Icon"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x009c40",
+    "Note": "Bottom Left of top right Icon"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x009c41",
+    "Note": "Bottom Right of Top Right Scren icon"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x009c60",
+    "Note": "Life Counter Tile Graphic\r\n\r\n[0x86] 0 Lives\r\n[0x88] 2 Lives - Default\r\n[0x8f] 9 Lives\r\n\r\nChanging this changes the number displayed, but doesnt actually changes the lives you have. I can not actually find the correct life counter"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c000",
+    "Note": "Vertical Position"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c001",
+    "Note": "Horizontal Position"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c003",
+    "Note": "Tank Flashing on Multiplayer selection [Bits]"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c278",
+    "Note": "Player Tank Health\r\n\r\n[0x06 - Max]\r\n[0x01 Last Health]"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c279",
+    "Note": "Multiplayer Tank 2 Health"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c27a",
+    "Note": "Multiplayer Tank 3 Health"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c27b",
+    "Note": "Multiplayer Tank 4 Health"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c27c",
+    "Note": "Final Boss Health"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c283",
+    "Note": "Dragon Tank Boss Health"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c284",
+    "Note": "Boss Health - Alternate"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c379",
+    "Note": "Possible frame count"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c800",
+    "Note": "Instrument _1"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c802",
+    "Note": "Instrument _2"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c804",
+    "Note": "Instrument _3"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c805",
+    "Note": "Music Indicator\r\n\r\n[0x42] Silence\r\n[0x5c] Beginning Cutscene Part 1 Part of Level 4\r\n[0x5d] Beginning Cutscene Part 2 Part of Level 4\r\n[0x4b] Beginning Cutscene Part 3 Part of Level 4\r\n[0x4c] Beginning Cutscene Part 4 Part of Level 4\r\n[0x4d] Beginning Cutscene Part 5 Part of Level 4\r\n[0x54] Level 1 and 4\r\n[0x49] Level 2\r\n[0x45] Level 3\r\n[0x4e] Boss Fight\r\n[0x4b] Final Boss Part 1\r\n[0x4c] Final Boss Part 2\r\n[0x48] Game Over\/Continue Screen\r\n[0x50] Final Cut Scene\r\n[0x51] The End\r\n\r\nSeems to indicate what music is currently playing.\r\n\r\n(Seems to match the music changing, but freezing it does nothing)"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c806",
+    "Note": "Instrument _4"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c820",
+    "Note": "Instrument _5"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c821",
+    "Note": "Instrument _6"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c828",
+    "Note": "Instrument _7"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c875",
+    "Note": "Pause Indicator?\r\n\r\n[0x00] Unpaused\r\n[0x07] ? Only seems to show up during final boss\r\n[0x08] Paused"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00c913",
+    "Note": "<8-bit> level ID 0=level 1 1=level 2"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c915",
+    "Note": "Buttons Being Pressed [Bits]\r\n\r\nUsed for a Pause check, because of the way it freezes when paused.\r\n\r\n-Only works while in control of the tank-\r\n\r\n[0x08] Paused\r\n[0x09] Paused while holding A\r\n\r\n[Bit 0] A\r\n[Bit 1] Fire"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c916",
+    "Note": "Movement Direction"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c93e",
+    "Note": "Cannon Facing Direction"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c9ca",
+    "Note": "Power Ups\r\n\r\n[0x00] Default\/No Power Up\r\n[0x01] Fast Bullet\r\n[0x02] Heavy Shot\r\n[0x03] Spread Shot\r\n[0x04] Front and Back Shot\r\n[0x05] Slow Shot (Unused?) "
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00c9de",
+    "Note": "Real Extra Lives Counter\r\n\r\nUpper4:\r\n\r\n[Bit6] Invincibility\r\n\r\nLower4: Lives\r\n\r\nValue is +1 of actual lives"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00ce23",
+    "Note": "Level?\r\n\r\nAlmost act like a level code, but level 1 and level 4 share the same code of 0x08"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00dc68",
+    "Note": "Possible Screen Indicator?\r\n\r\n[0x73] Playing\r\n[0x80] Main Menu\r\n\r\nUsed for a leaderboard check"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00dcb7",
+    "Note": "Multiplayer Map Slected"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00dcbe",
+    "Note": "Countdown until results screen"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00dcc1",
+    "Note": "ff when you die in multiplayer"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00dcc2",
+    "Note": "ff when tank 2 dies in multiplayer"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00dcc3",
+    "Note": "ff When Tank 3 Dies in multiplayer"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00dcc4",
+    "Note": "ff when tank 4 dies in multiplayer"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00dcc9",
+    "Note": "Multiplayer Score [16-Bit]\r\n\r\n[0xc8] 200 Points\r\n\r\nCheevos only needs 8-Bit"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00dccb",
+    "Note": "Multiplayer Score Backup?"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00dd29",
+    "Note": "Multiplayer Tank Weight\r\n\r\n[0x00] Normal\r\n[0x01] Weight 1\r\n[0x02] Weight 2"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00e805",
+    "Note": "Echo Music?"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00ee23",
+    "Note": "Echo Level?"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00ff8b",
+    "Note": "Frame Count"
+  },
+  {
+    "User": "Alurith",
+    "Address": "0x00ff98",
+    "Note": "Button Being Pressed (Bits]\r\n\r\n[Bit0] A\r\n[Bit1] B\r\n[Bit2] Select\r\n[Bit3] Start\r\n[Bit4] Right\r\n[Bit5] Left\r\n[Bit6] Up\r\n[Bit7] Down"
+  }
+]
