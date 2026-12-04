@@ -9,9 +9,12 @@ set.addAchievement({
   points: 10,
   conditions: {
     core: $(
-      ['', 'Mem', '8bit', 0xc913, '=', 'Value', '', 5],
-      ['Trigger', 'Mem', '8bit', 0xc805, '=', 'Value', '', 80],
-      ['PauseIf', 'Mem', '8bit', 0xff8b, '!=', 'Delta', '8bit', 0xff8b, 9000],
+      ['',        'Delta', '8bit', 0xc913, '=',  'Value', '',     4],
+      ['Trigger', 'Mem',   '8bit', 0xc913, '=',  'Value', '',     5],
+      // Timer starts with the boss music, like the Boss Rush leaderboard
+      ['AndNext', 'Mem',   '8bit', 0xc913, '=',  'Value', '',     4],
+      ['AndNext', 'Mem',   '8bit', 0xc805, '=',  'Value', '',     0x4e,   1],
+      ['PauseIf', 'Delta', '8bit', 0xff8b, '!=', 'Mem',   '8bit', 0xff8b, 9000],
     ),
     alt1: $(
       ['ResetIf', 'Mem', '8bit', 0xc805, '=', 'Value', '', 72],
@@ -19,7 +22,7 @@ set.addAchievement({
     ),
     alt2: $(
       ['AndNext', 'Delta', '8bit', 0xc913, '=', 'Value', '', 3],
-      ['ResetIf', 'Mem', '8bit', 0xc913, '=', 'Value', '', 4],
+      ['ResetIf', 'Mem',   '8bit', 0xc913, '=', 'Value', '', 4],
     ),
   },
 });
