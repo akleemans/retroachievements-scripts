@@ -116,6 +116,16 @@
   },
   {
     "User": "adrianusk",
+    "Address": "0x00ce9b",
+    "Note": "[8-bit] Base for the player history: 0xce9b + move count (0xce1c) = player of the second-to-last move (see 0xce9d)"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00ce9c",
+    "Note": "[8-bit] Base for the player history: 0xce9c + move count (0xce1c) = player of the last move (see 0xce9d)"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00ce9d",
     "Note": "[60-bytes] Move history: player of each move\r\n0x00 = Black\r\n0x01 = White"
   },
