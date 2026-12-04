@@ -1,0 +1,112 @@
+[
+  {
+    "User": "Yanbetari",
+    "Address": "0x00c000",
+    "Note": "[8-bit] Player control enabled\r\n0x00 = Disabled (Main menu, story cutscenes, Continue screen)\r\n0x01 = Enabled"
+  },
+  {
+    "User": "Yanbetari",
+    "Address": "0x00c020",
+    "Note": "[8-bit] Player Health"
+  },
+  {
+    "User": "Yanbetari",
+    "Address": "0x00c500",
+    "Note": "[8-bit] Enemy Identifier\r\nSame IDs as 0xc800"
+  },
+  {
+    "User": "Yanbetari",
+    "Address": "0x00c520",
+    "Note": "[8-bit] Enemy Health - Associated with ID in 0xc500\r\nUsed for Riddler"
+  },
+  {
+    "User": "Yanbetari",
+    "Address": "0x00c700",
+    "Note": "[8-bit] Enemy Identifier\r\nSame IDs as 0xc800"
+  },
+  {
+    "User": "Yanbetari",
+    "Address": "0x00c720",
+    "Note": "[8-bit] Enemy Health - Associated with ID in 0xc700\r\nUsed for Catwoman and Joker's Balloon"
+  },
+  {
+    "User": "Yanbetari",
+    "Address": "0x00c800",
+    "Note": "[8-bit] Enemy Identifier\r\n0x00 = None\r\n. . .\r\n0x11 = Joker (Stage 1 boss)\r\n. . .\r\n0x16 = Joker's Balloon (Stage 5 boss)\r\n. . .\r\n0x22 = Scarecrow (Stage 2 midboss)\r\n0x23 = Mr. Freeze (Stage 2 boss)\r\n. . .\r\n0x31 = Catwoman (Stage 3 midboss)\r\n. . .\r\n0x41 = Poison Ivy (Stage 3 boss)\r\n. . .\r\n0x54 = Riddler (Stage 4 midboss)\r\n0x55 = Penguin (Stage 4 boss)"
+  },
+  {
+    "User": "Yanbetari",
+    "Address": "0x00c820",
+    "Note": "[8-bit] Enemy Health - Associated with ID in 0xc800\r\nUsed for most bosses"
+  },
+  {
+    "User": "MarioJunior10",
+    "Address": "0x00e000",
+    "Note": "Playing as: 01 = Batman, 02 = Robin"
+  },
+  {
+    "User": "MarioJunior10",
+    "Address": "0x00e020",
+    "Note": "Player Health"
+  },
+  {
+    "User": "MarioJunior10",
+    "Address": "0x00e021",
+    "Note": "Number of Batarangs"
+  },
+  {
+    "User": "MarioJunior10",
+    "Address": "0x00e520",
+    "Note": "Riddler HP"
+  },
+  {
+    "User": "MarioJunior10",
+    "Address": "0x00e720",
+    "Note": "Boss HP (Selena and Joker's Balloon)"
+  },
+  {
+    "User": "MarioJunior10",
+    "Address": "0x00e728",
+    "Note": "Difficulty Mode: 01 = Normal, 02 = Hard"
+  },
+  {
+    "User": "MarioJunior10",
+    "Address": "0x00e820",
+    "Note": "Enemy Health"
+  },
+  {
+    "User": "MarioJunior10",
+    "Address": "0x00e8cb",
+    "Note": "Pinguin Timer"
+  },
+  {
+    "User": "MarioJunior10",
+    "Address": "0x00e8ce",
+    "Note": "Continues Used"
+  },
+  {
+    "User": "MarioJunior10",
+    "Address": "0x00e8cf",
+    "Note": "Continues Remaining"
+  },
+  {
+    "User": "MarioJunior10",
+    "Address": "0x00fb27",
+    "Note": "Score: XX00"
+  },
+  {
+    "User": "MarioJunior10",
+    "Address": "0x00fb28",
+    "Note": "Score: XX0000"
+  },
+  {
+    "User": "MarioJunior10",
+    "Address": "0x00ffde",
+    "Note": "Episode Number"
+  },
+  {
+    "User": "MarioJunior10",
+    "Address": "0x00ffdf",
+    "Note": "Sub Stage Number"
+  }
+]
