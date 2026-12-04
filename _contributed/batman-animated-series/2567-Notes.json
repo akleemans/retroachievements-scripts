@@ -1,122 +1,132 @@
 [
   {
-    "User": "Yanbetari",
+    "User": "adrianusk",
     "Address": "0x00c000",
-    "Note": "[8-bit] Player control enabled\r\n0x00 = Disabled (Main menu, story cutscenes, Continue screen)\r\n0x01 = Enabled"
+    "Note": "[8-bit] Player character\r\n0x00 = None - title screen, story cutscenes, continue screen\r\n0x01 = Batman\r\n0x02 = Robin"
   },
   {
-    "User": "Yanbetari",
+    "User": "adrianusk",
+    "Address": "0x00c002",
+    "Note": "[8-bit] Player state\r\n0x05 = Using the Grappling Hook\r\n0x0d = Dying\r\nOther values = Standing, walking, jumping, attacking and being hit"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00c020",
-    "Note": "[8-bit] Player Health"
+    "Note": "[8-bit] Player health: Max 7 as Batman, 5 as Robin\r\n0x00 = Dead"
   },
   {
-    "User": "Yanbetari",
+    "User": "adrianusk",
+    "Address": "0x00c021",
+    "Note": "[8-bit] Batarangs: 0-9, pickup adds 5"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00c500",
-    "Note": "[8-bit] Enemy Identifier\r\nSame IDs as 0xc800"
+    "Note": "[8-bit] Enemy ID in enemy slot 0xc500, same values as 0xc800. Used by the Riddler"
   },
   {
-    "User": "Yanbetari",
+    "User": "adrianusk",
     "Address": "0x00c520",
-    "Note": "[8-bit] Enemy Health - Associated with ID in 0xc500\r\nUsed for Riddler"
+    "Note": "[8-bit] Enemy health of the enemy in 0xc500\r\n0x00 = Defeated"
   },
   {
-    "User": "Yanbetari",
+    "User": "adrianusk",
     "Address": "0x00c700",
-    "Note": "[8-bit] Enemy Identifier\r\nSame IDs as 0xc800"
+    "Note": "[8-bit] Enemy ID in enemy slot 0xc700, same values as 0xc800. Used by Catwoman and the Joker's Robot"
   },
   {
-    "User": "Yanbetari",
+    "User": "adrianusk",
     "Address": "0x00c720",
-    "Note": "[8-bit] Enemy Health - Associated with ID in 0xc700\r\nUsed for Catwoman and Joker's Balloon"
+    "Note": "[8-bit] Enemy health of the enemy in 0xc700\r\n0x00 = Defeated"
   },
   {
-    "User": "Yanbetari",
+    "User": "adrianusk",
+    "Address": "0x00c728",
+    "Note": "[8-bit] Difficulty copy of the enemy in 0xc700, written when it spawns\r\n0x01 = Normal\r\n0x02 = Hard\r\nKeeps the value of the last spawned enemy, use 0xffdd for the current difficulty"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00c800",
-    "Note": "[8-bit] Enemy Identifier\r\n0x00 = None\r\n. . .\r\n0x11 = Joker (Stage 1 boss)\r\n. . .\r\n0x16 = Joker's Balloon (Stage 5 boss)\r\n. . .\r\n0x22 = Scarecrow (Stage 2 midboss)\r\n0x23 = Mr. Freeze (Stage 2 boss)\r\n. . .\r\n0x31 = Catwoman (Stage 3 midboss)\r\n. . .\r\n0x41 = Poison Ivy (Stage 3 boss)\r\n. . .\r\n0x54 = Riddler (Stage 4 midboss)\r\n0x55 = Penguin (Stage 4 boss)"
+    "Note": "[8-bit] Enemy ID in enemy slot 0xc800, used by most bosses\r\n0x00 = Empty\r\n0x11 = Joker - Episode 1 boss\r\n0x16 = Joker's Robot - Episode 5 boss\r\n0x22 = Scarecrow - Episode 2 midboss\r\n0x23 = Mr. Freeze - Episode 2 boss\r\n0x31 = Catwoman - Episode 3 midboss\r\n0x41 = Poison Ivy - Episode 3 boss\r\n0x51 = Riddler - Episode 4 midboss\r\n0x55 = Penguin - Episode 4 boss\r\nOther values = Regular enemies, projectiles and items"
   },
   {
-    "User": "Yanbetari",
+    "User": "adrianusk",
     "Address": "0x00c820",
-    "Note": "[8-bit] Enemy Health - Associated with ID in 0xc800\r\nUsed for most bosses"
-  },
-  {
-    "User": "MarioJunior10",
-    "Address": "0x00e000",
-    "Note": "Playing as: 01 = Batman, 02 = Robin"
+    "Note": "[8-bit] Enemy health of the enemy in 0xc800\r\n0x00 = Defeated"
   },
   {
     "User": "adrianusk",
-    "Address": "0x00e002",
-    "Note": "[8-bit] Used for Grappling Hook - TODO"
-  },
-  {
-    "User": "MarioJunior10",
-    "Address": "0x00e020",
-    "Note": "Player Health"
-  },
-  {
-    "User": "MarioJunior10",
-    "Address": "0x00e021",
-    "Note": "Number of Batarangs"
-  },
-  {
-    "User": "MarioJunior10",
-    "Address": "0x00e520",
-    "Note": "Riddler HP"
-  },
-  {
-    "User": "MarioJunior10",
-    "Address": "0x00e720",
-    "Note": "Boss HP (Selena and Joker's Balloon)"
-  },
-  {
-    "User": "MarioJunior10",
-    "Address": "0x00e728",
-    "Note": "Difficulty Mode: 01 = Normal, 02 = Hard"
-  },
-  {
-    "User": "MarioJunior10",
-    "Address": "0x00e820",
-    "Note": "Enemy Health"
+    "Address": "0x00c8bf",
+    "Note": "[8-bit] Door flags of the last door used, set together with the substage 0xffdf\r\n0x00-0x03, bit 0 and bit 1 skip reloading graphics for the next substage\r\nSet to 0x00 on substage start"
   },
   {
     "User": "adrianusk",
-    "Address": "0x00e8bf",
-    "Note": "[8-bit] Used for Fifteen Seconds to Spare TODO"
+    "Address": "0x00c8ca",
+    "Note": "[8-bit] Frame counter of the Penguin's Launchpad timer 0xc8cb, counts 0x00-0x33 per timer second\r\nOther substages use 0xc8ca-0xc8cb as a 16-bit counter"
   },
   {
-    "User": "MarioJunior10",
-    "Address": "0x00e8cb",
-    "Note": "Pinguin Timer"
+    "User": "adrianusk",
+    "Address": "0x00c8cb",
+    "Note": "[8-bit BCD] Penguin's Launchpad timer in seconds, Episode 4 substage 0x06\r\nStarts at 0x90 = 90 seconds, Robin dies at 0x00\r\nOther substages use 0xc8ca-0xc8cb as a 16-bit counter"
   },
   {
-    "User": "MarioJunior10",
-    "Address": "0x00e8ce",
-    "Note": "Continues Used"
+    "User": "adrianusk",
+    "Address": "0x00c8ce",
+    "Note": "[8-bit] Continues used\r\nSet to 0 on game start, +1 per continue"
   },
   {
-    "User": "MarioJunior10",
-    "Address": "0x00e8cf",
-    "Note": "Continues Remaining"
+    "User": "adrianusk",
+    "Address": "0x00c8cf",
+    "Note": "[8-bit] Continues remaining\r\nSet to 0xdb34 on game start: 0x00-0x02, -1 per continue"
   },
   {
-    "User": "MarioJunior10",
-    "Address": "0x00fb27",
-    "Note": "Score: XX00"
+    "User": "adrianusk",
+    "Address": "0x00c8d0",
+    "Note": "[24-bit BCD] Score\r\nLittle-endian, 0xc8d0 = lowest two digits"
   },
   {
-    "User": "MarioJunior10",
-    "Address": "0x00fb28",
-    "Note": "Score: XX0000"
+    "User": "adrianusk",
+    "Address": "0x00db20",
+    "Note": "[8-bit] Game state\r\n0x01 = Intro\r\n0x02 = Continue screen\r\n0x03 = Title screen\r\n0x05 = Paused\r\n0x06 = In game, including story cutscenes\r\n0x07 = Options"
   },
   {
-    "User": "MarioJunior10",
+    "User": "adrianusk",
+    "Address": "0x00db26",
+    "Note": "[24-bit BCD] High score\r\nLittle-endian, 0xdb26 = lowest two digits\r\nUpdated when the score passes it"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00db29",
+    "Note": "[8-bit] Stage Select unlocked\r\n0x00 = No\r\n0x01 = Yes - set on clearing Episode 5, cleared on power-on"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00db32",
+    "Note": "[8-bit] Difficulty option\r\n0x00 = Normal\r\n0x01 = Hard\r\nCopied to 0xffdd on game start"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00db33",
+    "Note": "[8-bit] Stage Select episode\r\n0x01-0x05 = Episode 1-5\r\n0xffde = this value - 1 on game start"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00db34",
+    "Note": "[8-bit] Continue option\r\n0x00-0x02 = Option 1-3\r\nCopied to 0xc8cf on game start"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00ffdd",
+    "Note": "[8-bit] Difficulty of the current game\r\n0x01 = Hard\r\n0x03 = Normal\r\nSet from 0xdb32 on game start"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00ffde",
-    "Note": "Episode Number"
+    "Note": "[8-bit] Episode\r\n0x00 = Episode 1\r\n0x01 = Episode 2\r\n0x02 = Episode 3\r\n0x03 = Episode 4\r\n0x04 = Episode 5\r\n+1 on clearing an episode, Episode 5 goes to the ending"
   },
   {
-    "User": "MarioJunior10",
+    "User": "adrianusk",
     "Address": "0x00ffdf",
-    "Note": "Sub Stage Number"
+    "Note": "[8-bit] Substage in the current episode 0xffde, set to 0x00 on episode start\r\nEpisode 1:\r\n0x05 = Joker's room\r\nEpisode 2:\r\n0x01 = First substage with Robin\r\n0x04 = Scarecrow's room\r\n0x05 = After defeating the Scarecrow\r\n0x0a = Mr. Freeze's room\r\nEpisode 3:\r\n0x05 = Catwoman's room\r\n0x07 = After defeating Catwoman\r\n0x0c = Poison Ivy's room\r\nEpisode 4:\r\n0x02 = After escaping the Riddler's Maze\r\n0x04 = Riddler's room\r\n0x05 = After defeating the Riddler\r\n0x06 = Penguin's Launchpad, Robin\r\n0x07 = After escaping the Launchpad, Robin\r\n0x08 = Batman pursuing the Penguin\r\n0x0a = Penguin's room\r\n0x0c-0x1a = Riddler's Maze\r\nEpisode 5:\r\n0x01 = Gotham's Park, Joker's Robot fight"
   }
 ]
