@@ -1,0 +1,33 @@
+Lookup:Status
+0x02=Getting briefed on the next job
+0x03=Getting scolded for failing
+0x04=Getting paid
+0x05=Getting paid bonus
+0x08=Diving in head first
+0x09=Driving recklessly
+0x0a=Skiing free
+0x0b=Controlling quality
+0x0c=Blasting off
+
+Lookup:Day
+0x00=Day One
+0x01=Day Two
+0x02=Day Three
+0x03=Day Four
+0x04=Day Five
+
+Lookup:Difficulty
+0x00=Easy
+0x01=Ok
+0x02=Hard
+0x03=Very Hard
+
+Display:
+?0xhc036=16?Jammin' Out to Tim Follin!!
+?0xhffce=0?Getting Buckled Up
+?0xhffce=1?On the Title Screen · Don't You Be A Dummy, Buckle Your Safety Belt.™
+?0xhffce=6?Entering Their Initials, Nothin' Nasty Now!
+?0xhffce=7?Entering a Password, You're Pretty Slick!
+?0xhffce=13?Clocking Out
+?1=1S0xhffce=2S0xhffce=3S0xhffce=4S0xhffce=5S0xhffce=8S0xhffce=9S0xhffce=10S0xhffce=11S0xhffce=12?@Status(0xhffce) · @Day(0xhc088) @Difficulty(0xhc089) · Lives @Number(0xhc08a) · Savings $@Fixed2(b0xhc085*10000_b0xhc086*100_b0xhc087)
+Playing The Incredible Crash Dummies

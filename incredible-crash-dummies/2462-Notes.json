@@ -1,0 +1,82 @@
+[
+  {
+    "User": "zachhammer",
+    "Address": "0x00c006",
+    "Note": "[8-bit] Password Stage\r\n\r\n0x00 = Day One\r\n0x01 = Day Two\r\n0x02 = Day Three\r\n0x03 = Day Four\r\n0x04 = Day Five"
+  },
+  {
+    "User": "zachhammer",
+    "Address": "0x00c007",
+    "Note": "[8-bit] Password Difficulty\r\n\r\n0x00 = Easy\r\n0x01 = Ok\r\n0x02 = Hard\r\n0x03 = Very Hard"
+  },
+  {
+    "User": "zachhammer",
+    "Address": "0x00c036",
+    "Note": "[8-bit] Cheat Menu\r\n\r\n0x06 = Password\r\n0x10 = Sound Test"
+  },
+  {
+    "User": "zachhammer",
+    "Address": "0x00c03e",
+    "Note": "[8-bit] Intro Scene"
+  },
+  {
+    "User": "zachhammer",
+    "Address": "0x00c081",
+    "Note": "[8-bit] Player Mode\r\n\r\n0x00 = One Player Game\r\n0x01 = Two Player Game"
+  },
+  {
+    "User": "zachhammer",
+    "Address": "0x00c084",
+    "Note": "[8-bit] Timer\r\n\r\nUses BCD Values"
+  },
+  {
+    "User": "zachhammer",
+    "Address": "0x00c085",
+    "Note": "[8-bit] Savings $XX00.00\r\n\r\nUses BCD Values"
+  },
+  {
+    "User": "zachhammer",
+    "Address": "0x00c086",
+    "Note": "[8-bit] Savings $00XX.00\r\n\r\nUses BCD Values"
+  },
+  {
+    "User": "zachhammer",
+    "Address": "0x00c087",
+    "Note": "[8-bit] Savings $0000.XX\r\n\r\nUses BCD Values"
+  },
+  {
+    "User": "zachhammer",
+    "Address": "0x00c088",
+    "Note": "[8-bit] Stage\r\n\r\n0x00 = Day One\r\n0x01 = Day Two\r\n0x02 = Day Three\r\n0x03 = Day Four\r\n0x04 = Day Five\r\n\r\n\/\/ Can use [16-bit] to ensure progress value always increases"
+  },
+  {
+    "User": "zachhammer",
+    "Address": "0x00c089",
+    "Note": "[8-bit] Difficulty\r\n\r\n0x00 = Easy\r\n0x01 = Ok\r\n0x02 = Hard\r\n0x03 = Very Hard"
+  },
+  {
+    "User": "zachhammer",
+    "Address": "0x00c08a",
+    "Note": "[8-bit] Lives"
+  },
+  {
+    "User": "zachhammer",
+    "Address": "0x00ff8a",
+    "Note": "[BitFlag] Input\r\n\r\nBit0 = A\r\nBit1 = B\r\nBit2 = Select\r\nBit3 = Start\r\nBit4 = Right\r\nBit5 = Left\r\nBit6 = Up\r\nBit7 = Down"
+  },
+  {
+    "User": "zachhammer",
+    "Address": "0x00ff99",
+    "Note": "[8-bit] Days Pay $XX.00\r\n\r\nUses BCD Values"
+  },
+  {
+    "User": "zachhammer",
+    "Address": "0x00ff9a",
+    "Note": "[8-bit] Days Pay $00.XX\r\n\r\nUses BCD Values"
+  },
+  {
+    "User": "zachhammer",
+    "Address": "0x00ffce",
+    "Note": "[8-bit] Current Song\r\n\r\n0x01 Title Screen\r\n0x02 Stage Preview\r\n0x03 Failure\r\n0x04 Day Results\r\n0x05 Bonus Results\r\n0x06 High Score Entry\r\n0x07 Password Entry\r\n0x08 Day One\r\n0x09 Day Two\r\n0x0a Day Three\r\n0x0b Day Four\r\n0x0c Day Five\r\n0x0d Game Over"
+  }
+]
