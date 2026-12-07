@@ -1,6 +1,41 @@
 import {AchievementSet, define as $} from '@cruncheevos/core';
 const set = new AchievementSet({gameId: 2462, title: 'The Incredible Crash Dummies'});
 
+const passwordDay = 0xc006;
+const passwordDifficulty = 0xc007;
+const menu = 0xc036;
+const playerMode = 0xc081;
+const timer = 0xc084;
+const savingsHundreds = 0xc085;
+const savingsDollars = 0xc086;
+const savingsCents = 0xc087;
+const day = 0xc088;
+const difficulty = 0xc089;
+const lives = 0xc08a;
+const payDollars = 0xff99;
+const payCents = 0xff9a;
+const song = 0xffce;
+
+const easy = 0x00;
+const ok = 0x01;
+const hard = 0x02;
+const veryHard = 0x03;
+// Difficulty after the Very Hard week
+const weeksCompleted = 0x04;
+const dayOne = 0x00;
+const dayFive = 0x04;
+
+const soundTest = 0x10;
+const twoPlayers = 0x01;
+
+const titleSong = 0x01;
+const stagePreviewSong = 0x02;
+const dayResultsSong = 0x04;
+const bonusResultsSong = 0x05;
+const gameOverSong = 0x0d;
+// Indexed by day (0 = Day One)
+const daySong = [0x08, 0x09, 0x0a, 0x0b, 0x0c];
+
 set.addAchievement({
   id: 626153,
   badge: '711944',
@@ -9,10 +44,10 @@ set.addAchievement({
   points: 5,
   type: 'progression',
   conditions: $(
-    ['', 'Mem', '8bit', 0xc006, '=', 'Value', '',     0],
-    ['', 'Mem', '8bit', 0xc007, '=', 'Value', '',     0],
-    ['', 'Mem', '8bit', 0xc089, '>', 'Delta', '8bit', 0xc089],
-    ['', 'Mem', '8bit', 0xc089, '=', 'Value', '',     1],
+    ['', 'Mem', '8bit', passwordDay,        '=', 'Value', '',     dayOne],
+    ['', 'Mem', '8bit', passwordDifficulty, '=', 'Value', '',     easy],
+    ['', 'Mem', '8bit', difficulty,         '>', 'Delta', '8bit', difficulty],
+    ['', 'Mem', '8bit', difficulty,         '=', 'Value', '',     ok],
   ),
 });
 
@@ -24,17 +59,17 @@ set.addAchievement({
   points: 5,
   conditions: {
     core: $(
-      ['',        'Mem', '8bit', 0xc036, '!=', 'Value', '',     16],
-      ['',        'Mem', '8bit', 0xc081, '!=', 'Value', '',     1],
-      ['',        'Mem', '8bit', 0xc006, '=',  'Value', '',     0],
-      ['Trigger', 'Mem', '8bit', 0xc089, '>',  'Delta', '8bit', 0xc089],
-      ['PauseIf', 'Mem', '8bit', 0xc089, '!=', 'Value', '',     0,      2],
-      ['',        'Mem', '8bit', 0xc089, '=',  'Value', '',     0,      1],
-      ['',        'Mem', '8bit', 0xffce, '=',  'Value', '',     2,      1],
-      ['PauseIf', 'Mem', '8bit', 0xc08a, '<',  'Delta', '8bit', 0xc08a, 1],
+      ['',        'Mem', '8bit', menu,        '!=', 'Value', '',     soundTest],
+      ['',        'Mem', '8bit', playerMode,  '!=', 'Value', '',     twoPlayers],
+      ['',        'Mem', '8bit', passwordDay, '=',  'Value', '',     dayOne],
+      ['Trigger', 'Mem', '8bit', difficulty,  '>',  'Delta', '8bit', difficulty],
+      ['PauseIf', 'Mem', '8bit', difficulty,  '!=', 'Value', '',     easy,             2],
+      ['',        'Mem', '8bit', difficulty,  '=',  'Value', '',     easy,             1],
+      ['',        'Mem', '8bit', song,        '=',  'Value', '',     stagePreviewSong, 1],
+      ['PauseIf', 'Mem', '8bit', lives,       '<',  'Delta', '8bit', lives,            1],
     ),
-    alt1: $(['ResetIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    alt2: $(['', 'Prior', '8bit', 0xc088, '=', 'Value', '', 4]),
+    alt1: $(['ResetIf', 'Mem', '8bit', song, '=', 'Value', '', titleSong]),
+    alt2: $(['', 'Prior', '8bit', day, '=', 'Value', '', dayFive]),
   },
 });
 
@@ -46,10 +81,10 @@ set.addAchievement({
   points: 5,
   type: 'progression',
   conditions: $(
-    ['', 'Mem', '8bit', 0xc006, '=',  'Value', '',     0],
-    ['', 'Mem', '8bit', 0xc007, '!=', 'Value', '',     2],
-    ['', 'Mem', '8bit', 0xc089, '>',  'Delta', '8bit', 0xc089],
-    ['', 'Mem', '8bit', 0xc089, '=',  'Value', '',     2],
+    ['', 'Mem', '8bit', passwordDay,        '=',  'Value', '',     dayOne],
+    ['', 'Mem', '8bit', passwordDifficulty, '!=', 'Value', '',     hard],
+    ['', 'Mem', '8bit', difficulty,         '>',  'Delta', '8bit', difficulty],
+    ['', 'Mem', '8bit', difficulty,         '=',  'Value', '',     hard],
   ),
 });
 
@@ -61,19 +96,19 @@ set.addAchievement({
   points: 10,
   conditions: {
     core: $(
-      ['',        'Mem', '8bit', 0xc081, '!=', 'Value', '',     1],
-      ['',        'Mem', '8bit', 0xc006, '=',  'Value', '',     0],
-      ['Trigger', 'Mem', '8bit', 0xc089, '>',  'Delta', '8bit', 0xc089],
-      ['PauseIf', 'Mem', '8bit', 0xc089, '!=', 'Value', '',     1,      2],
-      ['',        'Mem', '8bit', 0xc089, '=',  'Value', '',     1,      1],
-      ['PauseIf', 'Mem', '8bit', 0xc08a, '<',  'Delta', '8bit', 0xc08a, 1],
+      ['',        'Mem', '8bit', playerMode,  '!=', 'Value', '',     twoPlayers],
+      ['',        'Mem', '8bit', passwordDay, '=',  'Value', '',     dayOne],
+      ['Trigger', 'Mem', '8bit', difficulty,  '>',  'Delta', '8bit', difficulty],
+      ['PauseIf', 'Mem', '8bit', difficulty,  '!=', 'Value', '',     ok,         2],
+      ['',        'Mem', '8bit', difficulty,  '=',  'Value', '',     ok,         1],
+      ['PauseIf', 'Mem', '8bit', lives,       '<',  'Delta', '8bit', lives,      1],
     ),
     alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0xffce, '=', 'Value', '',     1],
-      ['AndNext', 'Mem', '8bit', 0xc089, '=', 'Value', '',     1],
-      ['ResetIf', 'Mem', '8bit', 0xc089, '>', 'Delta', '8bit', 0xc089],
+      ['ResetIf', 'Mem', '8bit', song,       '=', 'Value', '',     titleSong],
+      ['AndNext', 'Mem', '8bit', difficulty, '=', 'Value', '',     ok],
+      ['ResetIf', 'Mem', '8bit', difficulty, '>', 'Delta', '8bit', difficulty],
     ),
-    alt2: $(['', 'Prior', '8bit', 0xc088, '=', 'Value', '', 4]),
+    alt2: $(['', 'Prior', '8bit', day, '=', 'Value', '', dayFive]),
   },
 });
 
@@ -85,10 +120,10 @@ set.addAchievement({
   points: 10,
   type: 'progression',
   conditions: $(
-    ['', 'Mem', '8bit', 0xc006, '=',  'Value', '',     0],
-    ['', 'Mem', '8bit', 0xc007, '!=', 'Value', '',     3],
-    ['', 'Mem', '8bit', 0xc089, '>',  'Delta', '8bit', 0xc089],
-    ['', 'Mem', '8bit', 0xc089, '=',  'Value', '',     3],
+    ['', 'Mem', '8bit', passwordDay,        '=',  'Value', '',     dayOne],
+    ['', 'Mem', '8bit', passwordDifficulty, '!=', 'Value', '',     veryHard],
+    ['', 'Mem', '8bit', difficulty,         '>',  'Delta', '8bit', difficulty],
+    ['', 'Mem', '8bit', difficulty,         '=',  'Value', '',     veryHard],
   ),
 });
 
@@ -100,19 +135,19 @@ set.addAchievement({
   points: 10,
   conditions: {
     core: $(
-      ['',        'Mem', '8bit', 0xc081, '!=', 'Value', '',     1],
-      ['',        'Mem', '8bit', 0xc006, '=',  'Value', '',     0],
-      ['Trigger', 'Mem', '8bit', 0xc089, '>',  'Delta', '8bit', 0xc089],
-      ['PauseIf', 'Mem', '8bit', 0xc089, '!=', 'Value', '',     2,      2],
-      ['',        'Mem', '8bit', 0xc089, '=',  'Value', '',     2,      1],
-      ['PauseIf', 'Mem', '8bit', 0xc08a, '<',  'Delta', '8bit', 0xc08a, 1],
+      ['',        'Mem', '8bit', playerMode,  '!=', 'Value', '',     twoPlayers],
+      ['',        'Mem', '8bit', passwordDay, '=',  'Value', '',     dayOne],
+      ['Trigger', 'Mem', '8bit', difficulty,  '>',  'Delta', '8bit', difficulty],
+      ['PauseIf', 'Mem', '8bit', difficulty,  '!=', 'Value', '',     hard,       2],
+      ['',        'Mem', '8bit', difficulty,  '=',  'Value', '',     hard,       1],
+      ['PauseIf', 'Mem', '8bit', lives,       '<',  'Delta', '8bit', lives,      1],
     ),
     alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0xffce, '=', 'Value', '',     1],
-      ['AndNext', 'Mem', '8bit', 0xc089, '=', 'Value', '',     2],
-      ['ResetIf', 'Mem', '8bit', 0xc089, '>', 'Delta', '8bit', 0xc089],
+      ['ResetIf', 'Mem', '8bit', song,       '=', 'Value', '',     titleSong],
+      ['AndNext', 'Mem', '8bit', difficulty, '=', 'Value', '',     hard],
+      ['ResetIf', 'Mem', '8bit', difficulty, '>', 'Delta', '8bit', difficulty],
     ),
-    alt2: $(['', 'Prior', '8bit', 0xc088, '=', 'Value', '', 4]),
+    alt2: $(['', 'Prior', '8bit', day, '=', 'Value', '', dayFive]),
   },
 });
 
@@ -124,9 +159,9 @@ set.addAchievement({
   points: 10,
   type: 'progression',
   conditions: $(
-    ['', 'Mem', '8bit', 0xc006, '=', 'Value', '',     0],
-    ['', 'Mem', '8bit', 0xc089, '>', 'Delta', '8bit', 0xc089],
-    ['', 'Mem', '8bit', 0xc089, '=', 'Value', '',     4],
+    ['', 'Mem', '8bit', passwordDay, '=', 'Value', '',     dayOne],
+    ['', 'Mem', '8bit', difficulty,  '>', 'Delta', '8bit', difficulty],
+    ['', 'Mem', '8bit', difficulty,  '=', 'Value', '',     weeksCompleted],
   ),
 });
 
@@ -138,19 +173,19 @@ set.addAchievement({
   points: 25,
   conditions: {
     core: $(
-      ['',        'Mem', '8bit', 0xc081, '!=', 'Value', '',     1],
-      ['',        'Mem', '8bit', 0xc006, '=',  'Value', '',     0],
-      ['Trigger', 'Mem', '8bit', 0xc089, '>',  'Delta', '8bit', 0xc089],
-      ['PauseIf', 'Mem', '8bit', 0xc089, '!=', 'Value', '',     3,      2],
-      ['',        'Mem', '8bit', 0xc089, '=',  'Value', '',     3,      1],
-      ['PauseIf', 'Mem', '8bit', 0xc08a, '<',  'Delta', '8bit', 0xc08a, 1],
+      ['',        'Mem', '8bit', playerMode,  '!=', 'Value', '',     twoPlayers],
+      ['',        'Mem', '8bit', passwordDay, '=',  'Value', '',     dayOne],
+      ['Trigger', 'Mem', '8bit', difficulty,  '>',  'Delta', '8bit', difficulty],
+      ['PauseIf', 'Mem', '8bit', difficulty,  '!=', 'Value', '',     veryHard,   2],
+      ['',        'Mem', '8bit', difficulty,  '=',  'Value', '',     veryHard,   1],
+      ['PauseIf', 'Mem', '8bit', lives,       '<',  'Delta', '8bit', lives,      1],
     ),
     alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0xffce, '=', 'Value', '',     1],
-      ['AndNext', 'Mem', '8bit', 0xc089, '=', 'Value', '',     3],
-      ['ResetIf', 'Mem', '8bit', 0xc089, '>', 'Delta', '8bit', 0xc089],
+      ['ResetIf', 'Mem', '8bit', song,       '=', 'Value', '',     titleSong],
+      ['AndNext', 'Mem', '8bit', difficulty, '=', 'Value', '',     veryHard],
+      ['ResetIf', 'Mem', '8bit', difficulty, '>', 'Delta', '8bit', difficulty],
     ),
-    alt2: $(['', 'Prior', '8bit', 0xc088, '=', 'Value', '', 4]),
+    alt2: $(['', 'Prior', '8bit', day, '=', 'Value', '', dayFive]),
   },
 });
 
@@ -162,16 +197,16 @@ set.addAchievement({
   points: 25,
   type: 'win_condition',
   conditions: $(
-    ['',       'Mem',   '8bit', 0xc036, '!=', 'Value', '',     16],
-    ['OrNext', 'Prior', '8bit', 0xffce, '=',  'Value', '',     4],
-    ['',       'Prior', '8bit', 0xffce, '=',  'Value', '',     5],
-    ['',       'Mem',   '8bit', 0xffce, '=',  'Value', '',     13],
-    ['',       'Mem',   '8bit', 0xc006, '=',  'Value', '',     0],
-    ['',       'Mem',   '8bit', 0xc007, '=',  'Value', '',     0],
-    ['',       'Mem',   '8bit', 0xc089, '=',  'Value', '',     4],
-    ['',       'Mem',   '8bit', 0xc086, '>',  'Value', '',     10],
-    ['',       'Mem',   '8bit', 0xffce, '>',  'Delta', '8bit', 0xffce],
-    ['',       'Mem',   '8bit', 0xc081, '!=', 'Value', '',     1],
+    ['',       'Mem',   '8bit', menu,               '!=', 'Value', '',     soundTest],
+    ['OrNext', 'Prior', '8bit', song,               '=',  'Value', '',     dayResultsSong],
+    ['',       'Prior', '8bit', song,               '=',  'Value', '',     bonusResultsSong],
+    ['',       'Mem',   '8bit', song,               '=',  'Value', '',     gameOverSong],
+    ['',       'Mem',   '8bit', passwordDay,        '=',  'Value', '',     dayOne],
+    ['',       'Mem',   '8bit', passwordDifficulty, '=',  'Value', '',     easy],
+    ['',       'Mem',   '8bit', difficulty,         '=',  'Value', '',     weeksCompleted],
+    ['',       'Mem',   '8bit', savingsDollars,     '>',  'Value', '',     10],
+    ['',       'Mem',   '8bit', song,               '>',  'Delta', '8bit', song],
+    ['',       'Mem',   '8bit', playerMode,         '!=', 'Value', '',     twoPlayers],
   ),
 });
 
@@ -183,12 +218,12 @@ set.addAchievement({
   points: 1,
   conditions: {
     core: $(
-      ['', 'Mem', '8bit', 0xc086, '>=', 'Value', '',     4],
-      ['', 'Mem', '8bit', 0xc087, '>=', 'Value', '',     37],
-      ['', 'Mem', '8bit', 0xc087, '>',  'Delta', '8bit', 0xc087],
+      ['', 'Mem', '8bit', savingsDollars, '>=', 'Value', '',     0x04],
+      ['', 'Mem', '8bit', savingsCents,   '>=', 'Value', '',     0x25],
+      ['', 'Mem', '8bit', savingsCents,   '>',  'Delta', '8bit', savingsCents],
     ),
-    alt1: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4]),
-    alt2: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5]),
+    alt1: $(['', 'Mem', '8bit', song, '=', 'Value', '', dayResultsSong]),
+    alt2: $(['', 'Mem', '8bit', song, '=', 'Value', '', bonusResultsSong]),
   },
 });
 
@@ -200,11 +235,11 @@ set.addAchievement({
   points: 2,
   conditions: {
     core: $(
-      ['', 'Mem', '8bit', 0xc086, '>=', 'Value', '',     32],
-      ['', 'Mem', '8bit', 0xc086, '>',  'Delta', '8bit', 0xc086],
+      ['', 'Mem', '8bit', savingsDollars, '>=', 'Value', '',     0x20],
+      ['', 'Mem', '8bit', savingsDollars, '>',  'Delta', '8bit', savingsDollars],
     ),
-    alt1: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4]),
-    alt2: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5]),
+    alt1: $(['', 'Mem', '8bit', song, '=', 'Value', '', dayResultsSong]),
+    alt2: $(['', 'Mem', '8bit', song, '=', 'Value', '', bonusResultsSong]),
   },
 });
 
@@ -216,11 +251,11 @@ set.addAchievement({
   points: 5,
   conditions: {
     core: $(
-      ['', 'Mem', '8bit', 0xc086, '>=', 'Value', '',     80],
-      ['', 'Mem', '8bit', 0xc086, '>',  'Delta', '8bit', 0xc086],
+      ['', 'Mem', '8bit', savingsDollars, '>=', 'Value', '',     0x50],
+      ['', 'Mem', '8bit', savingsDollars, '>',  'Delta', '8bit', savingsDollars],
     ),
-    alt1: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4]),
-    alt2: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5]),
+    alt1: $(['', 'Mem', '8bit', song, '=', 'Value', '', dayResultsSong]),
+    alt2: $(['', 'Mem', '8bit', song, '=', 'Value', '', bonusResultsSong]),
   },
 });
 
@@ -232,11 +267,11 @@ set.addAchievement({
   points: 10,
   conditions: {
     core: $(
-      ['', 'Mem', '8bit', 0xc085, '>=', 'Value', '',     1],
-      ['', 'Mem', '8bit', 0xc085, '>',  'Delta', '8bit', 0xc085],
+      ['', 'Mem', '8bit', savingsHundreds, '>=', 'Value', '',     1],
+      ['', 'Mem', '8bit', savingsHundreds, '>',  'Delta', '8bit', savingsHundreds],
     ),
-    alt1: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4]),
-    alt2: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5]),
+    alt1: $(['', 'Mem', '8bit', song, '=', 'Value', '', dayResultsSong]),
+    alt2: $(['', 'Mem', '8bit', song, '=', 'Value', '', bonusResultsSong]),
   },
 });
 
@@ -247,11 +282,11 @@ set.addAchievement({
   description: 'On Day One, earn a Double Pay bonus on Ok difficulty or higher',
   points: 3,
   conditions: $(
-    ['', 'Mem',   '8bit', 0xc089, '!=', 'Value', '',     0],
-    ['', 'Prior', '8bit', 0xffce, '=',  'Value', '',     8],
-    ['', 'Mem',   '8bit', 0xffce, '=',  'Value', '',     5],
-    ['', 'Mem',   '8bit', 0xffce, '<',  'Delta', '8bit', 0xffce],
-    ['', 'Mem',   '8bit', 0xc081, '!=', 'Value', '',     1],
+    ['', 'Mem',   '8bit', difficulty, '!=', 'Value', '',     easy],
+    ['', 'Prior', '8bit', song, '=',  'Value', '',     daySong[0]],
+    ['', 'Mem', '8bit', song,       '=',  'Value', '',     bonusResultsSong],
+    ['', 'Mem', '8bit', song,       '<',  'Delta', '8bit', song],
+    ['', 'Mem', '8bit', playerMode, '!=', 'Value', '',     twoPlayers],
   ),
 });
 
@@ -262,11 +297,11 @@ set.addAchievement({
   description: 'On Day Two, earn a Double Pay bonus on Ok difficulty or higher',
   points: 3,
   conditions: $(
-    ['', 'Mem',   '8bit', 0xc089, '!=', 'Value', '',     0],
-    ['', 'Prior', '8bit', 0xffce, '=',  'Value', '',     9],
-    ['', 'Mem',   '8bit', 0xffce, '=',  'Value', '',     5],
-    ['', 'Mem',   '8bit', 0xffce, '<',  'Delta', '8bit', 0xffce],
-    ['', 'Mem',   '8bit', 0xc081, '!=', 'Value', '',     1],
+    ['', 'Mem',   '8bit', difficulty, '!=', 'Value', '',     easy],
+    ['', 'Prior', '8bit', song, '=',  'Value', '',     daySong[1]],
+    ['', 'Mem', '8bit', song,       '=',  'Value', '',     bonusResultsSong],
+    ['', 'Mem', '8bit', song,       '<',  'Delta', '8bit', song],
+    ['', 'Mem', '8bit', playerMode, '!=', 'Value', '',     twoPlayers],
   ),
 });
 
@@ -277,11 +312,11 @@ set.addAchievement({
   description: 'On Day Three, earn a Double Pay bonus on Ok difficulty or higher',
   points: 3,
   conditions: $(
-    ['', 'Mem',   '8bit', 0xc089, '!=', 'Value', '',     0],
-    ['', 'Prior', '8bit', 0xffce, '=',  'Value', '',     10],
-    ['', 'Mem',   '8bit', 0xffce, '=',  'Value', '',     5],
-    ['', 'Mem',   '8bit', 0xffce, '<',  'Delta', '8bit', 0xffce],
-    ['', 'Mem',   '8bit', 0xc081, '!=', 'Value', '',     1],
+    ['', 'Mem',   '8bit', difficulty, '!=', 'Value', '',     easy],
+    ['', 'Prior', '8bit', song, '=',  'Value', '',     daySong[2]],
+    ['', 'Mem', '8bit', song,       '=',  'Value', '',     bonusResultsSong],
+    ['', 'Mem', '8bit', song,       '<',  'Delta', '8bit', song],
+    ['', 'Mem', '8bit', playerMode, '!=', 'Value', '',     twoPlayers],
   ),
 });
 
@@ -292,11 +327,11 @@ set.addAchievement({
   description: 'On Day Four, earn a Double Pay bonus on Ok difficulty or higher',
   points: 3,
   conditions: $(
-    ['', 'Mem',   '8bit', 0xc089, '!=', 'Value', '',     0],
-    ['', 'Prior', '8bit', 0xffce, '=',  'Value', '',     11],
-    ['', 'Mem',   '8bit', 0xffce, '=',  'Value', '',     5],
-    ['', 'Mem',   '8bit', 0xffce, '<',  'Delta', '8bit', 0xffce],
-    ['', 'Mem',   '8bit', 0xc081, '!=', 'Value', '',     1],
+    ['', 'Mem',   '8bit', difficulty, '!=', 'Value', '',     easy],
+    ['', 'Prior', '8bit', song, '=',  'Value', '',     daySong[3]],
+    ['', 'Mem', '8bit', song,       '=',  'Value', '',     bonusResultsSong],
+    ['', 'Mem', '8bit', song,       '<',  'Delta', '8bit', song],
+    ['', 'Mem', '8bit', playerMode, '!=', 'Value', '',     twoPlayers],
   ),
 });
 
@@ -307,11 +342,11 @@ set.addAchievement({
   description: 'On Day Five, earn a Double Pay bonus on Ok difficulty or higher',
   points: 3,
   conditions: $(
-    ['', 'Mem',   '8bit', 0xc089, '!=', 'Value', '',     0],
-    ['', 'Prior', '8bit', 0xffce, '=',  'Value', '',     12],
-    ['', 'Mem',   '8bit', 0xffce, '=',  'Value', '',     5],
-    ['', 'Mem',   '8bit', 0xffce, '<',  'Delta', '8bit', 0xffce],
-    ['', 'Mem',   '8bit', 0xc081, '!=', 'Value', '',     1],
+    ['', 'Mem',   '8bit', difficulty, '!=', 'Value', '',     easy],
+    ['', 'Prior', '8bit', song, '=',  'Value', '',     daySong[4]],
+    ['', 'Mem', '8bit', song,       '=',  'Value', '',     bonusResultsSong],
+    ['', 'Mem', '8bit', song,       '<',  'Delta', '8bit', song],
+    ['', 'Mem', '8bit', playerMode, '!=', 'Value', '',     twoPlayers],
   ),
 });
 
@@ -323,12 +358,12 @@ set.addAchievement({
   points: 2,
   conditions: {
     core: $(
-      ['PauseIf', 'Mem', '8bit', 0xffce, '=', 'Value', '',     1],
-      ['',        'Mem', '8bit', 0xc08a, '>', 'Delta', '8bit', 0xc08a, 1],
-      ['ResetIf', 'Mem', '8bit', 0xc08a, '<', 'Delta', '8bit', 0xc08a],
+      ['PauseIf', 'Mem', '8bit', song,  '=', 'Value', '',     titleSong],
+      ['',        'Mem', '8bit', lives, '>', 'Delta', '8bit', lives,     1],
+      ['ResetIf', 'Mem', '8bit', lives, '<', 'Delta', '8bit', lives],
     ),
-    alt1: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4]),
-    alt2: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5]),
+    alt1: $(['', 'Mem', '8bit', song, '=', 'Value', '', dayResultsSong]),
+    alt2: $(['', 'Mem', '8bit', song, '=', 'Value', '', bonusResultsSong]),
   },
 });
 
@@ -339,9 +374,9 @@ set.addAchievement({
   description: 'Have 9 lives',
   points: 10,
   conditions: $(
-    ['', 'Mem', '8bit', 0xffce, '!=', 'Value', '',     1],
-    ['', 'Mem', '8bit', 0xc08a, '>',  'Delta', '8bit', 0xc08a],
-    ['', 'Mem', '8bit', 0xc08a, '=',  'Value', '',     9],
+    ['', 'Mem', '8bit', song,  '!=', 'Value', '',     titleSong],
+    ['', 'Mem', '8bit', lives, '>',  'Delta', '8bit', lives],
+    ['', 'Mem', '8bit', lives, '=',  'Value', '',     9],
   ),
 });
 
@@ -353,718 +388,64 @@ set.addLeaderboard({
   type: 'FIXED2',
   conditions: {
     start: $(
-      ['', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     13],
-      ['', 'Prior', '8bit', 0xc08a, '>', 'Value', '',     0],
-      ['', 'Mem',   '8bit', 0xffce, '>', 'Delta', '8bit', 0xffce],
+      ['', 'Mem',   '8bit', song,  '=', 'Value', '',     gameOverSong],
+      ['', 'Prior', '8bit', lives, '>', 'Value', '',     0],
+      ['', 'Mem',   '8bit', song,  '>', 'Delta', '8bit', song],
     ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
+    cancel: $(['', 'Mem', '8bit', song, '=', 'Value', '', titleSong]),
     submit: '1=1',
     value: $(
-      ['AddSource', 'BCD', '8bit', 0xc085, '*', 'Value', '', 10000],
-      ['AddSource', 'BCD', '8bit', 0xc086, '*', 'Value', '', 100],
-      ['Measured',  'BCD', '8bit', 0xc087],
+      ['AddSource', 'BCD', '8bit', savingsHundreds, '*', 'Value', '', 10000],
+      ['AddSource', 'BCD', '8bit', savingsDollars,  '*', 'Value', '', 100],
+      ['Measured',  'BCD', '8bit', savingsCents],
     ),
   },
 });
 
-set.addLeaderboard({
-  id: 168010,
-  title: 'Day One [Easy]',
+
+const dayNames = ['One', 'Two', 'Three', 'Four', 'Five'];
+const difficultyNames = ['Easy', 'Ok', 'Hard', 'Very Hard'];
+
+// Pay plus time bonus (1 cent per second left), doubled on the bonus results screen
+const dayPayLeaderboard = (id, dayIndex, difficultyIndex) => set.addLeaderboard({
+  id,
+  title: `Day ${dayNames[dayIndex]} [${difficultyNames[difficultyIndex]}]`,
   description: 'Highest Pay',
   lowerIsBetter: false,
   type: 'FIXED2',
   conditions: {
     start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     8],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     0],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     0],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
+      ['OrNext', 'Mem', '8bit', song, '=', 'Value', '', dayResultsSong],
+      ['',       'Mem', '8bit', song, '=', 'Value', '', bonusResultsSong],
+      ['',       'Prior', '8bit', song,       '=', 'Value', '',     daySong[dayIndex]],
+      ['', 'Mem', '8bit', day,        '=', 'Value', '',     dayIndex],
+      ['', 'Mem', '8bit', difficulty, '=', 'Value', '',     difficultyIndex],
+      ['', 'Mem', '8bit', song,       '<', 'Delta', '8bit', song],
     ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
+    cancel: $(['', 'Mem', '8bit', song, '=', 'Value', '', titleSong]),
     submit: '1=1',
     value: {
       core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
       alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
+        ['MeasuredIf', 'Mem', '8bit', song,       '=', 'Value', '', dayResultsSong],
+        ['AddSource',  'BCD', '8bit', payCents],
+        ['AddSource',  'BCD', '8bit', payDollars, '*', 'Value', '', 100],
+        ['Measured',   'BCD', '8bit', timer],
       ),
       alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
+        ['MeasuredIf', 'Mem', '8bit', song,       '=', 'Value', '', bonusResultsSong],
+        ['AddSource',  'BCD', '8bit', payCents,   '*', 'Value', '', 2],
+        ['AddSource',  'BCD', '8bit', payDollars, '*', 'Value', '', 200],
+        ['Measured',   'BCD', '8bit', timer,      '*', 'Value', '', 2],
       ),
     },
   },
 });
 
-set.addLeaderboard({
-  id: 168011,
-  title: 'Day Two [Easy]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     9],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     1],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     0],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168012,
-  title: 'Day Three [Easy]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     10],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     2],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     0],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168013,
-  title: 'Day Four [Easy]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     11],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     3],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     0],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168014,
-  title: 'Day Five [Easy]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     12],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     0],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168015,
-  title: 'Day One [Ok]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     8],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     0],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     1],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168016,
-  title: 'Day Two [Ok]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     9],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     1],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     1],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168017,
-  title: 'Day Three [Ok]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     10],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     2],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     1],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168018,
-  title: 'Day Four [Ok]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     11],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     3],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     1],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168019,
-  title: 'Day Five [Ok]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     12],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     1],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168020,
-  title: 'Day One [Hard]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     8],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     0],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     2],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168021,
-  title: 'Day Two [Hard]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     9],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     1],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     2],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168022,
-  title: 'Day Three [Hard]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     10],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     2],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     2],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168023,
-  title: 'Day Four [Hard]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     11],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     3],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     2],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168024,
-  title: 'Day Five [Hard]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     12],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     2],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168025,
-  title: 'Day One [Very Hard]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     8],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     0],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     3],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168026,
-  title: 'Day Two [Very Hard]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     9],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     1],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     3],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168027,
-  title: 'Day Three [Very Hard]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     10],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     2],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     3],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168028,
-  title: 'Day Four [Very Hard]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     11],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     3],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     3],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
-
-set.addLeaderboard({
-  id: 168029,
-  title: 'Day Five [Very Hard]',
-  description: 'Highest Pay',
-  lowerIsBetter: false,
-  type: 'FIXED2',
-  conditions: {
-    start: $(
-      ['OrNext', 'Mem',   '8bit', 0xffce, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xffce, '=', 'Value', '',     5],
-      ['',       'Prior', '8bit', 0xffce, '=', 'Value', '',     12],
-      ['',       'Mem',   '8bit', 0xc088, '=', 'Value', '',     4],
-      ['',       'Mem',   '8bit', 0xc089, '=', 'Value', '',     3],
-      ['',       'Mem',   '8bit', 0xffce, '<', 'Delta', '8bit', 0xffce],
-    ),
-    cancel: $(['', 'Mem', '8bit', 0xffce, '=', 'Value', '', 1]),
-    submit: '1=1',
-    value: {
-      core: $(['Measured', 'Value', '', 1, '=', 'Value', '', 2]),
-      alt1: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 4],
-        ['AddSource',  'BCD', '8bit', 0xff9a],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 100],
-        ['Measured',   'BCD', '8bit', 0xc084],
-      ),
-      alt2: $(
-        ['MeasuredIf', 'Mem', '8bit', 0xffce, '=', 'Value', '', 5],
-        ['AddSource',  'BCD', '8bit', 0xff9a, '*', 'Value', '', 2],
-        ['AddSource',  'BCD', '8bit', 0xff99, '*', 'Value', '', 200],
-        ['Measured',   'BCD', '8bit', 0xc084, '*', 'Value', '', 2],
-      ),
-    },
-  },
-});
+for (let difficultyIndex = 0; difficultyIndex < difficultyNames.length; difficultyIndex++) {
+  for (let dayIndex = 0; dayIndex < dayNames.length; dayIndex++) {
+    dayPayLeaderboard(168010 + (difficultyIndex * dayNames.length) + dayIndex, dayIndex, difficultyIndex);
+  }
+}
 
 export default set;
