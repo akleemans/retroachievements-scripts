@@ -20,7 +20,7 @@ Lookup:Day
 
 Lookup:Difficulty
 0x00=Easy
-0x01=Ok
+0x01=OK
 0x02=Hard
 0x03=Very Hard
 *=Unknown Difficulty
