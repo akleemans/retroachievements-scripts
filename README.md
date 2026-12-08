@@ -18,6 +18,7 @@ Sets:
 * [Riven: The Sequel to Myst (PSX)](/riven) | 2026-11-30 | [RA](https://retroachievements.org/game/5304)
 * [Spirou](/spirou) | unreleased | [RA](https://retroachievements.org/game/36563)
 * [Spider-Man 3: Invasion of the Spider-Slayers](/spiderman3) | unreleased | [RA](https://retroachievements.org/game/2570)
+* [The Incredible Crash Dummies](/incredible-crash-dummies) | unreleased | [RA](https://retroachievements.org/game/2462)
 
 ## Setup
 
