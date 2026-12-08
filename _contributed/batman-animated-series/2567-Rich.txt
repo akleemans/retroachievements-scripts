@@ -1,22 +1,40 @@
-Lookup:Char
-0x00=Batman
+Lookup:Character
 0x01=Batman
 0x02=Robin
+*=Batman
 
-Lookup:Stage
-0x00=Hunting the Joker on Episode 1
-0x01=Hunting the Scarecrow / Mr. Freeze on Episode 2
-0x02=Hunting the Catwoman / Poison Ivy on Episode 3
-0x03=Hunting the Riddler / Penguin on Episode 4
-0x04=Hunting the Joker on Episode 5
-0x85=on Title Screen
+Lookup:Activity
+0x0000-0x0004,0x0006-0x00ff=hunting the Joker
+0x0005=fighting the Joker
+0x0100-0x0103,0x0105-0x0109,0x010b-0x01ff=hunting Mr. Freeze
+0x0104=fighting the Scarecrow
+0x010a=fighting Mr. Freeze
+0x0200-0x0204,0x0206-0x020b,0x020d-0x02ff=hunting Poison Ivy
+0x0205=fighting Catwoman
+0x020c=fighting Poison Ivy
+0x0300-0x0303,0x0305-0x0309,0x030b,0x031b-0x03ff=hunting the Penguin
+0x0304=fighting the Riddler
+0x030a=fighting the Penguin
+0x030c-0x031a=finding a way out of the Riddler's Maze
+0x0400,0x0402-0x04ff=hunting the Joker
+0x0401=fighting the Joker's Robot
+*=fighting crime
 
-Format:Lives
-FormatType=VALUE
+Lookup:Difficulty
+0x01=Hard
+0x03=Normal
+*=Normal
 
-Lookup:Mode
-0x01=Normal
-0x02=Hard
+Lookup:Continues
+0x00=No continues left
+0x01=1 continue left
+0x02=2 continues left
+*=No continues left
 
 Display:
-@Char(0xhe000) is @Stage(0xhffde) with @Lives(0xhe8cf) Lives on @Mode(0xhe728) Mode
+?0xHdb20=2?On the continue screen in Episode @Number(0xHffde_v1)
+?0xHdb20=5?Paused in Episode @Number(0xHffde_v1) on @Difficulty(0xHffdd)
+?0xHdb20=6_0xHc000=0?Watching a story cutscene in Episode @Number(0xHffde_v1)
+?0xHdb20=6_0xHffde=3_0xHffdf=6?Robin is escaping the Penguin's Launchpad with @Number(b0xHc8cb) seconds left on @Difficulty(0xHffdd) • @Continues(0xHc8cf)
+?0xHdb20=6?@Character(0xHc000) is @Activity(0xHffde*256_0xHffdf) in Episode @Number(0xHffde_v1) on @Difficulty(0xHffdd) • @Continues(0xHc8cf)
+Playing Batman: The Animated Series

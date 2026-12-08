@@ -8,6 +8,7 @@ Lookup:Status
 0x0a=Skiing free
 0x0b=Controlling quality
 0x0c=Blasting off
+*=Working
 
 Lookup:Day
 0x00=Day One
@@ -15,12 +16,14 @@ Lookup:Day
 0x02=Day Three
 0x03=Day Four
 0x04=Day Five
+*=Unknown Day
 
 Lookup:Difficulty
 0x00=Easy
 0x01=Ok
 0x02=Hard
 0x03=Very Hard
+*=Unknown Difficulty
 
 Display:
 ?0xhc036=16?Jammin' Out to Tim Follin!!
