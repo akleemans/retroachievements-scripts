@@ -1,0 +1,32 @@
+{
+  "name": "day4-ok",
+  "description": "Day Four on Ok from a save state with $36.09, no Double Pay: pay $8.25 without time bonus, savings end at $44.34. Same start as day4-ok-double-pay",
+  "game": "The Incredible Crash Dummies",
+  "console": "GB",
+  "firstFrame": 41694,
+  "markers": {
+    "stage-preview": 41694,
+    "day-start": 41753,
+    "day-results": 47481,
+    "payout": 47529,
+    "next-stage-preview": 48439
+  },
+  "addresses": [
+    { "address": "0xc006", "size": "u8", "label": "Password Stage" },
+    { "address": "0xc007", "size": "u8", "label": "Password Difficulty" },
+    { "address": "0xc036", "size": "u8", "label": "Cheat Menu" },
+    { "address": "0xc03e", "size": "u8", "label": "Intro Scene" },
+    { "address": "0xc081", "size": "u8", "label": "Player Mode" },
+    { "address": "0xc084", "size": "u8", "label": "Timer" },
+    { "address": "0xc085", "size": "u8", "label": "Savings $XX00.00" },
+    { "address": "0xc086", "size": "u8", "label": "Savings $00XX.00" },
+    { "address": "0xc087", "size": "u8", "label": "Savings $0000.XX" },
+    { "address": "0xc088", "size": "u8", "label": "Stage" },
+    { "address": "0xc089", "size": "u8", "label": "Difficulty" },
+    { "address": "0xc08a", "size": "u8", "label": "Lives" },
+    { "address": "0xff8a", "size": "u8", "label": "[BitFlag] Input" },
+    { "address": "0xff99", "size": "u8", "label": "Days Pay $XX.00" },
+    { "address": "0xff9a", "size": "u8", "label": "Days Pay $00.XX" },
+    { "address": "0xffce", "size": "u8", "label": "Current Song" }
+  ]
+}

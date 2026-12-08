@@ -1,0 +1,41 @@
+{
+  "name": "week1-easy",
+  "description": "From the title screen: new 1-player game, full Easy week, lose a life on the first Day Five attempt, finish the week, Ok Day One",
+  "game": "The Incredible Crash Dummies",
+  "console": "GB",
+  "firstFrame": 1015,
+  "markers": {
+    "game-start": 1075,
+    "stage-preview": 1083,
+    "day-start": 1183,
+    "day1-results": 3576,
+    "day2-results": 6178,
+    "savings-4-25": 6265,
+    "day3-results": 9578,
+    "day4-results": 14823,
+    "day5-start": 15113,
+    "life-lost": 16030,
+    "day5-retry": 16209,
+    "day5-results": 19419,
+    "week-completed": 19642,
+    "next-stage-preview": 19646
+  },
+  "addresses": [
+    { "address": "0xc006", "size": "u8", "label": "Password Stage" },
+    { "address": "0xc007", "size": "u8", "label": "Password Difficulty" },
+    { "address": "0xc036", "size": "u8", "label": "Cheat Menu" },
+    { "address": "0xc03e", "size": "u8", "label": "Intro Scene" },
+    { "address": "0xc081", "size": "u8", "label": "Player Mode" },
+    { "address": "0xc084", "size": "u8", "label": "Timer" },
+    { "address": "0xc085", "size": "u8", "label": "Savings $XX00.00" },
+    { "address": "0xc086", "size": "u8", "label": "Savings $00XX.00" },
+    { "address": "0xc087", "size": "u8", "label": "Savings $0000.XX" },
+    { "address": "0xc088", "size": "u8", "label": "Stage" },
+    { "address": "0xc089", "size": "u8", "label": "Difficulty" },
+    { "address": "0xc08a", "size": "u8", "label": "Lives" },
+    { "address": "0xff8a", "size": "u8", "label": "[BitFlag] Input" },
+    { "address": "0xff99", "size": "u8", "label": "Days Pay $XX.00" },
+    { "address": "0xff9a", "size": "u8", "label": "Days Pay $00.XX" },
+    { "address": "0xffce", "size": "u8", "label": "Current Song" }
+  ]
+}

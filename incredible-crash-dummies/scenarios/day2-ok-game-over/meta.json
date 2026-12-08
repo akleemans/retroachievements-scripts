@@ -1,0 +1,38 @@
+{
+  "name": "day2-ok-game-over",
+  "description": "Ok Day Two stage preview with 4 lives: lose all lives, game over, initials entry, title, new game (Easy Day One)",
+  "game": "The Incredible Crash Dummies",
+  "console": "GB",
+  "firstFrame": 33234,
+  "markers": {
+    "day-start": 48219,
+    "life-lost": 36882,
+    "life-lost-2": 39173,
+    "life-lost-3": 42471,
+    "game-over": 45268,
+    "game-over-song": 45270,
+    "initials": 45818,
+    "savings-cleared": 46195,
+    "title-screen": 46238,
+    "new-game": 47838,
+    "stage-preview": 47846
+  },
+  "addresses": [
+    { "address": "0xc006", "size": "u8", "label": "Password Stage" },
+    { "address": "0xc007", "size": "u8", "label": "Password Difficulty" },
+    { "address": "0xc036", "size": "u8", "label": "Cheat Menu" },
+    { "address": "0xc03e", "size": "u8", "label": "Intro Scene" },
+    { "address": "0xc081", "size": "u8", "label": "Player Mode" },
+    { "address": "0xc084", "size": "u8", "label": "Timer" },
+    { "address": "0xc085", "size": "u8", "label": "Savings $XX00.00" },
+    { "address": "0xc086", "size": "u8", "label": "Savings $00XX.00" },
+    { "address": "0xc087", "size": "u8", "label": "Savings $0000.XX" },
+    { "address": "0xc088", "size": "u8", "label": "Stage" },
+    { "address": "0xc089", "size": "u8", "label": "Difficulty" },
+    { "address": "0xc08a", "size": "u8", "label": "Lives" },
+    { "address": "0xff8a", "size": "u8", "label": "[BitFlag] Input" },
+    { "address": "0xff99", "size": "u8", "label": "Days Pay $XX.00" },
+    { "address": "0xff9a", "size": "u8", "label": "Days Pay $00.XX" },
+    { "address": "0xffce", "size": "u8", "label": "Current Song" }
+  ]
+}

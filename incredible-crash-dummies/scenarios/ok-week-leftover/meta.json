@@ -1,0 +1,34 @@
+{
+  "name": "ok-week-leftover",
+  "description": "Ok Day Two stage preview: play a bit, reset, enter a Day One Hard password, start Hard Day One",
+  "game": "The Incredible Crash Dummies",
+  "console": "GB",
+  "firstFrame": 33290,
+  "markers": {
+    "day-start": 35178,
+    "reset": 33668,
+    "title-screen": 33725,
+    "password-screen": 34000,
+    "password-accepted": 34879,
+    "game-start": 35005,
+    "stage-preview": 35013
+  },
+  "addresses": [
+    { "address": "0xc006", "size": "u8", "label": "Password Stage" },
+    { "address": "0xc007", "size": "u8", "label": "Password Difficulty" },
+    { "address": "0xc036", "size": "u8", "label": "Cheat Menu" },
+    { "address": "0xc03e", "size": "u8", "label": "Intro Scene" },
+    { "address": "0xc081", "size": "u8", "label": "Player Mode" },
+    { "address": "0xc084", "size": "u8", "label": "Timer" },
+    { "address": "0xc085", "size": "u8", "label": "Savings $XX00.00" },
+    { "address": "0xc086", "size": "u8", "label": "Savings $00XX.00" },
+    { "address": "0xc087", "size": "u8", "label": "Savings $0000.XX" },
+    { "address": "0xc088", "size": "u8", "label": "Stage" },
+    { "address": "0xc089", "size": "u8", "label": "Difficulty" },
+    { "address": "0xc08a", "size": "u8", "label": "Lives" },
+    { "address": "0xff8a", "size": "u8", "label": "[BitFlag] Input" },
+    { "address": "0xff99", "size": "u8", "label": "Days Pay $XX.00" },
+    { "address": "0xff9a", "size": "u8", "label": "Days Pay $00.XX" },
+    { "address": "0xffce", "size": "u8", "label": "Current Song" }
+  ]
+}

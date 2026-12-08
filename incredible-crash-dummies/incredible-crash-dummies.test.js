@@ -10,7 +10,7 @@ const scenario = (name) => loadScenario(new URL(`./scenarios/${name}`, import.me
 const allScenarios = readdirSync(new URL('./scenarios', import.meta.url));
 
 // Recordings that start mid-game with savings above $4.25, so a delta/mem pop must not fire on the first frame
-const midGameScenarios = ['day3-easy', 'day4-easy', 'day5-easy', 'day1-ok', 'day2-ok-game-over', 'ok-week-leftover'];
+const midGameScenarios = ['day3-easy', 'day4-easy', 'day5-easy', 'day1-ok', 'day2-ok-game-over', 'ok-week-leftover', 'day4-ok', 'day4-ok-double-pay'];
 
 const triggeredFrames = (title) => Object.fromEntries(allScenarios
   .map((name) => [name, runAchievement(achievement(title), scenario(name)).triggeredFrame])
@@ -48,7 +48,7 @@ describe('Training Complete', () => {
 });
 
 describe('Later weeks', () => {
-  const titles = ['Daily Grind', 'Performance Review', 'Shareholder Meeting', 'Employee of the Month'];
+  const titles = ['Daily Grind', 'Performance Review', 'Shareholder Meeting'];
 
   for (const title of titles) {
     test(`${title} does not pop in any recording, passwords and Sound Test included`, () => {
@@ -56,20 +56,29 @@ describe('Later weeks', () => {
     });
   }
 
-  // TODO record ok-week-life-lost
-  // test('Daily Grind pops when the Ok week is completed', () => {
-  //   const s = scenario('ok-week-life-lost');
-  //
-  //   expect(runAchievement(achievement('Daily Grind'), s).triggeredFrame).toBe(s.marker('week-completed'));
-  // });
+  test('Shareholder Meeting does not pop when Very Hard Day One was skipped', () => {
+    const s = scenario('very-hard-ending');
+    const result = runAchievement(achievement('Shareholder Meeting'), s);
 
-  // TODO record week4-very-hard
-  // test('Shareholder Meeting and Employee of the Month pop when the Very Hard week is completed', () => {
-  //   const s = scenario('week4-very-hard');
-  //
-  //   expect(runAchievement(achievement('Shareholder Meeting'), s).triggeredFrame).toBe(s.marker('week-completed'));
-  //   expect(runAchievement(achievement('Employee of the Month'), s).triggeredFrame).toBe(s.marker('week-completed'));
-  // });
+    expect(result.stateAt(s.marker('week-completed'))).toBe('active');
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Employee of the Month', () => {
+  const cheevo = achievement('Employee of the Month');
+
+  test('pops when the Very Hard week is completed after Easy Day One without a title screen', () => {
+    const s = scenario('very-hard-ending');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('day5-results'))).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('week-completed'));
+  });
+
+  test('pops in no other recording', () => {
+    expect(triggeredFrames('Employee of the Month')).toEqual({'very-hard-ending': scenario('very-hard-ending').marker('week-completed')});
+  });
 });
 
 describe('Incredible Trainee', () => {
@@ -95,6 +104,23 @@ describe('Incredible Trainee', () => {
     expect(result.triggered).toBe(false);
   });
 
+  test('is never primed in a two-player game, where the deaths of player 2 are not visible', () => {
+    const s = scenario('two-player');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('primed')).toBe(false);
+    expect(result.stateAt(s.marker('p2-life-lost'))).toBe('active');
+    expect(result.stateAt(s.marker('p1-life-lost'))).toBe('paused');
+  });
+
+  test('is primed on Day One of a game started after the Sound Test', () => {
+    const s = scenario('sound-test-then-game');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('song-day-one'))).toBe('active');
+    expect(result.stateAt(s.marker('day-start'))).toBe('primed');
+  });
+
   test('is primed again when a new game starts after a game over', () => {
     const s = scenario('day2-ok-game-over');
     const result = runAchievement(cheevo, s);
@@ -111,7 +137,7 @@ describe('Incredible Trainee', () => {
 describe('Incredible Worker', () => {
   const cheevo = achievement('Incredible Worker');
 
-  test('ignores the Easy week and its lost life, primed on Ok Day One', () => {
+  test('ignores the Easy week and its lost life, primed on OK Day One', () => {
     const s = scenario('week1-easy');
     const result = runAchievement(cheevo, s);
 
@@ -120,7 +146,7 @@ describe('Incredible Worker', () => {
     expect(result.stateAt(s.lastFrame)).toBe('primed');
   });
 
-  test('is paused after a lost life on Ok until the title screen', () => {
+  test('is paused after a lost life on OK until the title screen', () => {
     const s = scenario('day2-ok-game-over');
     const result = runAchievement(cheevo, s);
 
@@ -129,7 +155,7 @@ describe('Incredible Worker', () => {
     expect(result.stateAt(s.marker('title-screen'))).toBe('reset');
   });
 
-  test('is primed on Ok Day One after a Day One Ok password', () => {
+  test('is primed on OK Day One after a Day One OK password', () => {
     const s = scenario('password-day1-ok');
     const result = runAchievement(cheevo, s);
 
@@ -138,7 +164,7 @@ describe('Incredible Worker', () => {
   });
 });
 
-describe('Weeks without dying on Ok or higher', () => {
+describe('Weeks without dying on OK or higher', () => {
   const titles = ['Incredible Worker', 'Incredible Vice President', 'Incredible CEO'];
 
   for (const title of titles) {
@@ -147,12 +173,21 @@ describe('Weeks without dying on Ok or higher', () => {
     });
   }
 
-  test('Incredible Vice President does not pop on a Day One Hard password entered after the Ok week', () => {
+  test('Incredible Vice President does not pop on a Day One Hard password entered after the OK week', () => {
     const s = scenario('ok-week-leftover');
     const result = runAchievement(achievement('Incredible Vice President'), s);
 
     expect(result.stateAt(s.marker('game-start'))).toBe('active');
     expect(result.stateAt(s.marker('day-start'))).toBe('primed');
+    expect(result.triggered).toBe(false);
+  });
+
+  test('Incredible CEO is paused by a lost life on Very Hard Day Five', () => {
+    const s = scenario('very-hard-ending');
+    const result = runAchievement(achievement('Incredible CEO'), s);
+
+    expect(result.stateAt(s.marker('state-jump-lives-lost'))).toBe('paused');
+    expect(result.stateAt(s.marker('day5-results'))).toBe('paused');
     expect(result.triggered).toBe(false);
   });
 });
@@ -197,42 +232,82 @@ describe('Lunch Break', () => {
   });
 
   test('pops in no other recording', () => {
-    expect(triggeredFrames('Lunch Break')).toEqual({'day1-ok': scenario('day1-ok').marker('savings-20')});
+    expect(triggeredFrames('Lunch Break')).toEqual({
+      'day1-ok': scenario('day1-ok').marker('savings-20'),
+      'day1-ok-double-pay': scenario('day1-ok-double-pay').marker('savings-20'),
+    });
   });
 });
 
-describe('Savings of $50 and $100', () => {
-  for (const title of ['Top Performer', 'Going Above and Beyond']) {
-    test(`${title} does not pop with $22.28 in savings`, () => {
-      expect(triggeredFrames(title)).toEqual({});
-    });
-  }
+describe('Top Performer', () => {
+  const cheevo = achievement('Top Performer');
+
+  test('pops when the Double Pay payout passes $50.00', () => {
+    const s = scenario('day4-ok-double-pay');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('payout'))).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('savings-50'));
+  });
+
+  test('does not pop when the same day ends at $44.34 without Double Pay', () => {
+    expect(runAchievement(cheevo, scenario('day4-ok')).triggered).toBe(false);
+  });
+
+  test('pops in no other recording', () => {
+    expect(triggeredFrames('Top Performer')).toEqual({'day4-ok-double-pay': scenario('day4-ok-double-pay').marker('savings-50')});
+  });
+});
+
+describe('Going Above and Beyond', () => {
+  test('does not pop with $51.99 in savings', () => {
+    expect(triggeredFrames('Going Above and Beyond')).toEqual({});
+  });
 });
 
 describe('Double Pay', () => {
   const titles = ['Skyfall Specialist', 'Distinguished Driver', 'Snowman Slayer', 'Blue-Ribbon Bomb Blower', 'Rad Rocketeer'];
 
+  test('Blue-Ribbon Bomb Blower pops when the Day Four song goes to the Double Pay results on OK', () => {
+    const s = scenario('day4-ok-double-pay');
+    const result = runAchievement(achievement('Blue-Ribbon Bomb Blower'), s);
+
+    expect(result.stateAt(s.marker('day-start'))).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('bonus-results'));
+  });
+
+  test('Blue-Ribbon Bomb Blower does not pop on the normal Day Four results', () => {
+    expect(runAchievement(achievement('Blue-Ribbon Bomb Blower'), scenario('day4-ok')).triggered).toBe(false);
+  });
+
+  test('Skyfall Specialist pops when the Day One song goes to the Double Pay results on OK', () => {
+    const s = scenario('day1-ok-double-pay');
+    const result = runAchievement(achievement('Skyfall Specialist'), s);
+
+    expect(result.stateAt(s.marker('day-start'))).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('bonus-results'));
+  });
+
+  test('Skyfall Specialist does not pop on the normal Day One results', () => {
+    expect(runAchievement(achievement('Skyfall Specialist'), scenario('day1-ok')).triggered).toBe(false);
+  });
+
+  const doublePayScenario = {'Skyfall Specialist': 'day1-ok-double-pay', 'Blue-Ribbon Bomb Blower': 'day4-ok-double-pay'};
   for (const title of titles) {
-    test(`${title} does not pop in any recording`, () => {
-      expect(triggeredFrames(title)).toEqual({});
+    test(`${title} pops in no other recording`, () => {
+      const name = doublePayScenario[title];
+      expect(triggeredFrames(title)).toEqual(name ? {[name]: scenario(name).marker('bonus-results')} : {});
     });
   }
 
-  test('Skyfall Specialist does not pop when the Sound Test plays song 0x08 and then 0x05 on Ok', () => {
+  test('Skyfall Specialist does not pop when the Sound Test plays song 0x08 and then 0x05 on OK', () => {
     const s = scenario('sound-test');
     const result = runAchievement(achievement('Skyfall Specialist'), s);
 
-    // The Sound Test leaves the difficulty at Easy, so this only covers the guard together with the Ok check
+    // The Sound Test leaves the difficulty at Easy, so this only covers the guard together with the OK check
     expect(result.stateAt(s.marker('song-bonus-results'))).toBe('active');
     expect(result.triggered).toBe(false);
   });
-
-  // TODO record day1-ok-double-pay
-  // test('Skyfall Specialist pops on the Double Pay results screen on Ok', () => {
-  //   const s = scenario('day1-ok-double-pay');
-  //
-  //   expect(runAchievement(achievement('Skyfall Specialist'), s).triggeredFrame).toBe(s.marker('bonus-results'));
-  // });
 });
 
 describe('Longevity for Dummies', () => {
@@ -252,6 +327,14 @@ describe('Longevity for Dummies', () => {
     expect(runAchievement(cheevo, s).stateAt(s.marker('life-lost'))).toBe('reset');
   });
 
+  test('does not pop when the day is failed after a 1up', () => {
+    const s = scenario('nine-lives');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('life-lost'))).toBe('reset');
+    expect(result.triggered).toBe(false);
+  });
+
   test('does not count the lives a new game or password sets on the title screen', () => {
     const s = scenario('password-day1-ok');
     const result = runAchievement(cheevo, s);
@@ -266,16 +349,31 @@ describe('Longevity for Dummies', () => {
 });
 
 describe('Incredible Crash Kitties', () => {
-  test('does not pop in any recording', () => {
-    expect(triggeredFrames('Incredible Crash Kitties')).toEqual({});
+  const cheevo = achievement('Incredible Crash Kitties');
+
+  test('pops when a 1up gives 9 lives', () => {
+    const s = scenario('nine-lives');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('day-start'))).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('ninth-life'));
   });
 
-  // TODO record nine-lives
-  // test('pops when a 1up gives 9 lives', () => {
-  //   const s = scenario('nine-lives');
-  //
-  //   expect(runAchievement(achievement('Incredible Crash Kitties'), s).triggeredFrame).toBe(s.marker('ninth-life'));
-  // });
+  test('pops in no other recording', () => {
+    expect(triggeredFrames('Incredible Crash Kitties')).toEqual({'nine-lives': scenario('nine-lives').marker('ninth-life')});
+  });
+});
+
+describe('Two players', () => {
+  test('no achievement pops, the savings, day and lives only hold player 1', () => {
+    const s = scenario('two-player');
+
+    // Player 1 passes $4.25 at savings-4-25, The Bare Minimum would pop there in a 1-player game
+    expect(s.valueAt(s.marker('savings-4-25'), 0xc086)).toBe(0x05);
+    for (const cheevo of Object.values(set.achievements)) {
+      expect(runAchievement(cheevo, s).triggered, cheevo.title).toBe(false);
+    }
+  });
 });
 
 /* ========= LEADERBOARDS ========= */
@@ -327,18 +425,27 @@ const runLeaderboard = (lb, s) => {
 
 // Day's pay plus time bonus, each equal to the savings increase of that day
 const expectedSubmissions = [
-  {name: 'day1-easy', marker: 'day-results', title: 'Highest Pay - Day One (Easy)', value: 212},
-  {name: 'day2-easy', marker: 'day-results', title: 'Highest Pay - Day Two (Easy)', value: 462},
-  {name: 'day3-easy', marker: 'day-results', title: 'Highest Pay - Day Three (Easy)', value: 574},
-  {name: 'day4-easy', marker: 'day-results', title: 'Highest Pay - Day Four (Easy)', value: 585},
-  {name: 'day5-easy', marker: 'day-results', title: 'Highest Pay - Day Five (Easy)', value: 152},
-  {name: 'day1-ok', marker: 'day-results', title: 'Highest Pay - Day One (Ok)', value: 243},
-  {name: 'week1-easy', marker: 'day1-results', title: 'Highest Pay - Day One (Easy)', value: 272},
-  {name: 'week1-easy', marker: 'day2-results', title: 'Highest Pay - Day Two (Easy)', value: 406},
-  {name: 'week1-easy', marker: 'day3-results', title: 'Highest Pay - Day Three (Easy)', value: 587},
-  {name: 'week1-easy', marker: 'day4-results', title: 'Highest Pay - Day Four (Easy)', value: 585},
-  {name: 'week1-easy', marker: 'day5-results', title: 'Highest Pay - Day Five (Easy)', value: 136},
+  {name: 'day1-easy', marker: 'day-results', title: 'Day One - Easy', value: 212},
+  {name: 'day2-easy', marker: 'day-results', title: 'Day Two - Easy', value: 462},
+  {name: 'day3-easy', marker: 'day-results', title: 'Day Three - Easy', value: 574},
+  {name: 'day4-easy', marker: 'day-results', title: 'Day Four - Easy', value: 585},
+  {name: 'day5-easy', marker: 'day-results', title: 'Day Five - Easy', value: 152},
+  {name: 'day1-ok', marker: 'day-results', title: 'Day One - OK', value: 243},
+  {name: 'day4-ok', marker: 'day-results', title: 'Day Four - OK', value: 825},
+  // Double Pay: $7.95 x 2
+  {name: 'day4-ok-double-pay', marker: 'bonus-results', title: 'Day Four - OK', value: 1590},
+  // Double Pay with time left: ($2.32 + 42 s) x 2, the time bonus is doubled too
+  {name: 'day1-ok-double-pay', marker: 'bonus-results', title: 'Day One - OK', value: 548},
+  {name: 'week1-easy', marker: 'day1-results', title: 'Day One - Easy', value: 272},
+  {name: 'week1-easy', marker: 'day2-results', title: 'Day Two - Easy', value: 406},
+  {name: 'week1-easy', marker: 'day3-results', title: 'Day Three - Easy', value: 587},
+  {name: 'week1-easy', marker: 'day4-results', title: 'Day Four - Easy', value: 585},
+  {name: 'week1-easy', marker: 'day5-results', title: 'Day Five - Easy', value: 136},
   {name: 'day2-ok-game-over', marker: 'game-over-song', title: 'Highest Savings', value: 2228},
+  {name: 'very-hard-ending', marker: 'ending', title: 'Highest Savings', value: 314},
+  {name: 'very-hard-ending', marker: 'day5-results', title: 'Day Five - Very Hard', value: 314},
+  // The Sound Test flag is cleared on the title screen before the game starts
+  {name: 'sound-test-then-game', marker: 'day-results', title: 'Day One - Easy', value: 314},
 ];
 expectedSubmissions.push(...expectedSubmissions
   .filter((e) => e.name === 'week1-easy')
@@ -356,6 +463,14 @@ describe('Leaderboards', () => {
     });
   }
 
+  test('no leaderboard starts in a two-player game', () => {
+    const s = scenario('two-player');
+
+    for (const lb of Object.values(set.leaderboards)) {
+      expect(runLeaderboard(lb, s), lb.title).toEqual([]);
+    }
+  });
+
   test('no other leaderboard starts in any recording, Sound Test included', () => {
     for (const name of allScenarios) {
       const s = scenario(name);
@@ -365,24 +480,4 @@ describe('Leaderboards', () => {
       }
     }
   });
-
-  // TODO record day1-ok-double-pay
-  // test('Highest Pay - Day One (Ok) submits the doubled pay on the Double Pay results screen', () => {
-  //   const s = scenario('day1-ok-double-pay');
-  //
-  //   expect(runLeaderboard(leaderboard('Highest Pay - Day One (Ok)'), s)).toEqual([
-  //     {event: 'started', frame: s.marker('bonus-results')},
-  //     {event: 'submitted', frame: s.marker('bonus-results'), value: 0},
-  //   ]);
-  // });
-
-  // TODO record week4-very-hard
-  // test('Highest Savings submits the savings when the game is beaten', () => {
-  //   const s = scenario('week4-very-hard');
-  //
-  //   expect(runLeaderboard(leaderboard('Highest Savings'), s)).toEqual([
-  //     {event: 'started', frame: s.marker('game-over-song')},
-  //     {event: 'submitted', frame: s.marker('game-over-song'), value: 0},
-  //   ]);
-  // });
 });

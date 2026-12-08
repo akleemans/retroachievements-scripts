@@ -1,0 +1,42 @@
+{
+  "name": "very-hard-ending",
+  "description": "STITCHED with save states: power-on, new Easy game until the Day One song; state on the Very Hard Day One stage preview (password) loaded, day poked to 4 there, so Very Hard Day One was never played; Day Five with state jumps (lives 5 -> 1 at 9556); week completed (difficulty 3 -> 4), ending on song 0x0d without initials entry, savings cleared, title",
+  "game": "The Incredible Crash Dummies",
+  "console": "GB",
+  "firstFrame": 0,
+  "markers": {
+    "title-screen": 644,
+    "game-start": 801,
+    "stage-preview": 809,
+    "day-start": 906,
+    "very-hard-state-loaded": 3093,
+    "day-poked": 3226,
+    "day5-start": 3314,
+    "state-jump-lives-lost": 9556,
+    "day5-results": 11842,
+    "payout": 11890,
+    "week-completed": 12502,
+    "lives-cleared": 12534,
+    "ending": 12541,
+    "savings-cleared": 13091,
+    "title-screen-2": 13134
+  },
+  "addresses": [
+    { "address": "0xc006", "size": "u8", "label": "Password Stage" },
+    { "address": "0xc007", "size": "u8", "label": "Password Difficulty" },
+    { "address": "0xc036", "size": "u8", "label": "Cheat Menu" },
+    { "address": "0xc03e", "size": "u8", "label": "Intro Scene" },
+    { "address": "0xc081", "size": "u8", "label": "Player Mode" },
+    { "address": "0xc084", "size": "u8", "label": "Timer" },
+    { "address": "0xc085", "size": "u8", "label": "Savings $XX00.00" },
+    { "address": "0xc086", "size": "u8", "label": "Savings $00XX.00" },
+    { "address": "0xc087", "size": "u8", "label": "Savings $0000.XX" },
+    { "address": "0xc088", "size": "u8", "label": "Stage" },
+    { "address": "0xc089", "size": "u8", "label": "Difficulty" },
+    { "address": "0xc08a", "size": "u8", "label": "Lives" },
+    { "address": "0xff8a", "size": "u8", "label": "[BitFlag] Input" },
+    { "address": "0xff99", "size": "u8", "label": "Days Pay $XX.00" },
+    { "address": "0xff9a", "size": "u8", "label": "Days Pay $00.XX" },
+    { "address": "0xffce", "size": "u8", "label": "Current Song" }
+  ]
+}
