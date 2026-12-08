@@ -20,9 +20,19 @@
     "Note": "[8-bit] Intro Scene"
   },
   {
+    "User": "adrianusk",
+    "Address": "0x00c050",
+    "Note": "[8-bit] Day One: breakable objects left (Easy 28, OK 30, Hard 38, Very Hard 37); 0 on landing = Double Pay"
+  },
+  {
     "User": "zachhammer",
     "Address": "0x00c081",
     "Note": "[8-bit] Player Mode\r\n\r\n0x00 = One Player Game\r\n0x01 = Two Player Game"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c082",
+    "Note": "[8-bit] Current player\r\n0x00 = Player 1\r\n0x01 = Player 2"
   },
   {
     "User": "zachhammer",
@@ -60,6 +70,16 @@
     "Note": "[8-bit] Lives"
   },
   {
+    "User": "adrianusk",
+    "Address": "0x00c095",
+    "Note": "[8-bit] Day result, cleared when a turn starts\r\nBit0 = Day over\r\nBit1 = Passed\r\nBit2 = Double Pay"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c096",
+    "Note": "[8-bit] Pending day result, copied into 0xc095 after a short delay"
+  },
+  {
     "User": "zachhammer",
     "Address": "0x00ff8a",
     "Note": "[BitFlag] Input\r\n\r\nBit0 = A\r\nBit1 = B\r\nBit2 = Select\r\nBit3 = Start\r\nBit4 = Right\r\nBit5 = Left\r\nBit6 = Up\r\nBit7 = Down"
@@ -73,6 +93,11 @@
     "User": "zachhammer",
     "Address": "0x00ff9a",
     "Note": "[8-bit] Days Pay $00.XX\r\n\r\nUses BCD Values"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00ffa8",
+    "Note": "[8-bit] Day One: objects still needed to pass, starts at 10, passed below 0"
   },
   {
     "User": "zachhammer",
