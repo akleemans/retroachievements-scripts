@@ -55,14 +55,14 @@
     "Note": "[8-bit] Savings $0000.XX\r\n\r\nUses BCD Values"
   },
   {
-    "User": "zachhammer",
+    "User": "adrianusk",
     "Address": "0x00c088",
-    "Note": "[8-bit] Stage\r\n\r\n0x00 = Day One\r\n0x01 = Day Two\r\n0x02 = Day Three\r\n0x03 = Day Four\r\n0x04 = Day Five\r\n\r\n\/\/ Can use [16-bit] to ensure progress value always increases"
+    "Note": "[8-bit] Day\r\n0x00 = Day One\r\n0x01 = Day Two\r\n0x02 = Day Three\r\n0x03 = Day Four\r\n0x04 = Day Five"
   },
   {
-    "User": "zachhammer",
+    "User": "adrianusk",
     "Address": "0x00c089",
-    "Note": "[8-bit] Difficulty\r\n\r\n0x00 = Easy\r\n0x01 = Ok\r\n0x02 = Hard\r\n0x03 = Very Hard"
+    "Note": "[8-bit] Difficulty\r\n0x00 = Easy\r\n0x01 = Ok\r\n0x02 = Hard\r\n0x03 = Very Hard\r\n0x04 = After Very Hard is beaten"
   },
   {
     "User": "zachhammer",
@@ -80,9 +80,9 @@
     "Note": "[8-bit] Pending day result, copied into 0xc095 after a short delay"
   },
   {
-    "User": "zachhammer",
+    "User": "adrianusk",
     "Address": "0x00ff8a",
-    "Note": "[BitFlag] Input\r\n\r\nBit0 = A\r\nBit1 = B\r\nBit2 = Select\r\nBit3 = Start\r\nBit4 = Right\r\nBit5 = Left\r\nBit6 = Up\r\nBit7 = Down"
+    "Note": "[8-bit] Input\r\nBit0 = A\r\nBit1 = B\r\nBit2 = Select\r\nBit3 = Start\r\nBit4 = Right\r\nBit5 = Left\r\nBit6 = Up\r\nBit7 = Down"
   },
   {
     "User": "zachhammer",
