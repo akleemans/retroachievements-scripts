@@ -13,9 +13,10 @@ return {
     { address = 0xc2be, size = "u8", label = "Bullet existing (not reset after a hit, use 0x00c2f1 to count bullets)" },
     { address = 0xc2e1, size = "u8", label = "Frame counter (main loop only, stops while paused and on menus or the level end screen)" },
     { address = 0xc2f1, size = "u8", label = "Bullet height on screen" },
-    { address = 0xc427, size = "u8", label = "Sound effect<br>0x12 = Shot" },
+    { address = 0xc427, size = "u8", label = "Sound effect" },
     { address = 0xc4d2, size = "u8", label = "Language" },
-    { address = 0xc4d9, size = "u8", label = "Factory secret room unlocked (stable?)" },
+    { address = 0xc4d3, size = "u8", label = "In-game HUD shown" },
+    { address = 0xc4d9, size = "u8", label = "Factory secret room unlocked" },
     { address = 0xc4dc, size = "u8", label = "[BCD] Hats - Kept across levels. On the level end screen 25 hats are traded for a life (repeated while 25 or more)" },
     { address = 0xc4dd, size = "u8", label = "Hearts - Set to 0x04 after losing a life and on a new game, raised to 0x01 at the end of a level if 0x00" },
     { address = 0xc4de, size = "u8", label = "[BCD] Lives - Game over when a life is lost at 0x00" },
@@ -75,5 +76,4 @@ return {
     { address = 0xd861, size = "u8", label = "Object 0x41 state (see 0x00d820). Factory: hat (hidden room)" },
     { address = 0xd862, size = "u8", label = "Object 0x42 state (see 0x00d820). Factory: hat (hidden room)" },
     { address = 0xd863, size = "u8", label = "Object 0x43 state (see 0x00d820). Factory: hat (hidden room)" },
-    { address = 0xdff6, size = "u8", label = "Stack slot: Cheat code tracking. DO NOT USE - not stable" },
 }

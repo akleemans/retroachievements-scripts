@@ -80,7 +80,7 @@
     {
       "address": "0xc427",
       "size": "u8",
-      "label": "Sound effect<br>0x12 = Shot"
+      "label": "Sound effect"
     },
     {
       "address": "0xc4d2",
@@ -90,7 +90,7 @@
     {
       "address": "0xc4d9",
       "size": "u8",
-      "label": "Factory secret room unlocked (stable?)"
+      "label": "Factory secret room unlocked"
     },
     {
       "address": "0xc4dc",
