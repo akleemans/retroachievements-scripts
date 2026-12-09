@@ -605,7 +605,7 @@ set.addAchievement({
   id: 656858,
   badge: '749747',
   title: 'Not a Second to Lose',
-  description: 'Finish the second part of Base with at least 40 seconds left on the timer, stage select is allowed',
+  description: 'Finish the second part of Base with 40 or more left on the timer, stage select is allowed',
   points: 3,
   conditions: $(
     ...progression(LevelEnum.Base2, {trigger: true}),
