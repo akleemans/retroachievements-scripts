@@ -7,7 +7,7 @@
   {
     "User": "adrianusk",
     "Address": "0x00c00d",
-    "Note": "[8-bit] Input\r\nBit0 = A\r\nBit1 = B\r\nBit2 = Select\r\nBit3 = Start\r\nBit4 = Right\r\nBit5 = Left\r\nBit6 = Up\r\nBIt7 = Down"
+    "Note": "[8-bit] Input\r\nBit0 = A\r\nBit1 = B\r\nBit2 = Select\r\nBit3 = Start\r\nBit4 = Right\r\nBit5 = Left\r\nBit6 = Up\r\nBit7 = Down"
   },
   {
     "User": "adrianusk",
@@ -67,7 +67,7 @@
   {
     "User": "adrianusk",
     "Address": "0x00c427",
-    "Note": "[8-bit] Sound effect<br>0x12 = Shot\r\n0x15 = Hit"
+    "Note": "[8-bit] Sound effect\r\n0x12 = Shot\r\n0x15 = Hit"
   },
   {
     "User": "adrianusk",
@@ -76,8 +76,13 @@
   },
   {
     "User": "adrianusk",
+    "Address": "0x00c4d3",
+    "Note": "[8-bit] In-game HUD shown\r\n0x00 = No (title screen, menus, cutscenes, level end screen, game over, ending)\r\n0x01 = Yes (playing a level, also while paused)"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00c4d9",
-    "Note": "[8-bit] Factory secret room unlocked (stable?)"
+    "Note": "[8-bit] Factory secret room unlocked"
   },
   {
     "User": "adrianusk",
@@ -373,10 +378,5 @@
     "User": "adrianusk",
     "Address": "0x00d863",
     "Note": "[8-bit] Object 0x43 state (see 0x00d820). Factory: hat (hidden room)"
-  },
-  {
-    "User": "adrianusk",
-    "Address": "0x00dff6",
-    "Note": "[8-bit] Stack slot: Cheat code tracking. DO NOT USE - not stable\r\n0x98 = No cheat code entered\r\n0x99 = 1 button correct\r\n0x9a = 2 buttons correct\r\n0x9b = 3 buttons correct\r\n0x9c = 4 buttons correct\r\n0x9d = 5 buttons correct\r\n0x9e = 6 buttons correct\r\n0x9f = 7 buttons correct\r\n0xa0 = 8 buttons correct\r\n0xa1 = Full cheat code entered\r\n0xd0 = Cheat menu"
   }
 ]
