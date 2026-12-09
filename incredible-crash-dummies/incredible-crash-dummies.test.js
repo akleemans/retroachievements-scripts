@@ -43,12 +43,29 @@ describe('Training Complete', () => {
     expect(triggeredFrames('Training Complete')).toEqual({
       'week1-easy': scenario('week1-easy').marker('week-completed'),
       'week1-easy-no-death': scenario('week1-easy-no-death').marker('week-completed'),
+      'playthrough-testing': scenario('playthrough-testing').marker('easy-week-completed'),
     });
   });
 });
 
+describe('Daily Grind', () => {
+  const cheevo = achievement('Daily Grind');
+
+  test('pops when the OK week is completed after the Easy week, lost lives allowed', () => {
+    const s = scenario('playthrough-testing');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('ok-day5-results'))).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('ok-week-completed'));
+  });
+
+  test('pops in no other recording, passwords and Sound Test included', () => {
+    expect(triggeredFrames('Daily Grind')).toEqual({'playthrough-testing': scenario('playthrough-testing').marker('ok-week-completed')});
+  });
+});
+
 describe('Later weeks', () => {
-  const titles = ['Daily Grind', 'Performance Review', 'Shareholder Meeting'];
+  const titles = ['Performance Review', 'Shareholder Meeting'];
 
   for (const title of titles) {
     test(`${title} does not pop in any recording, passwords and Sound Test included`, () => {
@@ -92,6 +109,15 @@ describe('Incredible Trainee', () => {
     expect(result.stateAt(s.marker('day-start'))).toBe('primed');
     expect(result.stateAt(s.marker('day5-results'))).toBe('primed');
     expect(result.triggeredFrame).toBe(s.marker('week-completed'));
+  });
+
+  test('pops in an unedited Easy week without losing a life, a 1up included', () => {
+    const s = scenario('playthrough-testing');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('easy-day1-start'))).toBe('primed');
+    expect(result.stateAt(s.marker('easy-one-up'))).toBe('primed');
+    expect(result.triggeredFrame).toBe(s.marker('easy-week-completed'));
   });
 
   test('is paused for the rest of the week after a lost life', () => {
@@ -162,6 +188,17 @@ describe('Incredible Worker', () => {
     expect(result.stateAt(s.marker('day-start'))).toBe('primed');
     expect(result.stateAt(s.marker('life-lost'))).toBe('paused');
   });
+
+  test('is primed on OK Day One after the Easy week and paused by a lost life on OK Day Five', () => {
+    const s = scenario('playthrough-testing');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('easy-week-completed'))).toBe('active');
+    expect(result.stateAt(s.marker('ok-day1-start'))).toBe('primed');
+    expect(result.stateAt(s.marker('ok-life-lost'))).toBe('paused');
+    expect(result.stateAt(s.marker('ok-week-completed'))).toBe('paused');
+    expect(result.triggered).toBe(false);
+  });
 });
 
 describe('Weeks without dying on OK or higher', () => {
@@ -180,6 +217,17 @@ describe('Weeks without dying on OK or higher', () => {
     expect(result.stateAt(s.marker('game-start'))).toBe('active');
     expect(result.stateAt(s.marker('day-start'))).toBe('primed');
     expect(result.triggered).toBe(false);
+  });
+
+  test('Incredible Vice President is primed on Hard Day One, paused by a lost life and reset on the title screen', () => {
+    const s = scenario('playthrough-testing');
+    const result = runAchievement(achievement('Incredible Vice President'), s);
+
+    expect(result.stateAt(s.marker('ok-week-completed'))).toBe('active');
+    expect(result.stateAt(s.marker('hard-day1-start'))).toBe('primed');
+    expect(result.stateAt(s.marker('hard-life-lost'))).toBe('paused');
+    expect(result.stateAt(s.marker('game-over-song'))).toBe('paused');
+    expect(result.stateAt(s.marker('title-screen'))).toBe('reset');
   });
 
   test('Incredible CEO is paused by a lost life on Very Hard Day Five', () => {
@@ -235,6 +283,7 @@ describe('Lunch Break', () => {
     expect(triggeredFrames('Lunch Break')).toEqual({
       'day1-ok': scenario('day1-ok').marker('savings-20'),
       'day1-ok-double-pay': scenario('day1-ok-double-pay').marker('savings-20'),
+      'playthrough-testing': scenario('playthrough-testing').marker('savings-20'),
     });
   });
 });
@@ -254,8 +303,19 @@ describe('Top Performer', () => {
     expect(runAchievement(cheevo, scenario('day4-ok')).triggered).toBe(false);
   });
 
+  test('pops when a normal OK Day Five payout passes $50.00', () => {
+    const s = scenario('playthrough-testing');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('ok-day5-results'))).toBe('active');
+    expect(result.triggeredFrame).toBe(s.marker('savings-50'));
+  });
+
   test('pops in no other recording', () => {
-    expect(triggeredFrames('Top Performer')).toEqual({'day4-ok-double-pay': scenario('day4-ok-double-pay').marker('savings-50')});
+    expect(triggeredFrames('Top Performer')).toEqual({
+      'day4-ok-double-pay': scenario('day4-ok-double-pay').marker('savings-50'),
+      'playthrough-testing': scenario('playthrough-testing').marker('savings-50'),
+    });
   });
 });
 
@@ -344,7 +404,10 @@ describe('Longevity for Dummies', () => {
   });
 
   test('pops in no other recording', () => {
-    expect(triggeredFrames('Longevity for Dummies')).toEqual({'day2-easy': scenario('day2-easy').marker('day-results')});
+    expect(triggeredFrames('Longevity for Dummies')).toEqual({
+      'day2-easy': scenario('day2-easy').marker('day-results'),
+      'playthrough-testing': scenario('playthrough-testing').marker('easy-day2-results'),
+    });
   });
 });
 
@@ -446,6 +509,19 @@ const expectedSubmissions = [
   {name: 'very-hard-ending', marker: 'day5-results', title: 'Day Five - Very Hard', value: 314},
   // The Sound Test flag is cleared on the title screen before the game starts
   {name: 'sound-test-then-game', marker: 'day-results', title: 'Day One - Easy', value: 314},
+  {name: 'playthrough-testing', marker: 'easy-day1-results', title: 'Day One - Easy', value: 319},
+  {name: 'playthrough-testing', marker: 'easy-day2-results', title: 'Day Two - Easy', value: 579},
+  {name: 'playthrough-testing', marker: 'easy-day3-results', title: 'Day Three - Easy', value: 813},
+  {name: 'playthrough-testing', marker: 'easy-day4-results', title: 'Day Four - Easy', value: 485},
+  {name: 'playthrough-testing', marker: 'easy-day5-results', title: 'Day Five - Easy', value: 134},
+  {name: 'playthrough-testing', marker: 'ok-day1-results', title: 'Day One - OK', value: 298},
+  {name: 'playthrough-testing', marker: 'ok-day2-results', title: 'Day Two - OK', value: 777},
+  {name: 'playthrough-testing', marker: 'ok-day3-results', title: 'Day Three - OK', value: 862},
+  {name: 'playthrough-testing', marker: 'ok-day4-results', title: 'Day Four - OK', value: 705},
+  {name: 'playthrough-testing', marker: 'ok-day5-results', title: 'Day Five - OK', value: 181},
+  {name: 'playthrough-testing', marker: 'hard-day1-results', title: 'Day One - Hard', value: 251},
+  {name: 'playthrough-testing', marker: 'hard-day2-results', title: 'Day Two - Hard', value: 794},
+  {name: 'playthrough-testing', marker: 'game-over-song', title: 'Highest Savings', value: 6198},
 ];
 expectedSubmissions.push(...expectedSubmissions
   .filter((e) => e.name === 'week1-easy')
