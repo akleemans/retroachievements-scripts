@@ -10,7 +10,9 @@
     "metro-entered": 879637,
     "first-damage": 880092,
     "life-lost": 886146,
-    "metro-finished": 892922
+    "damage-after-life-lost": 886519,
+    "metro-finished": 892922,
+    "factory-loaded": 893498
   },
   "addresses": [
     {

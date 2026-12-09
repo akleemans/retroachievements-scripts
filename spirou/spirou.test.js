@@ -88,24 +88,42 @@ describe('Mind the Gap', () => {
     expect(result.triggeredFrame).toBe(s.marker('metro-finished'));
   });
 
-  test('stays paused from the first damage until the end of the Metro', () => {
+  test('is paused by damage until a life is lost, then by damage after the restart until the Metro is left', () => {
     const s = scenario('3metro-damage-taken');
     const result = runAchievement(cheevo, s);
 
     expect(result.stateAt(s.marker('first-damage') - 1)).toBe('primed');
-    expect(result.stateAt(s.marker('first-damage'))).toBe('paused');
-    expect(result.stateAt(s.marker('life-lost'))).toBe('paused');
-    expect(result.stateAt(s.marker('metro-finished'))).toBe('paused');
+    expect(result.framesInState('paused')).toEqual([
+      {from: s.marker('first-damage'), to: s.marker('life-lost') - 1},
+      {from: s.marker('damage-after-life-lost'), to: s.marker('factory-loaded') - 1},
+    ]);
+    expect(result.stateAt(s.marker('life-lost'))).toBe('reset');
+    expect(result.stateAt(s.marker('life-lost') + 1)).toBe('primed');
     expect(result.triggered).toBe(false);
   });
 
-  test('is released when the Metro is left after a game over', () => {
+  test('a lost life releases the damage lock for a retry', () => {
+    const s = scenario('3metro-damage-then-died');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('first-damage') - 1)).toBe('primed');
+    expect(result.framesInState('paused')).toEqual([
+      {from: s.marker('first-damage'), to: s.marker('life-lost') - 1},
+      {from: s.marker('damage-after-life-lost'), to: s.lastFrame},
+    ]);
+    expect(result.stateAt(s.marker('life-lost'))).toBe('reset');
+    expect(result.stateAt(s.marker('damage-after-life-lost') - 1)).toBe('primed');
+    expect(result.triggered).toBe(false);
+  });
+
+  test('is primed in the Metro after a stage select, a lost life without damage does not pause', () => {
     const s = scenario('1streets-cheat-to-metro-game-over');
     const result = runAchievement(cheevo, s);
 
     expect(result.stateAt(s.marker('metro-loaded'))).toBe('active');
-    expect(result.stateAt(s.marker('last-life-lost-in-metro'))).toBe('paused');
-    expect(result.stateAt(s.marker('game-over-new-game') + 1)).toBe('active');
+    expect(result.stateAt(s.marker('last-life-lost-in-metro'))).toBe('primed');
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('game-over-new-game'))).toBe('active');
     expect(result.triggered).toBe(false);
   });
 });
@@ -369,6 +387,13 @@ describe('In Pursuit of Cyanida', () => {
     expect(result.stateAt(s.marker('life-collected') - 1)).toBe('active');
     expect(result.triggeredFrame).toBe(s.marker('life-collected'));
   });
+  test('is paused after the cheat code', () => {
+    const s = scenario('4factory-cheat-level-select');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('cheat-menu-opened'))).toBe('paused');
+    expect(result.triggered).toBe(false);
+  });
 });
 
 describe('Peak Performance', () => {
@@ -381,6 +406,13 @@ describe('Peak Performance', () => {
     expect(result.wasEver('paused')).toBe(false);
     expect(result.stateAt(s.marker('life-collected') - 1)).toBe('active');
     expect(result.triggeredFrame).toBe(s.marker('life-collected'));
+  });
+  test('is paused after the cheat code', () => {
+    const s = scenario('4factory-cheat-level-select');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('cheat-menu-opened'))).toBe('paused');
+    expect(result.triggered).toBe(false);
   });
 });
 
@@ -487,6 +519,13 @@ describe('Jungle Fever', () => {
     expect(result.wasEver('paused')).toBe(false);
     expect(result.stateAt(s.marker('life-collected') - 1)).toBe('active');
     expect(result.triggeredFrame).toBe(s.marker('life-collected'));
+  });
+  test('is paused after the cheat code', () => {
+    const s = scenario('4factory-cheat-level-select');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('cheat-menu-opened'))).toBe('paused');
+    expect(result.triggered).toBe(false);
   });
 });
 
@@ -699,6 +738,16 @@ describe('Back to Champignac', () => {
     expect(result.stateAt(s.marker('cyanida-defeated'))).toBe('paused');
     expect(result.triggered).toBe(false);
   });
+
+  // A game over also writes Next level 0x00, but Level goes to the Streets in the same frame
+  test('does not pop on a game over at Cyanida', () => {
+    const s = scenario('17cyanida-game-over');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.wasEver('paused')).toBe(false);
+    expect(result.stateAt(s.marker('game-over'))).toBe('reset');
+    expect(result.triggered).toBe(false);
+  });
 });
 
 describe('Short Circuit', () => {
@@ -755,6 +804,16 @@ describe('No Recharge for Cyanida', () => {
     expect(result.stateAt(s.marker('life-lost') + 1)).toBe('primed');
     expect(result.stateAt(s.marker('damage-after-life-lost'))).toBe('paused');
     expect(result.stateAt(s.marker('cyanida-defeated'))).toBe('paused');
+    expect(result.triggered).toBe(false);
+  });
+
+  test('does not pop on a game over at Cyanida', () => {
+    const s = scenario('17cyanida-game-over');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('first-damage'))).toBe('paused');
+    expect(result.stateAt(s.marker('last-life-lost'))).toBe('reset');
+    expect(result.stateAt(s.marker('game-over'))).toBe('reset');
     expect(result.triggered).toBe(false);
   });
 });
@@ -814,6 +873,20 @@ describe('High Score Hotel', () => {
 
     expect(result.stateAt(s.marker('cheat-menu-opened'))).toBe('paused');
     expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Game over and password start', () => {
+  // The known password puts Level on the Swamps on the title menu, with or without entering it
+  test('no achievement pops on a game over at Cyanida or on a password start', () => {
+    const s = scenario('17cyanida-game-over');
+
+    for (const cheevo of Object.values(set.achievements)) {
+      const result = runAchievement(cheevo, s);
+      expect(result.triggered, cheevo.title).toBe(false);
+      expect(result.stateAt(s.marker('swamps-started-without-password')), cheevo.title).not.toBe('paused');
+      expect(result.stateAt(s.marker('swamps-started-with-password')), cheevo.title).not.toBe('paused');
+    }
   });
 });
 
@@ -880,6 +953,16 @@ describe('Leaderboard: High Score', () => {
     expect(start.wasEver('paused')).toBe(false);
     expect(start.triggeredFrame).toBe(s.marker('game-over-new-game'));
     expect(value.measuredAt(s.marker('game-over-new-game'))).toBe(0);
+  });
+
+  test('submits on game over at Cyanida', () => {
+    const s = scenario('17cyanida-game-over');
+    const start = runAchievement(lbTrigger(lb, 'start'), s);
+    const value = runAchievement(lbValue(lb), s);
+
+    expect(start.wasEver('paused')).toBe(false);
+    expect(start.triggeredFrame).toBe(s.marker('game-over'));
+    expect(value.measuredAt(s.marker('game-over'))).toBe(88875);
   });
 
   test('does not submit a game over after stage select, the lock is released on the title menu', () => {

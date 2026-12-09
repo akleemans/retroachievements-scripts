@@ -97,22 +97,14 @@ const collected = (levelId, objectId, state) => [
   ...objectCollected(objectId, state),
 ];
 
-// Damage lock (a heart or a life lost): cleared outside the given level, so it holds until the level is entered again
-const damagePauseLock = (levelId) => [
-  ['ResetNextIf', 'Mem',   '8bit', level,  '!=', 'Value', '',     levelId],
-  ['PauseIf',     'Delta', '8bit', hearts, '>',  'Mem',   '8bit', hearts,  1],
-  ['ResetNextIf', 'Mem',   '8bit', level,  '!=', 'Value', '',     levelId],
-  ['PauseIf',     'Delta', '8bit', lives,  '>',  'Mem',   '8bit', lives,   1],
-];
-
 // Shot lock: cleared outside the given level, so it holds until the level is entered again
 const shotPauseLock = (levelId) => [
   ['ResetNextIf', 'Mem', '8bit', level,    '!=', 'Value', '', levelId],
   ['PauseIf',     'Mem', '8bit', shooting, '=',  'Value', '', 0x08,    1],
 ];
 
-// Boss damage lock: a lost heart pauses until the fight restarts (a life lost) or the level is left
-const bossDamagePauseLock = (levelId) => [
+// Damage lock: a lost heart pauses until the level restarts (a life lost) or is left
+const damagePauseLock = (levelId) => [
   ['OrNext',      'Mem',   '8bit', level,  '!=', 'Value', '',     levelId],
   ['ResetNextIf', 'Delta', '8bit', lives,  '>',  'Mem',   '8bit', lives],
   ['PauseIf',     'Delta', '8bit', hearts, '>',  'Mem',   '8bit', hearts,  1],
@@ -318,7 +310,7 @@ set.addAchievement({
   points: 10,
   conditions: $(
     ...progression(LevelEnum.MechaBoss, {trigger: true}),
-    ...bossDamagePauseLock(LevelEnum.MechaBoss),
+    ...damagePauseLock(LevelEnum.MechaBoss),
   ),
 });
 
@@ -656,7 +648,7 @@ set.addAchievement({
   points: 10,
   conditions: $(
     ...progression(LevelEnum.CyanidaBoss, {trigger: true}),
-    ...bossDamagePauseLock(LevelEnum.CyanidaBoss),
+    ...damagePauseLock(LevelEnum.CyanidaBoss),
   ),
 });
 
