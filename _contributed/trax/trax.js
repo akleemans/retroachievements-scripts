@@ -35,20 +35,20 @@ set.addAchievement({
   points: 5,
   conditions: {
     core: $(
-      ['PauseIf', 'Mem',   'Bit0', 0xff98, '>', 'Delta', 'Bit0', 0x0, 1],
-      ['AndNext', 'Delta', '8bit', 0xc279, '=', 'Value', '',     2],
-      ['',        'Mem',   '8bit', 0xdcc2, '=', 'Value', '',     255],
-      ['AndNext', 'Delta', '8bit', 0xc27a, '=', 'Value', '',     2],
-      ['',        'Mem',   '8bit', 0xdcc3, '=', 'Value', '',     255],
-      ['AndNext', 'Delta', '8bit', 0xc27b, '=', 'Value', '',     2],
-      ['',        'Mem',   '8bit', 0xdcc4, '=', 'Value', '',     255],
-      ['',        'Delta', '8bit', 0xdcbe, '=', 'Value', '',     255],
-      ['',        'Mem',   '8bit', 0xdcbe, '=', 'Value', '',     100],
+      // Joypad copy is stale from map confirm until play starts, music is silent then
+      ['AndNext', 'Mem',   '8bit', 0xc805, '!=', 'Value', '', 0x42],
+      ['PauseIf', 'Mem',   'Bit0', 0xff98, '=',  'Value', '', 1,    1],
+      ['',        'Mem',   '8bit', 0xdcc1, '!=', 'Value', '', 255],
+      ['',        'Mem',   '8bit', 0xdcc2, '=',  'Value', '', 255],
+      ['',        'Mem',   '8bit', 0xdcc3, '=',  'Value', '', 255],
+      ['',        'Mem',   '8bit', 0xdcc4, '=',  'Value', '', 255],
+      ['',        'Delta', '8bit', 0xdcbe, '=',  'Value', '', 255],
+      ['',        'Mem',   '8bit', 0xdcbe, '=',  'Value', '', 100],
     ),
     alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0xdcc1, '=', 'Value', '', 255],
-      ['ResetIf', 'Mem', '8bit', 0x9c20, '=', 'Value', '', 240],
-      ['ResetIf', 'Mem', '8bit', 0xc916, '=', 'Value', '', 0],
+      // Map confirmed, next match starts
+      ['AndNext', 'Delta', '8bit', 0xdcbe, '!=', 'Value', '', 255],
+      ['ResetIf', 'Mem',   '8bit', 0xdcbe, '=',  'Value', '', 255],
     ),
   },
 });
