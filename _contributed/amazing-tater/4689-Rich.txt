@@ -1,0 +1,20 @@
+Lookup:Floor
+0=Floor 1
+1=Floor 2
+2=Floor 3
+3=Floor 4
+4=Floor 5
+5=Floor 6
+6=Floor 7
+7=Floor 8
+8=Floor 9
+9=Floor 10
+
+Lookup:Level
+0=Level 1
+1=Level 2
+2=Level 3
+3=Level 4
+
+Display:
+Currently on 🚩 @Floor(0xhd386) [@Level(0xhd385)]
