@@ -1,25 +1,65 @@
 import {AchievementSet, define as $} from '@cruncheevos/core';
 const set = new AchievementSet({gameId: 4689, title: 'A-Mazing Tater'});
 
+const gameMode = 0xc131;
+const charactersOnFloor = 0xc2ad;
+const timerRunning = 0xc2d4;
+const timer = 0xc2d5;
+const practiceFloorsLeft = 0xc2d8;
+const practiceFloorsSetting = 0xd387;
+const level = 0xd385;
+const floor = 0xd386;
+const floorsCleared = 0xd3a8;
+
+const puzzleMode = 0x00;
+const practiceMode = 0x01;
+const actionMode = 0x03;
+
+// Level 0xd385 in Beginner and Action modes
+const beginner = 0x00;
+const megaPicnic = 0x01;
+const puzzleForest = 0x02;
+
+// Timer 0xc2d5 read as 24-bit BE: minutes (BCD), seconds (BCD), frames
+const underFiveMinutes = ['', 'Mem', '24bitBE', timer, '<', 'Value', '', 0x050000];
+
+// The last character leaving stops the timer in the same frame; a floor setup clears the
+// characters with the timer still running (after a quit) or long stopped (after Practice mode)
+const clearPuzzleFloor = (lvl, fl) => $(
+  ['', 'Mem',   '8bit', gameMode,          '=',  'Value', '', puzzleMode],
+  ['', 'Mem',   '8bit', level,             '=',  'Value', '', lvl - 1],
+  ['', 'Mem',   '8bit', floor,             '=',  'Value', '', fl - 1],
+  ['', 'Delta', '8bit', timerRunning,      '!=', 'Value', '', 0],
+  ['', 'Mem',   '8bit', timerRunning,      '=',  'Value', '', 0],
+  ['', 'Delta', '8bit', charactersOnFloor, '!=', 'Value', '', 0],
+  ['', 'Mem',   '8bit', charactersOnFloor, '=',  'Value', '', 0],
+);
+
+// The floor counter is set to 0 when a Beginner or Action game starts
+const clearFloorsInOneGame = (world, count) => $(
+  ['MeasuredIf', 'Mem',   '8bit', gameMode,      '=', 'Value', '', actionMode],
+  ['MeasuredIf', 'Mem',   '8bit', level,         '=', 'Value', '', world],
+  ['',           'Delta', '8bit', floorsCleared, '=', 'Value', '', count - 1],
+  ['Measured',   'Mem',   '8bit', floorsCleared, '=', 'Value', '', count],
+);
+
+// Floors left counts down once per floor, but a new game also sets it to the floors setting
+// (which can be lower than before); the timer only restarts 90 frames later
+const clearPracticeFloors = (count, ...extra) => $(
+  ['MeasuredIf', 'Mem',   '8bit',    gameMode,           '=',  'Value', '',        practiceMode],
+  ['ResetIf',    'Delta', '24bitBE', timer,              '>',  'Mem',   '24bitBE', timer],
+  ['AndNext',    'Delta', '8bit',    practiceFloorsLeft, '>',  'Mem',   '8bit',    practiceFloorsLeft],
+  ['Measured',   'Mem',   '8bit',    practiceFloorsLeft, '!=', 'Mem',   '8bit',    practiceFloorsSetting, count],
+  ...extra,
+);
+
 set.addAchievement({
   id: 163136,
   badge: '183462',
   title: 'Beginner Mode? What\'s That?',
-  description: 'Complete 10 floors on Beginner mode (In One Session)',
+  description: 'Clear 10 floors in a single game of Beginner mode',
   points: 5,
-  conditions: {
-    core: $(
-      ['',         'Mem',   '8bit', 0xd384, '=',  'Value', '', 1],
-      ['AndNext',  'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['Measured', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255, 10],
-      ['',         'Mem',   '8bit', 0x9906, '=',  'Value', '', 8,   1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 18],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearFloorsInOneGame(beginner, 10),
 });
 
 set.addAchievement({
@@ -29,20 +69,7 @@ set.addAchievement({
   description: 'Clear Floor 1 on Level 1',
   points: 1,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 0],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 0],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(1, 1),
 });
 
 set.addAchievement({
@@ -52,20 +79,7 @@ set.addAchievement({
   description: 'Clear Floor 2 on Level 1',
   points: 1,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 0],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 1],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(1, 2),
 });
 
 set.addAchievement({
@@ -75,20 +89,7 @@ set.addAchievement({
   description: 'Clear Floor 3 on Level 1',
   points: 1,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 0],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 2],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(1, 3),
 });
 
 set.addAchievement({
@@ -98,20 +99,7 @@ set.addAchievement({
   description: 'Clear Floor 4 on Level 1',
   points: 2,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 0],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 3],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(1, 4),
 });
 
 set.addAchievement({
@@ -121,66 +109,27 @@ set.addAchievement({
   description: 'Clear Floor 5 on Level 1',
   points: 2,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 0],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 4],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(1, 5),
 });
 
 set.addAchievement({
   id: 162943,
   badge: '183308',
-  title: 'That Reminds Me Of Chopsticks',
+  title: 'That Reminds Me of Chopsticks',
   description: 'Clear Floor 6 on Level 1',
   points: 2,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 0],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 5],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(1, 6),
 });
 
 set.addAchievement({
   id: 162944,
   badge: '183319',
-  title: 'This Is A Breeze',
+  title: 'This Is a Breeze',
   description: 'Clear Floor 7 on Level 1',
   points: 3,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 0],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 6],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(1, 7),
 });
 
 set.addAchievement({
@@ -190,20 +139,7 @@ set.addAchievement({
   description: 'Clear Floor 8 on Level 1',
   points: 3,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 0],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 7],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(1, 8),
 });
 
 set.addAchievement({
@@ -213,20 +149,7 @@ set.addAchievement({
   description: 'Clear Floor 9 on Level 1',
   points: 3,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 0],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 8],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(1, 9),
 });
 
 set.addAchievement({
@@ -236,89 +159,37 @@ set.addAchievement({
   description: 'Clear Floor 10 on Level 1',
   points: 5,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 0],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 9],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(1, 10),
 });
 
 set.addAchievement({
   id: 162947,
   badge: '183296',
   title: 'Where Is Arnie Eggplant?',
-  description: 'Clear Floor 1 on Level 2 ',
+  description: 'Clear Floor 1 on Level 2',
   points: 5,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 1],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 0],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(2, 1),
 });
 
 set.addAchievement({
   id: 162949,
   badge: '183310',
-  title: 'Crossing The Gap',
+  title: 'Crossing the Gap',
   description: 'Clear Floor 2 on Level 2',
   points: 5,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 1],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 1],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(2, 2),
 });
 
 set.addAchievement({
   id: 162950,
   badge: '183311',
   title: '2 2 Many Blocks',
-  description: 'Clear Floor 3 on Level 2 ',
+  description: 'Clear Floor 3 on Level 2',
   points: 5,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 1],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 2],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(2, 3),
 });
 
 set.addAchievement({
@@ -328,20 +199,7 @@ set.addAchievement({
   description: 'Clear Floor 4 on Level 2',
   points: 5,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 1],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 3],
-      ['', 'Delta', '8bit', 0xc000, '!=', 'Value', '', 8],
-      ['', 'Mem',   '8bit', 0xc000, '=',  'Value', '', 8],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26, 1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(2, 4),
 });
 
 set.addAchievement({
@@ -351,89 +209,37 @@ set.addAchievement({
   description: 'Clear Floor 5 on Level 2',
   points: 5,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 1],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 4],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(2, 5),
 });
 
 set.addAchievement({
   id: 162948,
   badge: '183296',
-  title: 'Arnie Has Entered The Room',
-  description: 'Clear Floor 6 on Level 2 ',
+  title: 'Arnie Has Entered the Room',
+  description: 'Clear Floor 6 on Level 2',
   points: 5,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 1],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 5],
-      ['', 'Delta', '8bit', 0xc000, '!=', 'Value', '', 8],
-      ['', 'Mem',   '8bit', 0xc000, '=',  'Value', '', 8],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26, 1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(2, 6),
 });
 
 set.addAchievement({
   id: 162952,
   badge: '183312',
-  title: 'Is It A Butterfly?',
+  title: 'Is It a Butterfly?',
   description: 'Clear Floor 7 on Level 2',
   points: 5,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 1],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 6],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(2, 7),
 });
 
 set.addAchievement({
   id: 162953,
   badge: '183298',
-  title: 'Stacks On Stacks',
+  title: 'Stacks on Stacks',
   description: 'Clear Floor 8 on Level 2',
   points: 5,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 1],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 7],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(2, 8),
 });
 
 set.addAchievement({
@@ -443,20 +249,7 @@ set.addAchievement({
   description: 'Clear Floor 9 on Level 2',
   points: 5,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 1],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 8],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(2, 9),
 });
 
 set.addAchievement({
@@ -466,43 +259,17 @@ set.addAchievement({
   description: 'Clear Floor 10 on Level 2',
   points: 5,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 1],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 9],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(2, 10),
 });
 
 set.addAchievement({
   id: 162957,
   badge: '183314',
-  title: 'Where\'s Pepo The Red Pepper??',
+  title: 'Where\'s Pepo the Red Pepper??',
   description: 'Clear Floor 1 on Level 3',
   points: 10,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 2],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 0],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(3, 1),
 });
 
 set.addAchievement({
@@ -512,43 +279,17 @@ set.addAchievement({
   description: 'Clear Floor 2 on Level 3',
   points: 10,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 2],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 1],
-      ['', 'Delta', '8bit', 0xc000, '!=', 'Value', '', 8],
-      ['', 'Mem',   '8bit', 0xc000, '=',  'Value', '', 8],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26, 1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(3, 2),
 });
 
 set.addAchievement({
   id: 162936,
   badge: '183309',
-  title: 'Where did everyone go now?',
+  title: 'Where Did Everyone Go Now?',
   description: 'Clear Floor 3 on Level 3',
   points: 10,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 2],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 2],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(3, 3),
 });
 
 set.addAchievement({
@@ -558,20 +299,7 @@ set.addAchievement({
   description: 'Clear Floor 4 on Level 3',
   points: 10,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 2],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 3],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(3, 4),
 });
 
 set.addAchievement({
@@ -581,20 +309,7 @@ set.addAchievement({
   description: 'Clear Floor 5 on Level 3',
   points: 10,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 2],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 4],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(3, 5),
 });
 
 set.addAchievement({
@@ -604,20 +319,7 @@ set.addAchievement({
   description: 'Clear Floor 6 on Level 3',
   points: 10,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 2],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 5],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(3, 6),
 });
 
 set.addAchievement({
@@ -627,20 +329,7 @@ set.addAchievement({
   description: 'Clear Floor 7 on Level 3',
   points: 10,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 2],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 6],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(3, 7),
 });
 
 set.addAchievement({
@@ -650,20 +339,7 @@ set.addAchievement({
   description: 'Clear Floor 8 on Level 3',
   points: 10,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 2],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 7],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(3, 8),
 });
 
 set.addAchievement({
@@ -673,20 +349,7 @@ set.addAchievement({
   description: 'Clear Floor 9 on Level 3',
   points: 10,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 2],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 8],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(3, 9),
 });
 
 set.addAchievement({
@@ -696,66 +359,27 @@ set.addAchievement({
   description: 'Clear Floor 10 on Level 3',
   points: 10,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 2],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 9],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(3, 10),
 });
 
 set.addAchievement({
   id: 162964,
   badge: '183317',
-  title: 'Rooty Carrot Says That He Is On His Way!',
+  title: 'Rooty Carrot Says That He Is on His Way!',
   description: 'Clear Floor 1 on Level 4',
   points: 10,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 3],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 0],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(4, 1),
 });
 
 set.addAchievement({
   id: 162965,
   badge: '183303',
-  title: 'Three Blocks And One Cube',
+  title: 'Three Blocks and One Cube',
   description: 'Clear Floor 2 on Level 4',
   points: 10,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 3],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 1],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(4, 2),
 });
 
 set.addAchievement({
@@ -765,20 +389,7 @@ set.addAchievement({
   description: 'Clear Floor 3 on Level 4',
   points: 10,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 3],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 2],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(4, 3),
 });
 
 set.addAchievement({
@@ -788,20 +399,7 @@ set.addAchievement({
   description: 'Clear Floor 4 on Level 4',
   points: 25,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 3],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 3],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(4, 4),
 });
 
 set.addAchievement({
@@ -811,20 +409,7 @@ set.addAchievement({
   description: 'Clear Floor 5 on Level 4',
   points: 25,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 3],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 4],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(4, 5),
 });
 
 set.addAchievement({
@@ -834,20 +419,7 @@ set.addAchievement({
   description: 'Clear Floor 6 on Level 4',
   points: 25,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 3],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 5],
-      ['', 'Delta', '8bit', 0xc000, '!=', 'Value', '', 8],
-      ['', 'Mem',   '8bit', 0xc000, '=',  'Value', '', 8],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26, 1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(4, 6),
 });
 
 set.addAchievement({
@@ -857,20 +429,7 @@ set.addAchievement({
   description: 'Clear Floor 7 on Level 4',
   points: 25,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 3],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 6],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(4, 7),
 });
 
 set.addAchievement({
@@ -880,20 +439,7 @@ set.addAchievement({
   description: 'Clear Floor 8 on Level 4',
   points: 25,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 3],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 7],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(4, 8),
 });
 
 set.addAchievement({
@@ -903,20 +449,7 @@ set.addAchievement({
   description: 'Clear Floor 9 on Level 4',
   points: 25,
   type: 'progression',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 3],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 8],
-      ['', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255],
-      ['', 'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26,  1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(4, 9),
 });
 
 set.addAchievement({
@@ -926,99 +459,43 @@ set.addAchievement({
   description: 'Clear Floor 10 on Level 4',
   points: 25,
   type: 'win_condition',
-  conditions: {
-    core: $(
-      ['', 'Mem',   '8bit', 0xd385, '=',  'Value', '', 3],
-      ['', 'Mem',   '8bit', 0xd386, '=',  'Value', '', 9],
-      ['', 'Delta', '8bit', 0xc000, '!=', 'Value', '', 8],
-      ['', 'Mem',   '8bit', 0xc000, '=',  'Value', '', 8],
-      ['', 'Mem',   '8bit', 0x9906, '=',  'Value', '', 26, 1],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 25],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPuzzleFloor(4, 10),
 });
 
 set.addAchievement({
   id: 163137,
   badge: '183466',
-  title: 'Find Five Exits In The Forest',
-  description: 'Complete 5 levels in Puzzle Forest (In One Session)',
+  title: 'Find Five Exits in the Forest',
+  description: 'Clear 5 floors in a single game of Puzzle Forest',
   points: 25,
-  conditions: $(
-    ['',         'Mem',   '8bit', 0xd384, '=',  'Value', '', 1,   1],
-    ['',         'Mem',   '8bit', 0x9906, '=',  'Value', '', 4,   1],
-    ['',         'Mem',   '8bit', 0xd385, '=',  'Value', '', 2],
-    ['AndNext',  'Mem',   '8bit', 0xd384, '=',  'Value', '', 1],
-    ['AndNext',  'Mem',   '8bit', 0xd385, '=',  'Value', '', 2],
-    ['AndNext',  'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-    ['Measured', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255, 5],
-    ['ResetIf',  'Mem',   '8bit', 0x9969, '=',  'Value', '', 4],
-  ),
+  conditions: clearFloorsInOneGame(puzzleForest, 5),
 });
 
 set.addAchievement({
   id: 163138,
   badge: '183467',
-  title: 'Eat Five Levels At The Picnic',
-  description: 'Complete 5 levels in Mega Picnic (In One Session)',
+  title: 'Eat Five Levels at the Picnic',
+  description: 'Clear 5 floors in a single game of Mega Picnic',
   points: 25,
-  conditions: $(
-    ['',         'Mem',   '8bit', 0xd384, '=',  'Value', '', 1,   1],
-    ['',         'Mem',   '8bit', 0x9906, '=',  'Value', '', 4,   1],
-    ['',         'Mem',   '8bit', 0xd385, '=',  'Value', '', 1],
-    ['AndNext',  'Mem',   '8bit', 0xd384, '=',  'Value', '', 1],
-    ['AndNext',  'Mem',   '8bit', 0xd385, '=',  'Value', '', 1],
-    ['AndNext',  'Mem',   '8bit', 0xc2af, '=',  'Value', '', 255],
-    ['Measured', 'Delta', '8bit', 0xc2af, '!=', 'Value', '', 255, 5],
-    ['ResetIf',  'Mem',   '8bit', 0x9969, '=',  'Value', '', 4],
-  ),
+  conditions: clearFloorsInOneGame(megaPicnic, 5),
 });
 
 set.addAchievement({
   id: 163139,
   badge: '188020',
   title: 'What Am I Practicing For?',
-  description: 'Complete 15 floors on Practice Mode (Any Difficulty, In One Session)',
+  description: 'Clear 15 floors in a single game of Practice mode',
   points: 5,
-  conditions: {
-    core: $(
-      ['',         'Mem', '8bit', 0x990b, '=', 'Value', '',     4,      1],
-      ['Measured', 'Mem', '8bit', 0xc2d8, '<', 'Delta', '8bit', 0xc2d8, 15],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 18],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x99e2, '=', 'Value', '', 48],
-      ['ResetIf', 'Mem', '8bit', 0x99e2, '=', 'Value', '', 33],
-      ['ResetIf', 'Mem', '8bit', 0x9969, '=', 'Value', '', 4],
-    ),
-  },
+  conditions: clearPracticeFloors(15),
 });
 
 set.addAchievement({
   id: 162967,
   badge: '188021',
   title: 'I\'m Fast AF Boiii',
-  description: 'Complete 15 floors on Practice mode in under Five Minutes (Any Difficulty, In One Session)',
+  description: 'Clear 15 floors in a single game of Practice mode in under 5 minutes',
   points: 10,
-  conditions: {
-    core: $(
-      ['',         'Mem', '8bit', 0xc2d5, '<', 'Value', '',     5],
-      ['Measured', 'Mem', '8bit', 0xc2d8, '<', 'Delta', '8bit', 0xc2d8, 15],
-    ),
-    alt1: $(
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 18],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 8],
-      ['ResetIf', 'Mem', '8bit', 0x99e2, '=', 'Value', '', 48],
-      ['ResetIf', 'Mem', '8bit', 0x99e2, '=', 'Value', '', 33],
-      ['ResetIf', 'Mem', '8bit', 0x9969, '=', 'Value', '', 4],
-      ['ResetIf', 'Mem', '8bit', 0x9906, '=', 'Value', '', 86],
-    ),
-  },
+  conditions: clearPracticeFloors(15, underFiveMinutes),
 });
 
 export default set;
