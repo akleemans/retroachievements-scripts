@@ -1,0 +1,14 @@
+Format:number
+FormatType=VALUE
+
+Lookup:level
+0x00=Baloo is flying through stage 1
+0x01=Baloo is flying through stage 2
+0x02=Baloo is flying through stage 3
+0x03=Baloo is flying through stage 4
+0x04=Baloo is flying through stage 5
+0x05=Baloo is battling the Iron Vulture
+0x06=Baloo and Kit are in a bonus level
+
+Display:
+@level(0xh00cd67) with @number(0xH00cdaa) hit points left

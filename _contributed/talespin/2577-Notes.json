@@ -1,0 +1,132 @@
+[
+  {
+    "User": "mopain85",
+    "Address": "0x00c149",
+    "Note": "<8-bit> music value throughout level 2\r\n2 = boss fight\r\n6 = bonus rooms"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00c1f2",
+    "Note": "<8-bit>\r\nlevel 3 boss health\r\nfull = f\r\ndead = 0"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00c212",
+    "Note": "<8-bit>\r\nlevel 5 airship health (last rotor)"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00c222",
+    "Note": "<8-bit>\r\nlevel 1 boss health\r\n0 = dead\r\n12 = max"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00c252",
+    "Note": "<8-bit>\r\nlevel 4 boss health"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00c282",
+    "Note": "<8-bit>\r\nlevel 2 boss (wrecking ball) health\r\n18 = max\r\n0 = dead"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00c312",
+    "Note": "<8-bit> \r\nlevel 2 boss health\r\ndead = 0\r\n"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00cd65",
+    "Note": "<8-bit>\r\nseaducks (lives)"
+  },
+  {
+    "User": "BacklogOddy",
+    "Address": "0x00cd66",
+    "Note": "[8-bit] Continues"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00cd67",
+    "Note": "<8-bit>\r\nLevel ID\r\n5 = airship (doesnt change after ship dies)"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00cd68",
+    "Note": "<16-bit>\r\nScore (hexadecimal value)\r\nEach \"1\" = x 100 points"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00cd6b",
+    "Note": "<8-bit>\r\nscore\r\neach \"1\" = 25,600 points"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00cd8e",
+    "Note": "<8-bit>\r\nLord"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00cd90",
+    "Note": "<8-bit>\r\nBags"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00cd93",
+    "Note": "<8-bit>\r\nengine booster\r\nnone = 0\r\nhave = 1"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00cd95",
+    "Note": "<8-bit>\r\nSuper Rapid Shot\r\nnone = 0\r\nhave = 1"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00cd96",
+    "Note": "<8-bit>\r\nRapid fire \r\nNone = 0\r\nhave = 1"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00cdaa",
+    "Note": "<8-bit>\r\nLife "
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00cdab",
+    "Note": "<8-bit>\r\nbody parts\r\nnormal = 03\r\nafter purchase = 04"
+  },
+  {
+    "User": "BacklogOddy",
+    "Address": "0x00ce18",
+    "Note": "[8-bit] Level 1 Boss State\r\n01 = Boss Active"
+  },
+  {
+    "User": "BacklogOddy",
+    "Address": "0x00ce26",
+    "Note": "[8-bit] Level 2 Boss State\r\n01 = Boss Active"
+  },
+  {
+    "User": "BacklogOddy",
+    "Address": "0x00ce30",
+    "Note": "[8-bit] Level 3 Boss State\r\n01 = Boss Active"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00ceea",
+    "Note": "<16-bit>\r\nLevel 2 bonus room timer"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00ceec",
+    "Note": "<8-BIT> Invincible cheat 01 = active"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00cf01",
+    "Note": "<8-bit>\r\nStage select value"
+  },
+  {
+    "User": "mopain85",
+    "Address": "0x00ddfc",
+    "Note": "<8-bit> screen view value\r\nCD = upgrade purchase\r\nDB = \"curses\"\r\nCA = job well done"
+  }
+]
