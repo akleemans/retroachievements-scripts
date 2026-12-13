@@ -32,7 +32,7 @@ Lookup:Continues
 *=No continues left
 
 Display:
-?0xHdb20=2?On the continue screen in Episode @Number(0xHffde_v1)
+?0xHdb20=6_0xHc000=0_0xHc002=13?On the continue screen in Episode @Number(0xHffde_v1)
 ?0xHdb20=5?Paused in Episode @Number(0xHffde_v1) on @Difficulty(0xHffdd)
 ?0xHdb20=6_0xHc000=0?Watching a story cutscene in Episode @Number(0xHffde_v1)
 ?0xHdb20=6_0xHffde=3_0xHffdf=6?Robin is escaping the Penguin's Launchpad with @Number(b0xHc8cb) seconds left on @Difficulty(0xHffdd) • @Continues(0xHc8cf)
