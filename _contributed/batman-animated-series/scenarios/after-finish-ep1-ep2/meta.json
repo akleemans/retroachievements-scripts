@@ -1,0 +1,40 @@
+{
+  "name": "after-finish-ep1-ep2",
+  "description": "After clearing the game and last playing Episode 1, select Episode 2 with Stage Select in the options and start a Normal game there, the episode changes from 0x00 to 0x01 on game start",
+  "game": "Batman: The Animated Series",
+  "console": "GB",
+  "firstFrame": 195853,
+  "markers": {
+    "episode-2-selected": 195878,
+    "title-screen": 195900,
+    "game-start": 195964
+  },
+  "addresses": [
+    { "address": "0xc000", "size": "u8", "label": "Player character" },
+    { "address": "0xc002", "size": "u8", "label": "Player state" },
+    { "address": "0xc020", "size": "u8", "label": "Player health: Max 7 as Batman, 5 as Robin" },
+    { "address": "0xc021", "size": "u8", "label": "Batarangs: 0-9, pickup adds 5" },
+    { "address": "0xc500", "size": "u8", "label": "Enemy ID in enemy slot 0xc500, same values as 0xc800. Used by the Riddler" },
+    { "address": "0xc520", "size": "u8", "label": "Enemy health of the enemy in 0xc500" },
+    { "address": "0xc700", "size": "u8", "label": "Enemy ID in enemy slot 0xc700, same values as 0xc800. Used by Catwoman and the Joker's Robot" },
+    { "address": "0xc720", "size": "u8", "label": "Enemy health of the enemy in 0xc700" },
+    { "address": "0xc728", "size": "u8", "label": "Difficulty copy of the enemy in 0xc700, written when it spawns" },
+    { "address": "0xc800", "size": "u8", "label": "Enemy ID in enemy slot 0xc800, used by most bosses" },
+    { "address": "0xc820", "size": "u8", "label": "Enemy health of the enemy in 0xc800" },
+    { "address": "0xc8bf", "size": "u8", "label": "Door flags of the last door used, set together with the substage 0xffdf" },
+    { "address": "0xc8ca", "size": "u8", "label": "Frame counter of the Penguin's Launchpad timer 0xc8cb, counts 0x00-0x33 per timer second" },
+    { "address": "0xc8cb", "size": "u8", "label": "[8-bit BCD] Penguin's Launchpad timer in seconds, Episode 4 substage 0x06" },
+    { "address": "0xc8ce", "size": "u8", "label": "Continues used" },
+    { "address": "0xc8cf", "size": "u8", "label": "Continues remaining" },
+    { "address": "0xc8d0", "size": "u8", "label": "[24-bit BCD] Score" },
+    { "address": "0xdb20", "size": "u8", "label": "Game state" },
+    { "address": "0xdb26", "size": "u8", "label": "[24-bit BCD] High score" },
+    { "address": "0xdb29", "size": "u8", "label": "Stage Select unlocked" },
+    { "address": "0xdb32", "size": "u8", "label": "Difficulty option" },
+    { "address": "0xdb33", "size": "u8", "label": "Stage Select episode" },
+    { "address": "0xdb34", "size": "u8", "label": "Continue option" },
+    { "address": "0xffdd", "size": "u8", "label": "Difficulty of the current game" },
+    { "address": "0xffde", "size": "u8", "label": "Episode" },
+    { "address": "0xffdf", "size": "u8", "label": "Substage in the current episode 0xffde, set to 0x00 on episode start" }
+  ]
+}

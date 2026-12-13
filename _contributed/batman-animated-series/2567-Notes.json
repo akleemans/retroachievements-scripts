@@ -87,7 +87,7 @@
   {
     "User": "adrianusk",
     "Address": "0x00db20",
-    "Note": "[8-bit] Game state\r\n0x01 = Intro\r\n0x02 = Continue screen\r\n0x03 = Title screen\r\n0x05 = Paused\r\n0x06 = In game, including story cutscenes\r\n0x07 = Options"
+    "Note": "[8-bit] Game state\r\n0x01 = Konami logo\r\n0x02 = Intro scene\r\n0x03 = Title screen\r\n0x05 = Paused\r\n0x06 = In game, including story cutscenes and the continue screen\r\n0x07 = Options"
   },
   {
     "User": "adrianusk",
