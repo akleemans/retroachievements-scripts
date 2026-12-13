@@ -41,11 +41,6 @@
   },
   {
     "User": "adrianusk",
-    "Address": "0x00c728",
-    "Note": "[8-bit] Difficulty copy of the enemy in 0xc700, written when it spawns\r\n0x01 = Normal\r\n0x02 = Hard\r\nKeeps the value of the last spawned enemy, use 0xffdd for the current difficulty"
-  },
-  {
-    "User": "adrianusk",
     "Address": "0x00c800",
     "Note": "[8-bit] Enemy ID in enemy slot 0xc800, used by most bosses\r\n0x00 = Empty\r\n0x11 = Joker - Episode 1 boss\r\n0x16 = Joker's Robot - Episode 5 boss\r\n0x22 = Scarecrow - Episode 2 midboss\r\n0x23 = Mr. Freeze - Episode 2 boss\r\n0x31 = Catwoman - Episode 3 midboss\r\n0x41 = Poison Ivy - Episode 3 boss\r\n0x51 = Riddler - Episode 4 midboss\r\n0x55 = Penguin - Episode 4 boss\r\nOther values = Regular enemies, projectiles and items"
   },
@@ -57,7 +52,7 @@
   {
     "User": "adrianusk",
     "Address": "0x00c8bf",
-    "Note": "[8-bit] Door flags of the last door used, set together with the substage 0xffdf\r\nBit0 = Skip reloading graphics for the next substage\r\nBit1 = Skip reloading graphics for the next substage\r\nSet to 0x00 on substage start"
+    "Note": "[8-bit] Door flags of the last door used, set together with the substage 0xffdf. Set to 0x00 on substage start\r\nBit0 = Skip reloading graphics for the next substage\r\nBit1 = Skip reloading graphics for the next substage"
   },
   {
     "User": "adrianusk",
@@ -67,22 +62,22 @@
   {
     "User": "adrianusk",
     "Address": "0x00c8cb",
-    "Note": "[8-bit BCD] Penguin's Launchpad timer in seconds, Episode 4 substage 0x06\r\nStarts at 0x90 = 90 seconds, Robin dies at 0x00\r\nOther substages use 0xc8ca-0xc8cb as a 16-bit counter"
+    "Note": "[8-bit BCD] Penguin's Launchpad timer in seconds, Episode 4 substage 0x06. Starts at 0x90 = 90 seconds, Robin dies at 0x00"
   },
   {
     "User": "adrianusk",
     "Address": "0x00c8ce",
-    "Note": "[8-bit] Continues used\r\nSet to 0 on game start, +1 per continue"
+    "Note": "[8-bit] Continues used - set to 0 on game start, +1 per continue"
   },
   {
     "User": "adrianusk",
     "Address": "0x00c8cf",
-    "Note": "[8-bit] Continues remaining\r\nSet to 0xdb34 on game start: 0x00-0x02, -1 per continue"
+    "Note": "[8-bit] Continues remaining - set to 0xdb34 on game start: 0x00-0x02, -1 per continue"
   },
   {
     "User": "adrianusk",
     "Address": "0x00c8d0",
-    "Note": "[24-bit BCD] Score\r\nLittle-endian, 0xc8d0 = lowest two digits"
+    "Note": "[24-bit BCD] Score - little-endian, 0xc8d0 = lowest two digits"
   },
   {
     "User": "adrianusk",
@@ -92,7 +87,7 @@
   {
     "User": "adrianusk",
     "Address": "0x00db26",
-    "Note": "[24-bit BCD] High score\r\nLittle-endian, 0xdb26 = lowest two digits\r\nUpdated when the score passes it"
+    "Note": "[24-bit BCD] High score - little-endian, 0xdb26 = lowest two digits"
   },
   {
     "User": "adrianusk",
@@ -102,12 +97,12 @@
   {
     "User": "adrianusk",
     "Address": "0x00db32",
-    "Note": "[8-bit] Difficulty option\r\n0x00 = Normal\r\n0x01 = Hard\r\nCopied to 0xffdd on game start"
+    "Note": "[8-bit] Difficulty option, copied to 0xffdd on game start\r\n0x00 = Normal\r\n0x01 = Hard\r\n"
   },
   {
     "User": "adrianusk",
     "Address": "0x00db33",
-    "Note": "[8-bit] Stage Select episode\r\n0x01 = Episode 1\r\n0x02 = Episode 2\r\n0x03 = Episode 3\r\n0x04 = Episode 4\r\n0x05 = Episode 5\r\n0xffde = this value - 1 on game start"
+    "Note": "[8-bit] Stage Select episode\r\n0x01 = Episode 1\r\n0x02 = Episode 2\r\n0x03 = Episode 3\r\n0x04 = Episode 4\r\n0x05 = Episode 5"
   },
   {
     "User": "adrianusk",
@@ -117,12 +112,12 @@
   {
     "User": "adrianusk",
     "Address": "0x00ffdd",
-    "Note": "[8-bit] Difficulty of the current game\r\n0x01 = Hard\r\n0x03 = Normal\r\nSet from 0xdb32 on game start"
+    "Note": "[8-bit] Difficulty of the current game. Set from 0xdb32 on game start\r\n0x01 = Hard\r\n0x03 = Normal"
   },
   {
     "User": "adrianusk",
     "Address": "0x00ffde",
-    "Note": "[8-bit] Episode\r\n0x00 = Episode 1\r\n0x01 = Episode 2\r\n0x02 = Episode 3\r\n0x03 = Episode 4\r\n0x04 = Episode 5\r\n+1 on clearing an episode, Episode 5 goes to the ending"
+    "Note": "[8-bit] Episode (+1 on clearing an episode, Episode 5 goes to the ending)\r\n0x00 = Episode 1\r\n0x01 = Episode 2\r\n0x02 = Episode 3\r\n0x03 = Episode 4\r\n0x04 = Episode 5"
   },
   {
     "User": "adrianusk",
