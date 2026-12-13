@@ -119,7 +119,7 @@ set.addAchievement({
 set.addAchievement({
   id: 161433,
   badge: '181466',
-  title: 'Episode 1: The Joke\'s On You',
+  title: 'Episode 1: The Joke\'s on You',
   description: 'Foil the Joker\'s plot in Gotham City and clear Episode 1',
   points: 5,
   type: 'progression',
