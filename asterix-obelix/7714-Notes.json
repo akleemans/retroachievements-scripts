@@ -1,0 +1,12 @@
+[
+  {
+    "User": "adrianusk",
+    "Address": "0x00c0d2",
+    "Note": "[8-bit] Difficulty\r\n0x00 = Easy\r\n0x01 = Medium\r\n0x02 = Hard"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00c0f1",
+    "Note": "[8-bit] Character selection\r\n0x00 = Asterix\r\n0x01 = Obelix"
+  }
+]
