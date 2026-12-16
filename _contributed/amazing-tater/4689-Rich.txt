@@ -1,20 +1,14 @@
-Lookup:Floor
-0=Floor 1
-1=Floor 2
-2=Floor 3
-3=Floor 4
-4=Floor 5
-5=Floor 6
-6=Floor 7
-7=Floor 8
-8=Floor 9
-9=Floor 10
-
-Lookup:Level
-0=Level 1
-1=Level 2
-2=Level 3
-3=Level 4
+Lookup:World
+0=Beginner Mode
+1=Mega Picnic
+2=Puzzle Forest
+*=Action Mode
 
 Display:
-Currently on 🚩 @Floor(0xhd386) [@Level(0xhd385)]
+?0xHd373=0_0xHc131=0_0xHd386<10?Puzzle Mode, Level @Number(0xHd385_v1), Floor @Number(0xHd386_v1)
+?0xHd373=0_0xHc131=1_0xHc2d8=0?Practice Mode, Level @Number(0xHd385_v1), all floors cleared
+?0xHd373=0_0xHc131=1_0xHc2d8=1?Practice Mode, Level @Number(0xHd385_v1), 1 floor to go
+?0xHd373=0_0xHc131=1?Practice Mode, Level @Number(0xHd385_v1), @Number(b0xHc2d8) floors to go
+?0xHd373=0_0xHc131=2?Practice Mode against a friend via link cable
+?0xHd373=0_0xHc131=3_0xHd385<3?@World(0xHd385), @Number(0xHd3a8)/10 floors cleared
+Playing A-Mazing Tater
