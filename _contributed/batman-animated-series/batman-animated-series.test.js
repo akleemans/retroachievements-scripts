@@ -620,8 +620,8 @@ describe('Making a Joke out of the Joker', () => {
   });
 });
 
-describe('Episode 1: The Joke\'s On You', () => {
-  const cheevo = achievement('Episode 1: The Joke\'s On You');
+describe('Episode 1: The Joke\'s on You', () => {
+  const cheevo = achievement('Episode 1: The Joke\'s on You');
 
   for (const name of ['episode1-joker', 'episode1-joker-damageless', 'hard-episode1-joker']) {
     test(`pops when Episode 2 starts in ${name}`, () => {
@@ -684,7 +684,7 @@ describe('episode1-first-batarang-pickup', () => {
 
 describe('episode1-joker-damageless', () => {
   // the Joker fight uses the Grappling Hook to reach his platform
-  const expectedPops = ['Hooked on Phonics', 'Christmas with the Joker', 'Joker\'s Favor', 'Episode 1: The Joke\'s On You'];
+  const expectedPops = ['Hooked on Phonics', 'Christmas with the Joker', 'Joker\'s Favor', 'Episode 1: The Joke\'s on You'];
 
   test('no other achievement pops', () => {
     const s = scenario('episode1-joker-damageless');
@@ -697,7 +697,7 @@ describe('episode1-joker-damageless', () => {
 
 describe('episode1-joker', () => {
   // the Joker fight uses the Grappling Hook to reach his platform
-  const expectedPops = ['Hooked on Phonics', 'Christmas with the Joker', 'Episode 1: The Joke\'s On You'];
+  const expectedPops = ['Hooked on Phonics', 'Christmas with the Joker', 'Episode 1: The Joke\'s on You'];
 
   test('no other achievement pops', () => {
     const s = scenario('episode1-joker');
@@ -961,7 +961,7 @@ describe('full-run-spliced', () => {
 });
 
 describe('hard-episode1-joker', () => {
-  const expectedPops = ['Hooked on Phonics', 'Christmas with the Joker', 'No Laughing Matter', 'Episode 1: The Joke\'s On You'];
+  const expectedPops = ['Hooked on Phonics', 'Christmas with the Joker', 'No Laughing Matter', 'Episode 1: The Joke\'s on You'];
 
   test('no other achievement pops', () => {
     const s = scenario('hard-episode1-joker');
