@@ -17,7 +17,7 @@ Sets:
 * [Last Action Hero (GB)](/last-action-hero) | 2026-11-20 | [RA](https://retroachievements.org/game/2459)
 * [Riven: The Sequel to Myst (PSX)](/riven) | 2026-11-30 | [RA](https://retroachievements.org/game/5304)
 * [The Incredible Crash Dummies](/incredible-crash-dummies) | 2026-12-11 | [RA](https://retroachievements.org/game/2462)
-* [Spirou](/spirou) | unreleased | [RA](https://retroachievements.org/game/36563)
+* [Spirou](/spirou) | 2026-12-16 | [RA](https://retroachievements.org/game/36563)
 * [Spider-Man 3: Invasion of the Spider-Slayers](/spiderman3) | unreleased | [RA](https://retroachievements.org/game/2570)
 
 ## Setup
