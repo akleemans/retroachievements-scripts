@@ -1,28 +1,23 @@
 [
   {
     "User": "adrianusk",
-    "Address": "0x00c10c",
-    "Note": "[4x2 bytes] Puzzle progress, one element per level: 0xc10c = Level 1, 0xc10e = Level 2, 0xc110 = Level 3, 0xc112 = Level 4. All four 0x83 0xff = Puzzle ending. Copied to the password data 0xd39c-0xd3a1 when a password is shown\r\n|0x00 = [8-bit] Floors 9 and 10\r\n.Bit0 = Floor 9 cleared\r\n.Bit1 = Floor 10 cleared\r\n.Bit7 = Floors 1-7 cleared\r\n|0x01 = [8-bit] Floors 1-8\r\n.Bit0 = Floor 1 cleared\r\n.Bit1 = Floor 2 cleared\r\n.Bit2 = Floor 3 cleared\r\n.Bit3 = Floor 4 cleared\r\n.Bit4 = Floor 5 cleared\r\n.Bit5 = Floor 6 cleared\r\n.Bit6 = Floor 7 cleared\r\n.Bit7 = Floor 8 cleared"
-  },
-  {
-    "User": "adrianusk",
     "Address": "0x00c131",
-    "Note": "[8-bit] Game mode\r\n0x00 = Puzzle (also at boot and in the Practice menu)\r\n0x01 = Practice\r\n0x02 = Practice, 2 players via link cable\r\n0x03 = Beginner or Action (see 0xd385)"
+    "Note": "[8-bit] Game mode\r\n0x00 = Puzzle\r\n0x01 = Practice\r\n0x02 = Practice, 2 players via link cable\r\n0x03 = Beginner or Action"
   },
   {
     "User": "adrianusk",
     "Address": "0x00c2ad",
-    "Note": "[8-bit] Characters still on the floor. A bit is cleared when the character reaches the exit, the last one stops the timer 0xc2d4 in the same frame (floor cleared). Also 0x00 while a floor is set up\r\nBit0 = Character 1\r\nBit1 = Character 2\r\nBit2 = Character 3\r\nBit3 = Character 4"
+    "Note": "[8-bit] Characters still on the floor\r\n0x00 = None left\r\nBit0 = Character 1\r\nBit1 = Character 2\r\nBit2 = Character 3\r\nBit3 = Character 4"
   },
   {
     "User": "adrianusk",
     "Address": "0x00c2ae",
-    "Note": "[8-bit] Selected character (see 0xc2ad)\r\n0x00 = Character 1\r\n0x01 = Character 2\r\n0x02 = Character 3\r\n0x03 = Character 4"
+    "Note": "[8-bit] Selected character\r\n0x00 = Character 1\r\n0x01 = Character 2\r\n0x02 = Character 3\r\n0x03 = Character 4"
   },
   {
     "User": "adrianusk",
     "Address": "0x00c2af",
-    "Note": "[4x3 bytes] Characters on the floor (see 0xc2ad). Not a floor clear on floors with more characters\r\n|0x00 = [8-bit] Column\r\n.0xff = Left the floor\r\n|0x01 = [8-bit] Row\r\n.0xff = Left the floor\r\n|0x02 = [8-bit] Direction"
+    "Note": "[4x3 bytes] Positions of Characters 1 to 4\r\n|0x00 = [8-bit] Column\r\n.0xff = Left the floor\r\n|0x01 = [8-bit] Row\r\n.0xff = Left the floor\r\n|0x02 = [Upper4] Direction\r\n.0x0 = Up\r\n.0x1 = Right\r\n.0x2 = Down\r\n.0x3 = Left"
   },
   {
     "User": "adrianusk",
@@ -32,22 +27,22 @@
   {
     "User": "adrianusk",
     "Address": "0x00c2d4",
-    "Note": "[8-bit] Timer running (see 0xc2d5). Any other value = running, also in menus and after quitting a floor\r\n0x00 = Stopped (floor cleared, Practice game over)"
+    "Note": "[8-bit] Timer state\r\n0x00 = Stopped\r\n0x01 = Running"
   },
   {
     "User": "adrianusk",
     "Address": "0x00c2d5",
-    "Note": "[3 bytes] Timer, counts up while 0xc2d4 is not 0x00 and stops at 60:00. Reset when a floor starts, in Practice mode only when a game starts. Only increases when read as 24-bit BE\r\n|0x00 = [8-bit BCD] Minutes\r\n|0x01 = [8-bit BCD] Seconds\r\n|0x02 = [8-bit] Frames, 0x00 to 0x3b"
+    "Note": "[24-bit BE] Timer: Minutes (BCD), Seconds (BCD), Frames (0x00 to 0x3b)\r\n0x003000 = 30 seconds\r\n0x010000 = 1 minute\r\n0x050000 = 5 minutes"
   },
   {
     "User": "adrianusk",
     "Address": "0x00c2d8",
-    "Note": "[8-bit BCD] Practice mode: floors left. Set from 0xd387 when a game starts, -1 per cleared floor, game over at 0"
+    "Note": "[8-bit BCD] Practice mode floors left\r\n0x00 = All floors cleared\r\n0x01 = 1 floor left"
   },
   {
     "User": "adrianusk",
     "Address": "0x00c2ef",
-    "Note": "[16-bit BE BCD] Target moves of the floor (Puzzle, Beginner and Action modes), compared with the moves 0xd38b"
+    "Note": "[16-bit BE] Target moves of the current floor"
   },
   {
     "User": "adrianusk",
@@ -57,91 +52,81 @@
   {
     "User": "adrianusk",
     "Address": "0x00d373",
-    "Note": "[8-bit] Graphics set, Bit7 is set while it is being loaded. Other values = story, password and ending screens\r\n0x00 = On a floor\r\n0x0c = Title screen\r\n0x0d = Mode select\r\n0x0e = Practice menu\r\n0x0f = Beginner and Action menus\r\n0x7f = Boot"
+    "Note": "[8-bit] Loaded graphics set\r\n0x00 = On a floor\r\n0x0c = Title screen\r\n0x0d = Mode select\r\n0x0e = Practice menu\r\n0x0f = Beginner and Action menus"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d37c",
-    "Note": "[8-bit] Menu cursor column, from left to right"
+    "Note": "[8-bit] Menu cursor column"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d37d",
-    "Note": "[8-bit] Menu cursor row, from top to bottom"
+    "Note": "[8-bit] Menu cursor row"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d384",
-    "Note": "[8-bit] Menu step, not a game mode (see 0xc131). Bit7 is set when going back to mode select\r\n0x00 = New game or password\r\n0x01 = Level select\r\n0x02 = Floor select\r\n0x03 = Start or quit\r\n0x04 = Password entry"
+    "Note": "[8-bit] Puzzle menu step\r\n0x00 = New game or password\r\n0x01 = Level select\r\n0x02 = Floor select\r\n0x03 = Start or quit\r\n0x04 = Password entry"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d385",
-    "Note": "[8-bit] Level in Puzzle and Practice modes, course in Beginner and Action modes (0xc131 = 0x03)\r\n0x00 = Level 1 or Beginner\r\n0x01 = Level 2 or Mega Picnic\r\n0x02 = Level 3 or Puzzle Forest\r\n0x03 = Level 4"
+    "Note": "[8-bit] Current level (Puzzle and Practice modes) or course (Beginner and Action modes)\r\n0x00 = Level 1 or Beginner\r\n0x01 = Level 2 or Mega Picnic\r\n0x02 = Level 3 or Puzzle Forest\r\n0x03 = Level 4"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d386",
-    "Note": "[8-bit] Floor in Puzzle mode. In Beginner, Action and Practice modes a random floor layout, not a count (see 0xd3a8 and 0xc2d8)\r\n0x00 = Floor 1\r\n0x01 = Floor 2\r\n0x02 = Floor 3\r\n0x03 = Floor 4\r\n0x04 = Floor 5\r\n0x05 = Floor 6\r\n0x06 = Floor 7\r\n0x07 = Floor 8\r\n0x08 = Floor 9\r\n0x09 = Floor 10"
+    "Note": "[8-bit] Current floor in Puzzle mode, random floor layout in the other modes\r\n0x00 = Floor 1\r\n0x01 = Floor 2\r\n0x02 = Floor 3\r\n0x03 = Floor 4\r\n0x04 = Floor 5\r\n0x05 = Floor 6\r\n0x06 = Floor 7\r\n0x07 = Floor 8\r\n0x08 = Floor 9\r\n0x09 = Floor 10"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d387",
-    "Note": "[8-bit BCD] Practice mode: floors setting from 1 to 30, default 10"
+    "Note": "[8-bit BCD] Practice mode floors setting\r\n0x01 = Min\r\n0x10 = Default\r\n0x30 = Max"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d38b",
-    "Note": "[16-bit BE BCD] Moves on the current floor, up to 9999, reset when a floor starts"
+    "Note": "[16-bit BE BCD] Moves on the current floor"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d396",
-    "Note": "[8-bit] Action mode rating from 0x00 to 0x04, starts at 0x01. +1 when a floor is cleared in fewer moves than the target 0xc2ef, -1 otherwise"
+    "Note": "[8-bit] Action mode rating\r\n0x00 = Lowest\r\n0x01 = Starting rating\r\n0x04 = Highest"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d39c",
-    "Note": "[8-bit] Password data: Level 3 floors 5-10, built from 0xc10c when a password is shown\r\nBit0 = Level 3 Floor 5 cleared\r\nBit1 = Level 3 Floor 6 cleared\r\nBit2 = Level 3 Floor 7 cleared\r\nBit3 = Level 3 Floor 8 cleared\r\nBit4 = Level 3 Floor 9 cleared\r\nBit5 = Level 3 Floor 10 cleared"
+    "Note": "[8-bit] Password data: Level 3 floors 5-10\r\nBit0 = Level 3 Floor 5 cleared\r\nBit1 = Level 3 Floor 6 cleared\r\nBit2 = Level 3 Floor 7 cleared\r\nBit3 = Level 3 Floor 8 cleared\r\nBit4 = Level 3 Floor 9 cleared\r\nBit5 = Level 3 Floor 10 cleared"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d39d",
-    "Note": "[8-bit] Password data: Level 2 floors 9-10 and Level 3 floors 1-4 (see 0xd39c)\r\nBit0 = Level 2 Floor 9 cleared\r\nBit1 = Level 2 Floor 10 cleared\r\nBit4 = Level 3 Floor 1 cleared\r\nBit5 = Level 3 Floor 2 cleared\r\nBit6 = Level 3 Floor 3 cleared\r\nBit7 = Level 3 Floor 4 cleared"
+    "Note": "[8-bit] Password data: Level 2 floors 9-10, Level 3 floors 1-4\r\nBit0 = Level 2 Floor 9 cleared\r\nBit1 = Level 2 Floor 10 cleared\r\nBit4 = Level 3 Floor 1 cleared\r\nBit5 = Level 3 Floor 2 cleared\r\nBit6 = Level 3 Floor 3 cleared\r\nBit7 = Level 3 Floor 4 cleared"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d39e",
-    "Note": "[8-bit] Password data: Level 2 floors 1-8 (see 0xd39c)\r\nBit0 = Level 2 Floor 1 cleared\r\nBit1 = Level 2 Floor 2 cleared\r\nBit2 = Level 2 Floor 3 cleared\r\nBit3 = Level 2 Floor 4 cleared\r\nBit4 = Level 2 Floor 5 cleared\r\nBit5 = Level 2 Floor 6 cleared\r\nBit6 = Level 2 Floor 7 cleared\r\nBit7 = Level 2 Floor 8 cleared"
+    "Note": "[8-bit] Password data: Level 2 floors 1-8\r\nBit0 = Level 2 Floor 1 cleared\r\nBit1 = Level 2 Floor 2 cleared\r\nBit2 = Level 2 Floor 3 cleared\r\nBit3 = Level 2 Floor 4 cleared\r\nBit4 = Level 2 Floor 5 cleared\r\nBit5 = Level 2 Floor 6 cleared\r\nBit6 = Level 2 Floor 7 cleared\r\nBit7 = Level 2 Floor 8 cleared"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d39f",
-    "Note": "[8-bit] Password data: Level 4 floors 5-10 (see 0xd39c)\r\nBit0 = Level 4 Floor 5 cleared\r\nBit1 = Level 4 Floor 6 cleared\r\nBit2 = Level 4 Floor 7 cleared\r\nBit3 = Level 4 Floor 8 cleared\r\nBit4 = Level 4 Floor 9 cleared\r\nBit5 = Level 4 Floor 10 cleared"
+    "Note": "[8-bit] Password data: Level 4 floors 5-10\r\nBit0 = Level 4 Floor 5 cleared\r\nBit1 = Level 4 Floor 6 cleared\r\nBit2 = Level 4 Floor 7 cleared\r\nBit3 = Level 4 Floor 8 cleared\r\nBit4 = Level 4 Floor 9 cleared\r\nBit5 = Level 4 Floor 10 cleared"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d3a0",
-    "Note": "[8-bit] Password data: Level 1 floors 9-10 and Level 4 floors 1-4 (see 0xd39c)\r\nBit0 = Level 1 Floor 9 cleared\r\nBit1 = Level 1 Floor 10 cleared\r\nBit4 = Level 4 Floor 1 cleared\r\nBit5 = Level 4 Floor 2 cleared\r\nBit6 = Level 4 Floor 3 cleared\r\nBit7 = Level 4 Floor 4 cleared"
+    "Note": "[8-bit] Password data: Level 1 floors 9-10, Level 4 floors 1-4\r\nBit0 = Level 1 Floor 9 cleared\r\nBit1 = Level 1 Floor 10 cleared\r\nBit4 = Level 4 Floor 1 cleared\r\nBit5 = Level 4 Floor 2 cleared\r\nBit6 = Level 4 Floor 3 cleared\r\nBit7 = Level 4 Floor 4 cleared"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d3a1",
-    "Note": "[8-bit] Password data: Level 1 floors 1-8 (see 0xd39c)\r\nBit0 = Level 1 Floor 1 cleared\r\nBit1 = Level 1 Floor 2 cleared\r\nBit2 = Level 1 Floor 3 cleared\r\nBit3 = Level 1 Floor 4 cleared\r\nBit4 = Level 1 Floor 5 cleared\r\nBit5 = Level 1 Floor 6 cleared\r\nBit6 = Level 1 Floor 7 cleared\r\nBit7 = Level 1 Floor 8 cleared"
+    "Note": "[8-bit] Password data: Level 1 floors 1-8\r\nBit0 = Level 1 Floor 1 cleared\r\nBit1 = Level 1 Floor 2 cleared\r\nBit2 = Level 1 Floor 3 cleared\r\nBit3 = Level 1 Floor 4 cleared\r\nBit4 = Level 1 Floor 5 cleared\r\nBit5 = Level 1 Floor 6 cleared\r\nBit6 = Level 1 Floor 7 cleared\r\nBit7 = Level 1 Floor 8 cleared"
   },
   {
     "User": "adrianusk",
     "Address": "0x00d3a8",
-    "Note": "[8-bit] Floors cleared in the current Beginner or Action game. Set to 0x00 when a game starts, +1 per cleared floor, the ending starts at 0x0a"
-  },
-  {
-    "User": "adrianusk",
-    "Address": "0x00d3b0",
-    "Note": "[8-bit] Password screen\r\n0xfa = Shown"
-  },
-  {
-    "User": "adrianusk",
-    "Address": "0x00d3b1",
-    "Note": "[8-bit] Puzzle mode completed screen\r\n0xbb = Shown"
+    "Note": "[8-bit] Floors cleared in the current Beginner or Action game\r\n0x04 = 4 floors cleared\r\n0x05 = 5 floors cleared\r\n0x09 = 9 floors cleared\r\n0x0a = All floors cleared"
   }
 ]
