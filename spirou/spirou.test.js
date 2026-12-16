@@ -944,15 +944,15 @@ describe('Leaderboard: High Score', () => {
     expect(value.measuredAt(s.marker('game-over-new-game') + 1)).toBe(0);
   });
 
-  test('submits on game over without points', () => {
+  test('does not submit a score of 0 on game over', () => {
     const s = scenario('1streets-game-over');
     const start = runAchievement(lbTrigger(lb, 'start'), s);
     const value = runAchievement(lbValue(lb), s);
 
     // No points were scored in this recording
     expect(start.wasEver('paused')).toBe(false);
-    expect(start.triggeredFrame).toBe(s.marker('game-over-new-game'));
     expect(value.measuredAt(s.marker('game-over-new-game'))).toBe(0);
+    expect(start.triggered).toBe(false);
   });
 
   test('submits on game over at Cyanida', () => {

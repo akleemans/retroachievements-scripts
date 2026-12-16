@@ -717,6 +717,9 @@ set.addLeaderboard({
         // A game over in the Streets also writes Next level 0xff -> 0x00, but changes the lives
         ['AndNext',     'Delta', '8bit', lives,     '=', 'Mem',   '8bit', lives],
         ...cheatPauseLock(),
+        // Don't submit a score of 0 (same Delta score as the value)
+        ...addScore('Delta'),
+        ['', 'Delta', '8bit', scoreOnes, '>', 'Value', '', 0],
       ),
       // Game over: lives 0 -> 3 and Next level 0xff -> 0x00 (a new game from the title writes 0x00 -> 0xff)
       alt1: $(
