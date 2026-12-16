@@ -1,0 +1,27 @@
+[
+  {
+    "User": "adrianusk",
+    "Address": "0x00ded6",
+    "Note": "[8-bit] Music option\r\n0x00 = On\r\n0x01 = Off"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00ded7",
+    "Note": "[8-bit] Difficulty option\r\n0x00 = Easy\r\n0x01 = Medium\r\n0x02 = Hard"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00df81",
+    "Note": "[8-bit] Language option\r\n0x00 = English\r\n0x01 = French\r\n0x02 = German"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00df87",
+    "Note": "[8-bit] Health"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00df88",
+    "Note": "[8-bit] Lives"
+  }
+]
