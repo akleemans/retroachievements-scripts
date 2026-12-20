@@ -1,0 +1,24 @@
+{
+  "name": "2-mansion-finish",
+  "description": "",
+  "game": "Tintin: Prisoners of the Sun",
+  "console": "GB",
+  "firstFrame": 32696,
+  "markers": {
+    "scenario-start": 32697,
+    "mansion-finished": 32978
+  },
+  "addresses": [
+    { "address": "0xc2ff", "size": "u8", "label": "Cheat code enabled" },
+    { "address": "0xdc95", "size": "u8", "label": "Paused" },
+    { "address": "0xdccf", "size": "u8", "label": "Key collected in museum" },
+    { "address": "0xded6", "size": "u8", "label": "Music option" },
+    { "address": "0xded7", "size": "u8", "label": "Difficulty option" },
+    { "address": "0xdee4", "size": "u8", "label": "Game started with password" },
+    { "address": "0xdf81", "size": "u8", "label": "Language option" },
+    { "address": "0xdf87", "size": "u8", "label": "Health" },
+    { "address": "0xdf88", "size": "u8", "label": "Lives" },
+    { "address": "0xffe0", "size": "u8", "label": "Object slot carried by Tintin (e.g. box)" },
+    { "address": "0xffe7", "size": "u8", "label": "Level" }
+  ]
+}

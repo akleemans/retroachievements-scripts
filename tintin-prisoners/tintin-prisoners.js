@@ -9,6 +9,8 @@ const paused = 0x00dc95;
 const LevelEnum = {
   MuseumEnd: 0x04,
   MansionStart: 0x06,
+  MansionEnd: 0x09,
+  Forest: 0x0a,
 };
 
 const progression = (fromLevel, toLevel) => {
@@ -61,6 +63,18 @@ set.addAchievement({
   conditions: {
     core: $(
       ...progression(LevelEnum.MuseumEnd, LevelEnum.MansionStart),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'Haunted Mansion',
+  description: 'Finish the Mansion',
+  points: 3,
+  type: 'progression',
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.MansionEnd, LevelEnum.Forest),
     ),
   },
 });

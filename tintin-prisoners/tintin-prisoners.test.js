@@ -39,3 +39,16 @@ describe('Museum Detective', () => {
     expect(result.triggeredFrame).toBe(s.marker('museum-finished'));
   });
 });
+
+describe('Haunted Mansion', () => {
+  const cheevo = achievement('Haunted Mansion');
+
+  test('pops when the forest loads after the mansion', () => {
+    const s = scenario('2-mansion-finish');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.triggered).toBe(true);
+    expect(result.triggeredFrame).toBe(s.marker('mansion-finished'));
+  });
+});
