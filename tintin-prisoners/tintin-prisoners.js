@@ -5,6 +5,7 @@ const set = new AchievementSet({gameId: 7884, title: 'Tintin: Prisoners of the S
 const cheatCodeUsed = 0x00c2ff;
 const level = 0x00ffe7;
 const paused = 0x00dc95;
+const health = 0x00df87;
 
 const LevelEnum = {
   MuseumEnd: 0x04,
@@ -13,13 +14,13 @@ const LevelEnum = {
   Forest: 0x0a,
 };
 
-const progression = (fromLevel, toLevel) => {
+const progression = (fromLevel, toLevel, trigger = false) => {
   return [
     // Pause on cheats used
-    ['PauseIf', 'Mem',   '8bit', cheatCodeUsed, '!=', 'Value', '', 0],
+    ['PauseIf',                'Mem',   '8bit', cheatCodeUsed, '!=', 'Value', '', 0],
     // Level transition
-    ['',        'Delta', '8bit', level,         '=',  'Value', '', fromLevel],
-    ['',        'Mem',   '8bit', level,         '=',  'Value', '', toLevel],
+    ['',                       'Delta', '8bit', level,         '=',  'Value', '', fromLevel],
+    [trigger ? 'Trigger' : '', 'Mem',   '8bit', level,         '=',  'Value', '', toLevel],
   ];
 };
 
@@ -63,6 +64,32 @@ set.addAchievement({
   conditions: {
     core: $(
       ...progression(LevelEnum.MuseumEnd, LevelEnum.MansionStart),
+    ),
+  },
+});
+
+const duckingState = 0x00dfa5;
+
+set.addAchievement({
+  title: 'No Flinching',
+  description: 'Finish the Mansion without ducking with at least 2 health remaining',
+  points: 5,
+  type: 'missable',
+  conditions: {
+    core: $(
+      // Pause on ducking
+      ['PauseIf', 'Mem', '8bit', duckingState, '!=',  'Value', '', 0, 1],
+
+      // 2 Health required
+      ['',        'Mem', '8bit', health,         '>=',  'Value', '', 2],
+
+      // Pop on end of Mansion
+      ...progression(LevelEnum.MansionEnd, LevelEnum.Forest),
+    ),
+    alt1: $(
+      ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.MansionStart],
+      ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.MansionStart],
+      ['ResetIf', 'Mem',   '8bit', health, '=',  'Value', '', 0xff],
     ),
   },
 });

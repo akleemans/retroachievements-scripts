@@ -40,6 +40,48 @@ describe('Museum Detective', () => {
   });
 });
 
+describe('No Flinching', () => {
+  const cheevo = achievement('No Flinching');
+
+  test('pops when finishing the mansion without ducking', () => {
+    const s = scenario('2-mansion-no-ducking');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.triggered).toBe(true);
+    expect(result.triggeredFrame).toBe(s.marker('mansion-finished'));
+  });
+
+  test('does not pop when finishing with 1 health', () => {
+    const s = scenario('2-mansion-no-ducking-1-health');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.stateAt(s.marker('down-to-1-health'))).toBe('active');
+    expect(result.triggered).toBe(false);
+  });
+
+  test('pauses after ducking', () => {
+    const s = scenario('2-mansion-ducking');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.stateAt(s.marker('after-ducking'))).toBe('paused');
+    expect(result.triggered).toBe(false);
+  });
+
+  test('is no longer paused after a death', () => {
+    const s = scenario('2-mansion-ducking-then-death');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.stateAt(s.marker('after-ducking'))).toBe('paused');
+    expect(result.stateAt(s.marker('death') - 1)).toBe('paused');
+    expect(result.stateAt(s.marker('respawn'))).toBe('active');
+    expect(result.triggered).toBe(false);
+  });
+});
+
 describe('Haunted Mansion', () => {
   const cheevo = achievement('Haunted Mansion');
 

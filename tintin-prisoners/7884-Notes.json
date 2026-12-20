@@ -11,6 +11,11 @@
   },
   {
     "User": "adrianusk",
+    "Address": "0x00dc9a",
+    "Note": "[32x1 bytes] 1-up collected per level flags\r\n|0x00 = [8-bit] 1-up collected\r\n.0x00 = No\r\n.0x01 = Yes"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00dccf",
     "Note": "[8-bit] Key collected in museum\r\n0x00 = No\r\n0x01 = Yes"
   },
@@ -31,6 +36,11 @@
   },
   {
     "User": "adrianusk",
+    "Address": "0x00df78",
+    "Note": "[8-bit] Invincibility timer after a hit\r\n0x00 = Player can be hurt\r\n0x01-0x77 = Can't be hurt, counts down 1 per frame"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00df81",
     "Note": "[8-bit] Language option\r\n0x00 = English\r\n0x01 = French\r\n0x02 = German"
   },
@@ -46,12 +56,22 @@
   },
   {
     "User": "adrianusk",
+    "Address": "0x00dfa5",
+    "Note": "[8-bit] Ducking state\r\n0x00 = Not ducking\r\n0x01, 0x02 = Going down\r\n0x03 = Ducked\r\n0x04 = Standing up"
+  },
+  {
+    "User": "adrianusk",
+    "Address": "0x00ffda",
+    "Note": "[8-bit] Jump state\r\n0x00 = On the ground\r\n0x10 = Jumping, going up\r\n0x20 = Jumping, coming down"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00ffe0",
     "Note": "[8-bit] Object slot carried by Tintin (e.g. box)\r\n0x00 = Slot 1\r\n0x01 = Slot 2\r\n0xff = Not carrying anything"
   },
   {
     "User": "adrianusk",
     "Address": "0x00ffe7",
-    "Note": "[8-bit] Level\r\n0x00 = Museum\r\n0x01 = Museum part 2\r\n0x02 = Museum part 3\r\n0x03 = Museum part 4\r\n0x04 = Museum - end sequence\r\n0x05 = Museum - box room\r\n0x06 = Mansion part 1\r\n0x07 = Mansion part 2\r\n0x08 = Mansion part 3\r\n0x09 = Mansion part 4\r\n0x0a = ?\r\n0x0b = Car chase\r\n0x0c = Docks\r\n0x0d = Run the Docks (harbor)\r\n0x0e = Ship?\r\n0x0f = Ship part 2\r\n0x10 = Ship with Calculus\r\n0x11 = Village\r\n0x12 = Village part 2\r\n0x13 = Village part 3\r\n0x14 = ?\r\n0x15 = Condor\r\n0x16 = Snowy mountains\r\n0x17 = Gungle\r\n0x18 = Waterfall\/cascade\r\n0x19 = Cave\r\n0x1a = Cave part 2\r\n0x1b = Cave part 3\r\n0x1c = Cave part 4\r\n0x1d = Sliding puzzle\r\n0x1e = Eclipse\r\n0x1f = Ending"
+    "Note": "[8-bit] Level\r\n0x00 = Museum - start\r\n0x01 = Museum - hallway\r\n0x02 = Museum - hallway 2\r\n0x03 = Museum - doctor midge room\r\n0x04 = Museum - end sequence\r\n0x05 = Museum - box room\r\n0x06 = Mansion - start\r\n0x07 = Mansion - room 2\r\n0x08 = Mansion - room 3\r\n0x09 = Mansion - final room\r\n0x0a = Forest\r\n0x0b = Car chase\r\n0x0c = Docks\r\n0x0d = Run the Docks (harbor)\r\n0x0e = Ship?\r\n0x0f = Ship part 2\r\n0x10 = Ship with Calculus\r\n0x11 = Village\r\n0x12 = Village part 2\r\n0x13 = Village part 3\r\n0x14 = ?\r\n0x15 = Condor\r\n0x16 = Snowy mountains\r\n0x17 = Jungle\r\n0x18 = Waterfall\/cascade\r\n0x19 = Cave\r\n0x1a = Cave part 2\r\n0x1b = Cave part 3\r\n0x1c = Cave part 4\r\n0x1d = Sliding puzzle\r\n0x1e = Eclipse\r\n0x1f = Ending"
   }
 ]
