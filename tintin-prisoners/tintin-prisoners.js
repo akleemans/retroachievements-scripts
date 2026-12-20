@@ -35,7 +35,7 @@ set.addAchievement({
     core: $(
       // Check if no cheat code used
       ['PauseIf', 'Mem',   '8bit', cheatCodeUsed,  '!=', 'Value', '',     0],
-      // Frame count if carrying box more than 5 seconds (while not paused)
+      // Frame count if carrying box more than 7 seconds (while not paused)
       ['AndNext', 'Mem',   '8bit', tintinCarrying, '!=', 'Value', '',     0xff],
       ['AndNext', 'Mem',   '8bit', paused,         '!=', 'Value', '',     0x01],
       ['PauseIf', 'Mem',   '8bit', level,          '=',  'Mem',   '8bit', level, 7 * 60],
