@@ -1,0 +1,42 @@
+[
+  {
+    "User": "Cnat",
+    "Address": "0x000004",
+    "Note": "[8-bit] Language\r\n0x00 = English\r\n0x01 = French\r\n0x02 = German\r\n0x03 = Spanish\r\n0x04 = Italian\r\n0x05 = Dutch"
+  },
+  {
+    "User": "Cnat",
+    "Address": "0x0000e0",
+    "Note": "[8-bit] Player Lives"
+  },
+  {
+    "User": "Cnat",
+    "Address": "0x0000e4",
+    "Note": "[16-bit] Player Health\r\n0x0064 = Maximum HP"
+  },
+  {
+    "User": "Cnat",
+    "Address": "0x000100",
+    "Note": "[8-bit] Player Grenades"
+  },
+  {
+    "User": "Cnat",
+    "Address": "0x00385c",
+    "Note": "[8-bit] Game State\r\n0x00 = Mission\r\n0x01 = Challenge\r\n0x02 = Password\r\n0x03 = Options"
+  },
+  {
+    "User": "Cnat",
+    "Address": "0x033bf0",
+    "Note": "[32-bit] Weapon Ammo\r\n0x7fffffff = Default\/non-damaging weapon (technically infinite ammo, not consumed)"
+  },
+  {
+    "User": "Cnat",
+    "Address": "0x033bf4",
+    "Note": "[8-bit] Equipped Weapon\r\nIndicates which weapon the player is currently using"
+  },
+  {
+    "User": "Cnat",
+    "Address": "0x033c02",
+    "Note": "[8-bit] Player Lives - Mirror"
+  }
+]
