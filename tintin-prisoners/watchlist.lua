@@ -46,4 +46,5 @@ return {
     { address = 0xffda, size = "u8", label = "Jump state" },
     { address = 0xffe0, size = "u8", label = "Object slot carried by Tintin (e.g. box)" },
     { address = 0xffe7, size = "u8", label = "Level" },
+    { address = 0xfff5, size = "u8", label = "Tintin X position during Avalanche level (0x16)" },
 }

@@ -12,6 +12,8 @@ const LevelEnum = {
   MansionStart: 0x06,
   MansionEnd: 0x09,
   Forest: 0x0a,
+  Avalanche: 0x16,
+  Jungle: 0x17,
 };
 
 const progression = (fromLevel, toLevel, trigger = false) => {
@@ -87,9 +89,11 @@ set.addAchievement({
       ...progression(LevelEnum.MansionEnd, LevelEnum.Forest),
     ),
     alt1: $(
+      // Level-entry reset
       ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.MansionStart],
       ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.MansionStart],
-      ['ResetIf', 'Mem',   '8bit', health, '=',  'Value', '', 0xff],
+      // Reset on death
+      ['ResetIf', 'Mem',   '8bit', health,  '=',  'Value', '', 0xff],
     ),
   },
 });
@@ -105,5 +109,45 @@ set.addAchievement({
     ),
   },
 });
+
+const tintinAvalanchePosition = 0x00fff5;
+
+set.addAchievement({
+  title: 'Avalanche Escape',
+  description: 'Finish the Avalanche without running on the left',
+  points: 5,
+  type: 'missable',
+  conditions: {
+    core: $(
+      // Pause if "crossing line" too far left
+      ['AndNext', 'Delta', '8bit', tintinAvalanchePosition, '>=',  'Value', '', 0x42],
+      ['PauseIf', 'Mem', '8bit', tintinAvalanchePosition, '<',  'Value', '', 0x42, 1],
+
+      // Pop on end of Avalanche
+      ...progression(LevelEnum.Avalanche, LevelEnum.Jungle, true),
+    ),
+    alt1: $(
+      // Level-entry reset
+      ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.Avalanche],
+      ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.Avalanche],
+      // Reset on death
+      ['ResetIf', 'Mem',   '8bit', health, '=', 'Value', '', 0xff],
+    ),
+  },
+});
+
+
+set.addAchievement({
+  title: 'Snowy Mountains',
+  description: 'Finish the Avalanche',
+  points: 3,
+  type: 'progression',
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.Avalanche, LevelEnum.Jungle),
+    ),
+  },
+});
+
 
 export default set;

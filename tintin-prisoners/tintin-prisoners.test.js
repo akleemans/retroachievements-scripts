@@ -94,3 +94,49 @@ describe('Haunted Mansion', () => {
     expect(result.triggeredFrame).toBe(s.marker('mansion-finished'));
   });
 });
+
+describe('Avalanche Escape', () => {
+  const cheevo = achievement('Avalanche Escape');
+
+  test('pops when the jungle loads after the avalanche', () => {
+    const s = scenario('11-avalanche-finish');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('primed');
+    expect(result.triggered).toBe(true);
+    expect(result.triggeredFrame).toBe(s.marker('avalanche-finished'));
+  });
+
+  test('pauses after running too far left', () => {
+    const s = scenario('11-avalanche-left');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('primed');
+    expect(result.stateAt(s.marker('too-far-left') - 1)).toBe('primed');
+    expect(result.stateAt(s.marker('too-far-left'))).toBe('paused');
+    expect(result.stateAt(s.marker('death') - 1)).toBe('paused');
+    expect(result.triggered).toBe(false);
+  });
+
+  test('is no longer paused after a death', () => {
+    const s = scenario('11-avalanche-left');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('death') - 1)).toBe('paused');
+    expect(result.stateAt(s.marker('respawn'))).toBe('primed');
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Snowy Mountains', () => {
+  const cheevo = achievement('Snowy Mountains');
+
+  test('pops when the jungle loads after the avalanche', () => {
+    const s = scenario('11-avalanche-finish');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.triggered).toBe(true);
+    expect(result.triggeredFrame).toBe(s.marker('avalanche-finished'));
+  });
+});
