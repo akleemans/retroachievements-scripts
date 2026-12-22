@@ -8,7 +8,7 @@ const paused = 0x00dc95;
 const health = 0x00df87;
 const maxHealth = 0x00deef;
 const difficulty = 0x00ded7;
-// const lives = 0x00df88;
+const lives = 0x00df88;
 
 const LevelEnum = {
   MuseumEnd: 0x04,
@@ -19,6 +19,11 @@ const LevelEnum = {
   Docks: 0x0c,
   RunTheDocks: 0x0d,
   DeckStart: 0x0e,
+  DeckEnd: 0x10,
+  MarketStart: 0x11,
+  MarketEnd: 0x13, // TODO check
+  Cliff: 0x14, // TODO check
+  Condor: 0x15,
   Avalanche: 0x16,
   Jungle: 0x17,
 };
@@ -267,6 +272,18 @@ set.addAchievement({
   },
 });
 
+set.addAchievement({
+  title: 'Aboard the Pachacamac',
+  description: 'Finish the Deck',
+  points: 5,
+  type: 'progression',
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.DeckEnd, LevelEnum.MarketStart),
+    ),
+  },
+});
+
 const tintinAvalanchePosition = 0x00fff5;
 
 set.addAchievement({
@@ -306,5 +323,19 @@ set.addAchievement({
   },
 });
 
+// set.addAchievement({
+//   title: 'Proper Preparation',
+//   description: 'Collect 5 lives in one session',
+//   points: 10,
+//   type: 'missable',
+//   conditions: {
+//     core: $(
+//       ...cheatProtection(),
+//       // Collect a life 5 times
+//       ['Measured', 'Delta', '8bit', lives, '>',  'Mem',   '8bit', lives, 5],
+//     ),
+//     // TODO reset on game over
+//   },
+// });
 
 export default set;

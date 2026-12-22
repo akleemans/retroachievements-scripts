@@ -347,6 +347,20 @@ describe('Run the Docks', () => {
   });
 });
 
+describe('Aboard the Pachacamac', () => {
+  const cheevo = achievement('Aboard the Pachacamac');
+
+  test('pops when the market loads after the deck', () => {
+    const s = scenario('7-deck-finish');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.stateAt(s.marker('last-room-entered'))).toBe('active');
+    expect(result.triggered).toBe(true);
+    expect(result.triggeredFrame).toBe(s.marker('deck-finished'));
+  });
+});
+
 describe('Avalanche Escape', () => {
   const cheevo = achievement('Avalanche Escape');
 
