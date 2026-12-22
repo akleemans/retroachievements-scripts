@@ -6,6 +6,7 @@ const cheatCodeUsed = 0x00c2ff;
 const level = 0x00ffe7;
 const paused = 0x00dc95;
 const health = 0x00df87;
+const difficulty = 0x00ded7;
 
 const LevelEnum = {
   MuseumEnd: 0x04,
@@ -187,6 +188,19 @@ set.addAchievement({
     ),
   },
 });
+
+set.addAchievement({
+  title: 'Chasing Calculus',
+  description: 'Finish the Museum through the Car Chase on Hard difficulty',
+  points: 10,
+  conditions: {
+    core: $(
+      ['', 'Mem', '8bit', difficulty, '=',  'Value', '', 0x02],
+      ...progression(LevelEnum.CarChase, LevelEnum.Docks),
+    ),
+  },
+});
+
 
 const tintinAvalanchePosition = 0x00fff5;
 

@@ -9,7 +9,7 @@ describe('Speedy Delivery', () => {
   const cheevo = achievement('Speedy Delivery');
 
   test('pops when fast enough', () => {
-    const s = scenario('1museum-carry-boxes-fast');
+    const s = scenario('1-museum-carry-boxes-fast');
     const result = runAchievement(cheevo, s);
 
     expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
@@ -18,7 +18,7 @@ describe('Speedy Delivery', () => {
   });
 
   test('does not pop when too slow', () => {
-    const s = scenario('1museum-carry-boxes-slow');
+    const s = scenario('1-museum-carry-boxes-slow');
     const result = runAchievement(cheevo, s);
 
     expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
@@ -30,13 +30,23 @@ describe('Museum Detective', () => {
   const cheevo = achievement('Museum Detective');
 
   test('pops when the mansion loads after the end sequence', () => {
-    const s = scenario('1a-finish-museum');
+    const s = scenario('1-museum-finish');
     const result = runAchievement(cheevo, s);
 
     expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
     expect(result.stateAt(s.marker('end-sequence-started'))).toBe('active');
     expect(result.triggered).toBe(true);
     expect(result.triggeredFrame).toBe(s.marker('museum-finished'));
+  });
+
+  test('does not pop when jumping to the mansion with the level select cheat', () => {
+    const s = scenario('1-cheat-used');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('cheat-used') - 1)).toBe('active');
+    expect(result.stateAt(s.marker('cheat-used'))).toBe('paused');
+    expect(result.stateAt(s.marker('mansion-selected'))).toBe('paused');
+    expect(result.triggered).toBe(false);
   });
 });
 
@@ -149,6 +159,16 @@ describe('Through the Forest', () => {
     expect(result.stateAt(s.marker('respawn'))).toBe('active');
     expect(result.triggered).toBe(false);
   });
+
+  test('does not pop when jumping from the forest to the car chase with the level select cheat', () => {
+    const s = scenario('1-cheat-used2');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('paused');
+    expect(result.stateAt(s.marker('forest-selected'))).toBe('paused');
+    expect(result.stateAt(s.marker('car-chase-selected'))).toBe('paused');
+    expect(result.triggered).toBe(false);
+  });
 });
 
 describe('Broken Brakes', () => {
@@ -214,6 +234,27 @@ describe('Car Chase', () => {
       expect(result.triggered).toBe(true);
       expect(result.triggeredFrame).toBe(s.marker('race-finished'));
     }
+  });
+});
+
+describe('Chasing Calculus', () => {
+  const cheevo = achievement('Chasing Calculus');
+
+  test('pops when the docks load after the race on hard', () => {
+    const s = scenario('4-hard-car-chase');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.triggered).toBe(true);
+    expect(result.triggeredFrame).toBe(s.marker('race-finished'));
+  });
+
+  test('does not pop when finishing the race on easy', () => {
+    const s = scenario('4-car-race');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('race-finished'))).toBe('active');
+    expect(result.triggered).toBe(false);
   });
 });
 

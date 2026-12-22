@@ -1,13 +1,13 @@
 {
-  "name": "1museum-carry-boxes-fast",
+  "name": "1-museum-finish",
   "description": "",
   "game": "Tintin: Prisoners of the Sun",
   "console": "GB",
-  "firstFrame": 14721,
+  "firstFrame": 25804,
   "markers": {
-    "scenario-start": 14722,
-    "box-room-entered": 14783,
-    "key-collected": 16858
+    "scenario-start": 25805,
+    "end-sequence-started": 25877,
+    "museum-finished": 26449
   },
   "addresses": [
     { "address": "0xc2ff", "size": "u8", "label": "Cheat code enabled" },
