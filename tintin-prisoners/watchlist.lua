@@ -35,6 +35,7 @@ return {
     { address = 0xdcb8, size = "u8", label = "1-up collected per level flags [+0x1e] 1-up collected" },
     { address = 0xdcb9, size = "u8", label = "1-up collected per level flags [+0x1f] 1-up collected" },
     { address = 0xdccf, size = "u8", label = "Key collected in museum" },
+    { address = 0xdcdf, size = "u8", label = "Car speed in Car chase level" },
     { address = 0xded6, size = "u8", label = "Music option" },
     { address = 0xded7, size = "u8", label = "Difficulty option" },
     { address = 0xdee4, size = "u8", label = "Game started with password" },
@@ -46,5 +47,5 @@ return {
     { address = 0xffda, size = "u8", label = "Jump state" },
     { address = 0xffe0, size = "u8", label = "Object slot carried by Tintin (e.g. box)" },
     { address = 0xffe7, size = "u8", label = "Level" },
-    { address = 0xfff5, size = "u8", label = "Tintin X position during Avalanche level (0x16)" },
+    { address = 0xfff5, size = "u8", label = "Tintin horizontal position in Avalanche level" },
 }

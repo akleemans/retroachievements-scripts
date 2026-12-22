@@ -12,6 +12,8 @@ const LevelEnum = {
   MansionStart: 0x06,
   MansionEnd: 0x09,
   Forest: 0x0a,
+  CarChase: 0x0b,
+  Docks: 0x0c,
   Avalanche: 0x16,
   Jungle: 0x17,
 };
@@ -75,7 +77,7 @@ const duckingState = 0x00dfa5;
 set.addAchievement({
   title: 'No Flinching',
   description: 'Finish the Mansion without ducking with at least 2 health remaining',
-  points: 5,
+  points: 10,
   type: 'missable',
   conditions: {
     core: $(
@@ -106,6 +108,82 @@ set.addAchievement({
   conditions: {
     core: $(
       ...progression(LevelEnum.MansionEnd, LevelEnum.Forest),
+    ),
+  },
+});
+
+
+set.addAchievement({
+  title: 'Bullet Dodger',
+  description: 'Finish the Forest without taking damage',
+  points: 5,
+  type: 'missable',
+  conditions: {
+    core: $(
+      // PauseLock if damage taken (without refill after death)
+      ['AndNext', 'Delta', '8bit', health,  '!=', 'Value', '', 0xff],
+      ['PauseIf', 'Delta', '8bit', health,  '>', 'Mem', '8bit', health, 1],
+      ...progression(LevelEnum.Forest, LevelEnum.CarChase, true),
+    ),
+    alt1: $(
+      // Level-entry reset
+      ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.Forest],
+      ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.Forest],
+      // Reset on death
+      ['ResetIf', 'Mem',   '8bit', health, '=', 'Value', '', 0xff],
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'Through the Forest',
+  description: 'Finish the Forest',
+  points: 3,
+  type: 'progression',
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.Forest, LevelEnum.CarChase),
+    ),
+  },
+});
+
+const carChaseSpeed = 0x00dcdf;
+
+set.addAchievement({
+  title: 'Broken Brakes',
+  description: 'After reaching 100 kmh, don\'t go below that until the finish of the race',
+  points: 10,
+  type: 'missable',
+  conditions: {
+    core: $(
+      // PauseLock if speed from 100 or more down below 100
+      ['AndNext', 'Delta', '8bit', carChaseSpeed,  '>=', 'Value', '', 100],
+      ['PauseIf', 'Mem', '8bit', carChaseSpeed,  '<', 'Value', '', 100, 1],
+
+      // Additional check: 100 must be reached at least once
+      ['', 'Mem', '8bit', carChaseSpeed,  '>=', 'Value', '', 100, 1],
+
+      ...progression(LevelEnum.CarChase, LevelEnum.Docks, true),
+    ),
+    alt1: $(
+      // Level-entry reset
+      ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.CarChase],
+      ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.CarChase],
+      // Reset on death
+      ['ResetIf', 'Mem',   '8bit', health, '=', 'Value', '', 0xff],
+    ),
+  },
+});
+
+
+set.addAchievement({
+  title: 'Car Chase',
+  description: 'Finish the Car race',
+  points: 3,
+  type: 'progression',
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.CarChase, LevelEnum.Docks),
     ),
   },
 });
