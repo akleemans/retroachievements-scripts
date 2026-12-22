@@ -41,6 +41,11 @@
   },
   {
     "User": "adrianusk",
+    "Address": "0x00deef",
+    "Note": "[8-bit] Maximum health\r\n0x03 = On Hard\r\n0x04 = On Easy and Medium"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00df78",
     "Note": "[8-bit] Invincibility timer after a hit\r\n0x00 = Player can be hurt\r\n0x01-0x77 = Can't be hurt, counts down 1 per frame"
   },

@@ -39,6 +39,7 @@ return {
     { address = 0xded6, size = "u8", label = "Music option" },
     { address = 0xded7, size = "u8", label = "Difficulty option" },
     { address = 0xdee4, size = "u8", label = "Game started with password" },
+    { address = 0xdeef, size = "u8", label = "Maximum health" },
     { address = 0xdf78, size = "u8", label = "Invincibility timer after a hit" },
     { address = 0xdf81, size = "u8", label = "Language option" },
     { address = 0xdf87, size = "u8", label = "Health" },

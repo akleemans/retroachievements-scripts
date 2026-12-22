@@ -6,7 +6,9 @@ const cheatCodeUsed = 0x00c2ff;
 const level = 0x00ffe7;
 const paused = 0x00dc95;
 const health = 0x00df87;
+const maxHealth = 0x00deef;
 const difficulty = 0x00ded7;
+// const lives = 0x00df88;
 
 const LevelEnum = {
   MuseumEnd: 0x04,
@@ -15,17 +17,22 @@ const LevelEnum = {
   Forest: 0x0a,
   CarChase: 0x0b,
   Docks: 0x0c,
+  RunTheDocks: 0x0d,
+  DeckStart: 0x0e,
   Avalanche: 0x16,
   Jungle: 0x17,
 };
 
+const cheatProtection = () => {
+  return [['PauseIf', 'Mem', '8bit', cheatCodeUsed, '!=', 'Value', '', 0]];
+};
+
 const progression = (fromLevel, toLevel, trigger = false) => {
   return [
-    // Pause on cheats used
-    ['PauseIf',                'Mem',   '8bit', cheatCodeUsed, '!=', 'Value', '', 0],
+    ...cheatProtection(),
     // Level transition
-    ['',                       'Delta', '8bit', level,         '=',  'Value', '', fromLevel],
-    [trigger ? 'Trigger' : '', 'Mem',   '8bit', level,         '=',  'Value', '', toLevel],
+    ['',                       'Delta', '8bit', level, '=', 'Value', '', fromLevel],
+    [trigger ? 'Trigger' : '', 'Mem',   '8bit', level, '=', 'Value', '', toLevel],
   ];
 };
 
@@ -96,7 +103,7 @@ set.addAchievement({
       ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.MansionStart],
       ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.MansionStart],
       // Reset on death
-      ['ResetIf', 'Mem',   '8bit', health,  '=',  'Value', '', 0xff],
+      ['ResetIf', 'Mem',   '8bit', health, '=',  'Value', '', 0xff],
     ),
   },
 });
@@ -122,8 +129,8 @@ set.addAchievement({
   conditions: {
     core: $(
       // PauseLock if damage taken (without refill after death)
-      ['AndNext', 'Delta', '8bit', health,  '!=', 'Value', '', 0xff],
-      ['PauseIf', 'Delta', '8bit', health,  '>', 'Mem', '8bit', health, 1],
+      ['AndNext', 'Delta', '8bit', health, '!=', 'Value', '',     0xff],
+      ['PauseIf', 'Delta', '8bit', health, '>',  'Mem',   '8bit', health, 1],
       ...progression(LevelEnum.Forest, LevelEnum.CarChase, true),
     ),
     alt1: $(
@@ -131,7 +138,7 @@ set.addAchievement({
       ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.Forest],
       ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.Forest],
       // Reset on death
-      ['ResetIf', 'Mem',   '8bit', health, '=', 'Value', '', 0xff],
+      ['ResetIf', 'Mem',   '8bit', health, '=',  'Value', '', 0xff],
     ),
   },
 });
@@ -158,8 +165,8 @@ set.addAchievement({
   conditions: {
     core: $(
       // PauseLock if speed from 100 or more down below 100
-      ['AndNext', 'Delta', '8bit', carChaseSpeed,  '>=', 'Value', '', 100],
-      ['PauseIf', 'Mem', '8bit', carChaseSpeed,  '<', 'Value', '', 100, 1],
+      ['AndNext', 'Delta', '8bit', carChaseSpeed, '>=', 'Value', '', 100],
+      ['PauseIf', 'Mem',   '8bit', carChaseSpeed, '<',  'Value', '', 100, 1],
 
       // Additional check: 100 must be reached at least once
       ['', 'Mem', '8bit', carChaseSpeed,  '>=', 'Value', '', 100, 1],
@@ -171,7 +178,7 @@ set.addAchievement({
       ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.CarChase],
       ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.CarChase],
       // Reset on death
-      ['ResetIf', 'Mem',   '8bit', health, '=', 'Value', '', 0xff],
+      ['ResetIf', 'Mem',   '8bit', health, '=',  'Value', '', 0xff],
     ),
   },
 });
@@ -195,12 +202,70 @@ set.addAchievement({
   points: 10,
   conditions: {
     core: $(
+      // Hard difficulty
       ['', 'Mem', '8bit', difficulty, '=',  'Value', '', 0x02],
       ...progression(LevelEnum.CarChase, LevelEnum.Docks),
     ),
   },
 });
 
+set.addAchievement({
+  title: 'Healthy Breeze',
+  description: 'Finish the Docks with full health',
+  points: 5,
+  type: 'missable',
+  conditions: {
+    core: $(
+      // Finish with max. health (4 on easy/medium, 3 on hard difficulty)
+      ['', 'Mem', '8bit', health, '=',  'Mem', '8bit', maxHealth],
+      ...progression(LevelEnum.Docks, LevelEnum.RunTheDocks, true),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'Dockyard',
+  description: 'Finish the Docks',
+  points: 5,
+  type: 'progression',
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.Docks, LevelEnum.RunTheDocks),
+    ),
+  },
+});
+
+const lifeCollectedRunTheDocks = 0x00dca7;
+
+set.addAchievement({
+  title: 'Between Boxes',
+  description: 'Get the 1-up in Run the Docks',
+  points: 5,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ...cheatProtection(),
+      // Level must be Run the Docks
+      ['', 'Mem',   '8bit', level,         '=',  'Value', '', LevelEnum.RunTheDocks],
+
+      // Pop on life collection
+      ['', 'Delta', '8bit', lifeCollectedRunTheDocks, '=', 'Value', '', 0],
+      ['', 'Mem',   '8bit', lifeCollectedRunTheDocks, '=', 'Value', '', 1],
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'Run the Docks',
+  description: 'Finish Run the Docks',
+  points: 5,
+  type: 'progression',
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.RunTheDocks, LevelEnum.DeckStart),
+    ),
+  },
+});
 
 const tintinAvalanchePosition = 0x00fff5;
 
@@ -212,8 +277,8 @@ set.addAchievement({
   conditions: {
     core: $(
       // Pause if "crossing line" too far left
-      ['AndNext', 'Delta', '8bit', tintinAvalanchePosition, '>=',  'Value', '', 0x42],
-      ['PauseIf', 'Mem', '8bit', tintinAvalanchePosition, '<',  'Value', '', 0x42, 1],
+      ['AndNext', 'Delta', '8bit', tintinAvalanchePosition, '>=', 'Value', '', 0x42],
+      ['PauseIf', 'Mem',   '8bit', tintinAvalanchePosition, '<',  'Value', '', 0x42, 1],
 
       // Pop on end of Avalanche
       ...progression(LevelEnum.Avalanche, LevelEnum.Jungle, true),
@@ -223,7 +288,7 @@ set.addAchievement({
       ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.Avalanche],
       ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.Avalanche],
       // Reset on death
-      ['ResetIf', 'Mem',   '8bit', health, '=', 'Value', '', 0xff],
+      ['ResetIf', 'Mem',   '8bit', health, '=',  'Value', '', 0xff],
     ),
   },
 });

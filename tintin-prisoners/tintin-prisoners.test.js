@@ -258,6 +258,95 @@ describe('Chasing Calculus', () => {
   });
 });
 
+describe('Healthy Breeze', () => {
+  const cheevo = achievement('Healthy Breeze');
+
+  test('pops when finishing the docks with full health', () => {
+    const s = scenario('5-docks-full-health');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('primed');
+    expect(result.triggered).toBe(true);
+    expect(result.triggeredFrame).toBe(s.marker('docks-finished'));
+  });
+
+  // 5-docks has no max health (0xdeef) recorded, so it reads as 0 here
+  test('does not pop when finishing the docks with 1 health', () => {
+    const s = scenario('5-docks');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.stateAt(s.marker('docks-finished'))).toBe('active');
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Dockyard', () => {
+  const cheevo = achievement('Dockyard');
+
+  test('pops when finishing the docks, with any health', () => {
+    for (const name of ['5-docks', '5-docks-full-health']) {
+      const s = scenario(name);
+      const result = runAchievement(cheevo, s);
+
+      expect(result.stateAt(s.marker('scenario-start')), name).toBe('active');
+      expect(result.triggered, name).toBe(true);
+      expect(result.triggeredFrame, name).toBe(s.marker('docks-finished'));
+    }
+  });
+});
+
+describe('Between Boxes', () => {
+  const cheevo = achievement('Between Boxes');
+
+  test('pops when collecting the 1-up', () => {
+    const s = scenario('6-life-pickup');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.triggered).toBe(true);
+    expect(result.triggeredFrame).toBe(s.marker('life-collected'));
+  });
+
+  test('does not pop when finishing the level', () => {
+    const s = scenario('6-run-the-docks-finish');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.triggered).toBe(false);
+  });
+
+  test('does not pop on a game over', () => {
+    const s = scenario('6-run-the-docks-game-over');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.stateAt(s.marker('game-over'))).toBe('active');
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Run the Docks', () => {
+  const cheevo = achievement('Run the Docks');
+
+  test('pops when the next level loads after Run the Docks', () => {
+    const s = scenario('6-run-the-docks-finish');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.triggered).toBe(true);
+    expect(result.triggeredFrame).toBe(s.marker('run-the-docks-finished'));
+  });
+
+  test('does not pop on a death', () => {
+    const s = scenario('6-life-pickup');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('death'))).toBe('active');
+    expect(result.triggered).toBe(false);
+  });
+});
+
 describe('Avalanche Escape', () => {
   const cheevo = achievement('Avalanche Escape');
 
