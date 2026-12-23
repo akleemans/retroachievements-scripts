@@ -374,6 +374,60 @@ describe('Unexpected Help', () => {
   });
 });
 
+describe('Clever Logistics', () => {
+  const cheevo = achievement('Clever Logistics');
+
+  test('pops when finishing the cliff after carrying 1 stone', () => {
+    const s = scenario('9-cliff-1stone-carried');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('primed');
+    expect(result.stateAt(s.marker('first-stone-picked-up'))).toBe('primed');
+    expect(result.triggered).toBe(true);
+    expect(result.triggeredFrame).toBe(s.marker('cliff-finished'));
+  });
+
+  test('pauses when picking up a second stone', () => {
+    const s = scenario('9-cliff-2stones-carried');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('primed');
+    expect(result.stateAt(s.marker('first-stone-picked-up'))).toBe('primed');
+    expect(result.stateAt(s.marker('second-stone-picked-up') - 1)).toBe('primed');
+    expect(result.stateAt(s.marker('second-stone-picked-up'))).toBe('paused');
+    expect(result.stateAt(s.lastFrame)).toBe('paused');
+    expect(result.triggered).toBe(false);
+  });
+
+  // Health never reaches 0xff on the fall, only the lives go down
+  test('does not count stones carried before a death', () => {
+    const s = scenario('9-cliff-1stone-death-1stone');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('primed');
+    expect(result.stateAt(s.marker('first-stone-picked-up'))).toBe('primed');
+    expect(result.stateAt(s.marker('fall-death') + 1)).toBe('primed');
+    expect(result.stateAt(s.marker('second-stone-picked-up'))).toBe('primed');
+    expect(result.stateAt(s.marker('health-death') + 1)).toBe('primed');
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Cliff Climber', () => {
+  const cheevo = achievement('Cliff Climber');
+
+  test('pops when the condor loads after the cliff', () => {
+    for (const name of ['9-cliff-finish', '9-cliff-1stone-carried']) {
+      const s = scenario(name);
+      const result = runAchievement(cheevo, s);
+
+      expect(result.stateAt(s.marker('scenario-start')), name).toBe('active');
+      expect(result.triggered, name).toBe(true);
+      expect(result.triggeredFrame, name).toBe(s.marker('cliff-finished'));
+    }
+  });
+});
+
 describe('Avalanche Escape', () => {
   const cheevo = achievement('Avalanche Escape');
 

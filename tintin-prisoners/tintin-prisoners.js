@@ -108,7 +108,7 @@ set.addAchievement({
       ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.MansionStart],
       ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.MansionStart],
       // Reset on death
-      ['ResetIf', 'Mem',   '8bit', health, '=',  'Value', '', 0xff],
+      ['ResetIf', 'Delta', '8bit', lives, '>', 'Mem', '8bit', lives],
     ),
   },
 });
@@ -143,7 +143,7 @@ set.addAchievement({
       ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.Forest],
       ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.Forest],
       // Reset on death
-      ['ResetIf', 'Mem',   '8bit', health, '=',  'Value', '', 0xff],
+      ['ResetIf', 'Delta', '8bit', lives, '>', 'Mem', '8bit', lives],
     ),
   },
 });
@@ -183,7 +183,7 @@ set.addAchievement({
       ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.CarChase],
       ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.CarChase],
       // Reset on death
-      ['ResetIf', 'Mem',   '8bit', health, '=',  'Value', '', 0xff],
+      ['ResetIf', 'Delta', '8bit', lives, '>', 'Mem', '8bit', lives],
     ),
   },
 });
@@ -296,6 +296,44 @@ set.addAchievement({
   },
 });
 
+
+set.addAchievement({
+  title: 'Clever Logistics',
+  description: 'Finish the Cliff by only carrying 1 stone',
+  points: 5,
+  type: 'missable',
+  conditions: {
+    core: $(
+      // PauseLock if carried boxes more than once
+      ['AndNext', 'Delta',   '8bit', tintinCarrying, '=', 'Value', '',     0xff],
+      ['PauseIf', 'Mem',   '8bit', tintinCarrying, '!=', 'Value', '',     0xff, 2],
+
+      // Pop on end of Cliff level
+      ...progression(LevelEnum.Cliff, LevelEnum.Condor, true),
+    ),
+    alt1: $(
+      // Level-entry reset
+      ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.Cliff],
+      ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.Cliff],
+      // Reset on death
+      ['ResetIf', 'Delta', '8bit', lives, '>', 'Mem', '8bit', lives],
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'Cliff Climber',
+  description: 'Finish the Cliff',
+  points: 5,
+  type: 'progression',
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.Cliff, LevelEnum.Condor),
+    ),
+  },
+});
+
+
 const tintinAvalanchePosition = 0x00fff5;
 
 set.addAchievement({
@@ -317,7 +355,7 @@ set.addAchievement({
       ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.Avalanche],
       ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.Avalanche],
       // Reset on death
-      ['ResetIf', 'Mem',   '8bit', health, '=',  'Value', '', 0xff],
+      ['ResetIf', 'Delta', '8bit', lives, '>', 'Mem', '8bit', lives],
     ),
   },
 });
