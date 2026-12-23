@@ -361,6 +361,19 @@ describe('Aboard the Pachacamac', () => {
   });
 });
 
+describe('Unexpected Help', () => {
+  const cheevo = achievement('Unexpected Help');
+
+  test('pops when the cliff loads after the market', () => {
+    const s = scenario('8-market-finish');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.triggered).toBe(true);
+    expect(result.triggeredFrame).toBe(s.marker('market-finished'));
+  });
+});
+
 describe('Avalanche Escape', () => {
   const cheevo = achievement('Avalanche Escape');
 

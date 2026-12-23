@@ -21,8 +21,8 @@ const LevelEnum = {
   DeckStart: 0x0e,
   DeckEnd: 0x10,
   MarketStart: 0x11,
-  MarketEnd: 0x13, // TODO check
-  Cliff: 0x14, // TODO check
+  MarketEnd: 0x13,
+  Cliff: 0x14,
   Condor: 0x15,
   Avalanche: 0x16,
   Jungle: 0x17,
@@ -280,6 +280,18 @@ set.addAchievement({
   conditions: {
     core: $(
       ...progression(LevelEnum.DeckEnd, LevelEnum.MarketStart),
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'Unexpected Help',
+  description: 'Finish the Market',
+  points: 5,
+  type: 'progression',
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.MarketEnd, LevelEnum.Cliff),
     ),
   },
 });
