@@ -35,6 +35,7 @@ return {
     { address = 0xdcb8, size = "u8", label = "1-up collected per level flags [+0x1e] 1-up collected" },
     { address = 0xdcb9, size = "u8", label = "1-up collected per level flags [+0x1f] 1-up collected" },
     { address = 0xdccf, size = "u8", label = "Key collected in museum" },
+    { address = 0xdcd0, size = "u8", label = "Timer in Condor level" },
     { address = 0xdcdf, size = "u8", label = "Car speed in Car chase level" },
     { address = 0xded6, size = "u8", label = "Music option" },
     { address = 0xded7, size = "u8", label = "Difficulty option" },

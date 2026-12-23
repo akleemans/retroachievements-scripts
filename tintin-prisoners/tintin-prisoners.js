@@ -333,6 +333,54 @@ set.addAchievement({
   },
 });
 
+const condorTime = 0x00dcd0;
+
+set.addAchievement({
+  title: 'Shortest Flight Path',
+  description: 'Finish the Condor level by only collecting a single clock',
+  points: 5,
+  type: 'missable',
+  conditions: {
+    core: $(
+      // PauseLock on second clock - timer goes up on start of level and 1 pickup is okay, so pause at 3
+      ['PauseIf', 'Delta',   '8bit', condorTime, '<', 'Mem', '8bit', condorTime, 3],
+      ...progression(LevelEnum.Condor, LevelEnum.Avalanche, true),
+    ),
+    alt1: $(
+      // Level-entry reset
+      ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.Condor],
+      ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.Condor],
+      // Reset on death
+      ['ResetIf', 'Delta', '8bit', lives, '>', 'Mem', '8bit', lives],
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'El Cóndor Pasa',
+  description: 'Finish the Condor level',
+  points: 5,
+  type: 'progression',
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.Condor, LevelEnum.Avalanche),
+    ),
+  },
+});
+
+
+set.addAchievement({
+  title: 'No Peak Too Steep',
+  description: 'Finish the Docks through the Condor on hard difficulty',
+  points: 10,
+  conditions: {
+    core: $(
+      // Hard difficulty
+      ['', 'Mem', '8bit', difficulty, '=',  'Value', '', 0x02],
+      ...progression(LevelEnum.Condor, LevelEnum.Avalanche),
+    ),
+  },
+});
 
 const tintinAvalanchePosition = 0x00fff5;
 

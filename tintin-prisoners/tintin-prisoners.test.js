@@ -428,6 +428,80 @@ describe('Cliff Climber', () => {
   });
 });
 
+describe('Shortest Flight Path', () => {
+  const cheevo = achievement('Shortest Flight Path');
+
+  test('pops when finishing the condor with 1 clock', () => {
+    const s = scenario('10-condor-one-clock');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.stateAt(s.marker('timer-started'))).toBe('primed');
+    expect(result.stateAt(s.marker('first-clock-collected'))).toBe('primed');
+    expect(result.triggered).toBe(true);
+    expect(result.triggeredFrame).toBe(s.marker('condor-finished'));
+  });
+
+  test('pauses when collecting the second clock', () => {
+    const s = scenario('10-condor-two-clocks');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.stateAt(s.marker('first-clock-collected'))).toBe('primed');
+    expect(result.stateAt(s.marker('second-clock-collected') - 1)).toBe('primed');
+    expect(result.stateAt(s.marker('second-clock-collected'))).toBe('paused');
+    expect(result.stateAt(s.marker('condor-finished'))).toBe('paused');
+    expect(result.triggered).toBe(false);
+  });
+
+  test('does not count clocks collected before a death', () => {
+    const s = scenario('10-condor-clock-death-clock');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('first-clock-collected'))).toBe('primed');
+    expect(result.stateAt(s.marker('timer-restarted'))).toBe('primed');
+    expect(result.stateAt(s.marker('clock-collected-again'))).toBe('primed');
+    expect(result.stateAt(s.lastFrame)).toBe('primed');
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('El Cóndor Pasa', () => {
+  const cheevo = achievement('El Cóndor Pasa');
+
+  test('pops when the avalanche loads after the condor, on any difficulty', () => {
+    for (const name of ['10-condor', '10-condor-hard', '10-condor-one-clock', '10-condor-two-clocks']) {
+      const s = scenario(name);
+      const result = runAchievement(cheevo, s);
+
+      expect(result.stateAt(s.marker('scenario-start')), name).toBe('active');
+      expect(result.triggered, name).toBe(true);
+      expect(result.triggeredFrame, name).toBe(s.marker('condor-finished'));
+    }
+  });
+});
+
+describe('No Peak Too Steep', () => {
+  const cheevo = achievement('No Peak Too Steep');
+
+  test('pops when the avalanche loads after the condor on hard', () => {
+    const s = scenario('10-condor-hard');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.triggered).toBe(true);
+    expect(result.triggeredFrame).toBe(s.marker('condor-finished'));
+  });
+
+  test('does not pop when finishing the condor on easy', () => {
+    const s = scenario('10-condor');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.stateAt(s.marker('condor-finished'))).toBe('active');
+    expect(result.triggered).toBe(false);
+  });
+});
+
 describe('Avalanche Escape', () => {
   const cheevo = achievement('Avalanche Escape');
 
