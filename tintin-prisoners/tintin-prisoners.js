@@ -26,6 +26,12 @@ const LevelEnum = {
   Condor: 0x15,
   Avalanche: 0x16,
   Jungle: 0x17,
+  Waterfall: 0x18,
+  CaveStart: 0x19,
+  CaveEnd: 0x1c,
+  SlidingPuzzle: 0x1d,
+  Eclipse: 0x1e,
+  Ending: 0x1f,
 };
 
 const cheatProtection = () => {
@@ -105,10 +111,10 @@ set.addAchievement({
     ),
     alt1: $(
       // Level-entry reset
-      ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.MansionStart],
-      ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.MansionStart],
+      ['AndNext', 'Delta', '8bit', level, '!=', 'Value', '',     LevelEnum.MansionStart],
+      ['ResetIf', 'Mem',   '8bit', level, '=',  'Value', '',     LevelEnum.MansionStart],
       // Reset on death
-      ['ResetIf', 'Delta', '8bit', lives, '>', 'Mem', '8bit', lives],
+      ['ResetIf', 'Delta', '8bit', lives, '>',  'Mem',   '8bit', lives],
     ),
   },
 });
@@ -140,10 +146,10 @@ set.addAchievement({
     ),
     alt1: $(
       // Level-entry reset
-      ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.Forest],
-      ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.Forest],
+      ['AndNext', 'Delta', '8bit', level, '!=', 'Value', '',     LevelEnum.Forest],
+      ['ResetIf', 'Mem',   '8bit', level, '=',  'Value', '',     LevelEnum.Forest],
       // Reset on death
-      ['ResetIf', 'Delta', '8bit', lives, '>', 'Mem', '8bit', lives],
+      ['ResetIf', 'Delta', '8bit', lives, '>',  'Mem',   '8bit', lives],
     ),
   },
 });
@@ -180,10 +186,10 @@ set.addAchievement({
     ),
     alt1: $(
       // Level-entry reset
-      ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.CarChase],
-      ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.CarChase],
+      ['AndNext', 'Delta', '8bit', level, '!=', 'Value', '',     LevelEnum.CarChase],
+      ['ResetIf', 'Mem',   '8bit', level, '=',  'Value', '',     LevelEnum.CarChase],
       // Reset on death
-      ['ResetIf', 'Delta', '8bit', lives, '>', 'Mem', '8bit', lives],
+      ['ResetIf', 'Delta', '8bit', lives, '>',  'Mem',   '8bit', lives],
     ),
   },
 });
@@ -305,18 +311,18 @@ set.addAchievement({
   conditions: {
     core: $(
       // PauseLock if carried boxes more than once
-      ['AndNext', 'Delta',   '8bit', tintinCarrying, '=', 'Value', '',     0xff],
-      ['PauseIf', 'Mem',   '8bit', tintinCarrying, '!=', 'Value', '',     0xff, 2],
+      ['AndNext', 'Delta', '8bit', tintinCarrying, '=',  'Value', '', 0xff],
+      ['PauseIf', 'Mem',   '8bit', tintinCarrying, '!=', 'Value', '', 0xff, 2],
 
       // Pop on end of Cliff level
       ...progression(LevelEnum.Cliff, LevelEnum.Condor, true),
     ),
     alt1: $(
       // Level-entry reset
-      ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.Cliff],
-      ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.Cliff],
+      ['AndNext', 'Delta', '8bit', level, '!=', 'Value', '',     LevelEnum.Cliff],
+      ['ResetIf', 'Mem',   '8bit', level, '=',  'Value', '',     LevelEnum.Cliff],
       // Reset on death
-      ['ResetIf', 'Delta', '8bit', lives, '>', 'Mem', '8bit', lives],
+      ['ResetIf', 'Delta', '8bit', lives, '>',  'Mem',   '8bit', lives],
     ),
   },
 });
@@ -348,10 +354,10 @@ set.addAchievement({
     ),
     alt1: $(
       // Level-entry reset
-      ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.Condor],
-      ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.Condor],
+      ['AndNext', 'Delta', '8bit', level, '!=', 'Value', '',     LevelEnum.Condor],
+      ['ResetIf', 'Mem',   '8bit', level, '=',  'Value', '',     LevelEnum.Condor],
       // Reset on death
-      ['ResetIf', 'Delta', '8bit', lives, '>', 'Mem', '8bit', lives],
+      ['ResetIf', 'Delta', '8bit', lives, '>',  'Mem',   '8bit', lives],
     ),
   },
 });
@@ -400,10 +406,10 @@ set.addAchievement({
     ),
     alt1: $(
       // Level-entry reset
-      ['AndNext', 'Delta', '8bit', level,  '!=', 'Value', '', LevelEnum.Avalanche],
-      ['ResetIf', 'Mem',   '8bit', level,  '=',  'Value', '', LevelEnum.Avalanche],
+      ['AndNext', 'Delta', '8bit', level, '!=', 'Value', '',     LevelEnum.Avalanche],
+      ['ResetIf', 'Mem',   '8bit', level, '=',  'Value', '',     LevelEnum.Avalanche],
       // Reset on death
-      ['ResetIf', 'Delta', '8bit', lives, '>', 'Mem', '8bit', lives],
+      ['ResetIf', 'Delta', '8bit', lives, '>',  'Mem',   '8bit', lives],
     ),
   },
 });
@@ -412,11 +418,59 @@ set.addAchievement({
 set.addAchievement({
   title: 'Snowy Mountains',
   description: 'Finish the Avalanche',
-  points: 3,
+  points: 5,
   type: 'progression',
   conditions: {
     core: $(
       ...progression(LevelEnum.Avalanche, LevelEnum.Jungle),
+    ),
+  },
+});
+
+const objectTable = 0x00dd42;
+
+const crocodileHits = () => [...Array(8).keys()].flatMap((i) => {
+  const slot = objectTable + (i * 0x10);
+  return [
+    // Type 0x12/0x13: state 3 reached before the timer ran out
+    ['OrNext',  'Delta', '8bit', slot + 9,  '<',  'Value', '', 2],
+    ['AndNext', 'Delta', '8bit', slot + 10, '!=', 'Value', '', 1],
+    ['AndNext', 'Delta', '8bit', slot + 9,  '<',  'Value', '', 3],
+    ['AndNext', 'Mem',   '8bit', slot + 8,  '>=', 'Value', '', 0x12],
+    ['AndNext', 'Mem',   '8bit', slot + 8,  '<=', 'Value', '', 0x13],
+    ['AddHits', 'Mem',   '8bit', slot + 9,  '=',  'Value', '', 3],
+    // Type 0x14: state 2 only happens on a hit
+    ['AndNext', 'Delta', '8bit', slot + 9,  '<',  'Value', '', 2],
+    ['AndNext', 'Mem',   '8bit', slot + 8,  '=',  'Value', '', 0x14],
+    ['AddHits', 'Mem',   '8bit', slot + 9,  '=',  'Value', '', 2],
+  ];
+});
+
+set.addAchievement({
+  title: 'Off With You!',
+  description: 'Hit 19 crocodiles in the Jungle',
+  points: 10,
+  type: 'missable',
+  conditions: {
+    core: $(
+      ...cheatProtection(),
+      ['ResetIf',    'Delta', '8bit', lives, '>',  'Mem',   '8bit', lives],
+      ['ResetIf',    'Mem',   '8bit', level, '!=', 'Value', '',     LevelEnum.Jungle],
+      ['MeasuredIf', 'Mem',   '8bit', level, '=',  'Value', '',     LevelEnum.Jungle],
+      ...crocodileHits(),
+      ['Measured',   'Value', '', 0, '=', 'Value', '', 1, 19],
+    ),
+  },
+});
+
+set.addAchievement({
+  title: 'Paddling Through the Water',
+  description: 'Finish the Jungle',
+  points: 5,
+  type: 'progression',
+  conditions: {
+    core: $(
+      ...progression(LevelEnum.Jungle, LevelEnum.Waterfall),
     ),
   },
 });

@@ -547,3 +547,54 @@ describe('Snowy Mountains', () => {
     expect(result.triggeredFrame).toBe(s.marker('avalanche-finished'));
   });
 });
+
+describe('Off With You!', () => {
+  const cheevo = achievement('Off With You!');
+
+  test('pops on the nineteenth crocodile hit', () => {
+    const s = scenario('12-jungle-crocodiles2');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.measuredTarget).toBe(19);
+    expect(result.stateAt(s.marker('scenario-start'))).toBe('active');
+    expect(result.measuredAt(s.marker('first-crocodile-hit') - 1)).toBe(0);
+    expect(result.measuredAt(s.marker('first-crocodile-hit'))).toBe(1);
+    expect(result.triggered).toBe(true);
+    expect(result.triggeredFrame).toBe(s.marker('nineteenth-crocodile-hit'));
+  });
+
+  test('counts a crocodile that is hit late in its attack', () => {
+    const s = scenario('12-jungle-crocodiles2');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.measuredAt(s.marker('attacking-crocodile-hit') - 1)).toBe(8);
+    expect(result.measuredAt(s.marker('attacking-crocodile-hit'))).toBe(9);
+  });
+
+  test('does not pop with 18 hits after a death, earlier hits do not count', () => {
+    const s = scenario('12-jungle-crocodiles');
+    const result = runAchievement(cheevo, s);
+
+    expect(result.measuredAt(s.marker('third-crocodile-hit'))).toBe(3);
+    expect(result.measuredAt(s.marker('life-lost') - 1)).toBe(3);
+    expect(result.measuredAt(s.marker('life-lost'))).toBe(0);
+    expect(result.measuredAt(s.marker('eighteenth-crocodile-hit-after-death'))).toBe(18);
+    expect(result.measuredAt(s.marker('jungle-finished') - 1)).toBe(18);
+    expect(result.triggered).toBe(false);
+  });
+});
+
+describe('Paddling Through the Water', () => {
+  const cheevo = achievement('Paddling Through the Water');
+
+  test('pops when the waterfall loads after the jungle', () => {
+    for (const name of ['12-jungle-crocodiles', '12-jungle-crocodiles2']) {
+      const s = scenario(name);
+      const result = runAchievement(cheevo, s);
+
+      expect(result.stateAt(s.marker('scenario-start')), name).toBe('active');
+      expect(result.triggered, name).toBe(true);
+      expect(result.triggeredFrame, name).toBe(s.marker('jungle-finished'));
+    }
+  });
+});

@@ -31,6 +31,11 @@
   },
   {
     "User": "adrianusk",
+    "Address": "0x00dd42",
+    "Note": "[8x16 bytes] Object slots 1 to 8\r\n|0x00 = [16-bit] Y position\r\n|0x02 = [16-bit] X position\r\n|0x04 = [8-bit] Spawn ID\r\n.0xfd = Slot is free\r\n|0x08 = [8-bit] Type\r\n.0x12 = Crocodile from the front\r\n.0x13 = Crocodile from behind\r\n.0x14 = Resting crocodile\r\n|0x09 = [8-bit] Crocodile state\r\n.0x00 = Swimming or resting\r\n.0x01 = Attacking, or resting for resting crocodile\r\n.0x02 = Attacking, or hit for resting crocodile\r\n.0x03 = Retreating\r\n.0x04 = Diving\r\n.0x05 = Gone\r\n.0x06 = Waiting to appear\r\n|0x0a = [8-bit] Crocodile state timer"
+  },
+  {
+    "User": "adrianusk",
     "Address": "0x00ded6",
     "Note": "[8-bit] Music option\r\n0x00 = On\r\n0x01 = Off"
   },
@@ -87,7 +92,7 @@
   {
     "User": "adrianusk",
     "Address": "0x00ffe7",
-    "Note": "[8-bit] Level\r\n0x00 = Museum - Start\r\n0x01 = Museum - Hallway\r\n0x02 = Museum - Hallway 2\r\n0x03 = Museum - Doctor Midge room\r\n0x04 = Museum - End sequence\r\n0x05 = Museum - Box room\r\n0x06 = Mansion - Start\r\n0x07 = Mansion - Room 2\r\n0x08 = Mansion - Room 3\r\n0x09 = Mansion - Final room\r\n0x0a = Forest\r\n0x0b = Car chase\r\n0x0c = Docks\r\n0x0d = Run the Docks (harbor)\r\n0x0e = Deck - Start\r\n0x0f = Deck - Part 2\r\n0x10 = Deck - With Calculus\r\n0x11 = Market\r\n0x12 = Market - Part 2\r\n0x13 = Market - Part 3\r\n0x14 = Cliff\r\n0x15 = Condor\r\n0x16 = Avalanche\r\n0x17 = Jungle\r\n0x18 = Waterfall\/cascade\r\n0x19 = Cave\r\n0x1a = Cave part 2\r\n0x1b = Cave part 3\r\n0x1c = Cave part 4\r\n0x1d = Sliding puzzle\r\n0x1e = Eclipse\r\n0x1f = Ending"
+    "Note": "[8-bit] Level\r\n0x00 = Museum - Start\r\n0x01 = Museum - Hallway\r\n0x02 = Museum - Hallway 2\r\n0x03 = Museum - Doctor Midge room\r\n0x04 = Museum - End sequence\r\n0x05 = Museum - Box room\r\n0x06 = Mansion - Start\r\n0x07 = Mansion - Room 2\r\n0x08 = Mansion - Room 3\r\n0x09 = Mansion - Final room\r\n0x0a = Forest\r\n0x0b = Car chase\r\n0x0c = Docks\r\n0x0d = Run the Docks (harbor)\r\n0x0e = Deck - Start\r\n0x0f = Deck - Part 2\r\n0x10 = Deck - With Calculus\r\n0x11 = Market\r\n0x12 = Market - Part 2\r\n0x13 = Market - Part 3\r\n0x14 = Cliff\r\n0x15 = Condor\r\n0x16 = Avalanche\r\n0x17 = Canoe\/Jungle\r\n0x18 = Waterfall\r\n0x19 = Cave\r\n0x1a = Cave part 2\r\n0x1b = Cave part 3\r\n0x1c = Cave part 4\r\n0x1d = Sliding puzzle\r\n0x1e = Eclipse\r\n0x1f = Ending"
   },
   {
     "User": "adrianusk",
